@@ -1,0 +1,16 @@
+# Repositório público do GitHub Pages: só o que a página usa.
+# Material interno (roteiros, protótipos, versão 4): nunca publicar.
+fontes/
+
+# Mídias que a página não usa hoje (se passar a usar, tire a linha)
+media/som/
+media/quadros/
+media/reel.*
+media/folha-de-quadros.jpg
+media/galeria/promo.*
+media/galeria/rosto.*
+media/galeria/sobreposicao.jpg
+media/galeria/thumbnail.jpg
+
+Thumbs.db
+.DS_Store
