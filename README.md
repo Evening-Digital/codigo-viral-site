@@ -3,7 +3,8 @@
 Uma página estática: HTML, CSS e um JavaScript pequeno já compilado em `js/app/`. Funciona em
 qualquer hospedagem de arquivos (GitHub Pages, Netlify, Vercel, Cloudflare Pages), sem servidor.
 
-Esta é a **versão 6**, conceito "Maré" (escuro e ciano). O storytelling (as 12 seções, a ordem
+Esta é a **versão 6.1**, conceito "Maré" (escuro e ciano), com a copy e a oferta enxugadas a
+partir da análise de uma página de referência (`fontes/referencia-maquina-de-reels.md`). O storytelling (as 12 seções, a ordem
 e os textos aprovados) vem do briefing; o design é novo. Ficam guardados em `fontes/`: a versão 5
 (`versao-5/`), o conceito B "No ar", que não foi o escolhido (`versao-6-b/`), as referências
 (`referencias-v6.md`) e os dois protótipos de topo (`prototipos-v6/`).
@@ -24,16 +25,16 @@ Fonte Archivo (Google Fonts), larga e em caixa normal nos títulos.
 | # | Seção | A ideia visual |
 |---|---|---|
 | 1 | Topo | O mar em canvas e o celular na crista, com o pedido virando vídeo (marcado como acelerado). |
-| 2 | Por que você ainda não começou | As objeções riscadas, com a resposta em ciano embaixo. |
+| 2 | Por que você ainda não começou | As objeções riscadas, com a resposta em ciano embaixo; a virada e o primeiro botão. |
 | 3 | A onda da vez | 2017, 2020 e 2023 com uma crista desenhada e a fonte de cada dado; 2026 num bloco de mar mais claro; depois a demonstração "Você pede. Ela faz o vídeo." |
-| 4 | Feito com a SuperVideo | Um feed de três vídeos 9:16; toca o que está no meio. |
-| 5 | Como funciona | Os requisitos primeiro (computador, assinatura, dois programas grátis), depois quatro passos. |
+| 4 | Feito com a SuperVideo | Um feed de três vídeos 9:16; toca o que está no meio. Os nichos em fichas. |
+| 5 | Como funciona | Os requisitos primeiro (computador, Claude ou ChatGPT, dois programas grátis), depois quatro passos em cartões compactos. |
 | 6 | Como se ganha dinheiro com vídeo | Linhas de maré que crescem: cada degrau é um marco de monetização, com a fonte; e o que as plataformas cortam. |
 | 7 | O que você leva | Três diferenciais e os grupos de recursos em abas. |
-| 8 | A conta | Três linhas: editor, ferramenta por crédito e a SuperVideo. |
-| 9 | Oferta | Um recibo: os itens de um lado, o preço e o botão do outro. |
+| 8 | A conta | Três linhas: editor (por vídeo), ferramenta por assinatura e a SuperVideo (uma vez). |
+| 9 | Oferta | Um cartão só: preço, parcelamento, botão, "Claude ou ChatGPT contratados à parte", "O que você recebe", selo de garantia e botão. |
 | 10 | Para quem é e para quem não é | Dois blocos lado a lado. |
-| 11 | Perguntas | Seis perguntas que abrem e fecham. |
+| 11 | Perguntas | Sete perguntas curtas; a primeira é "O que eu preciso ter?". |
 | 12 | Fechamento | A frase final e o botão, com o mar de volta ao fundo; depois o rodapé com os avisos. |
 
 Quem pede menos movimento (`prefers-reduced-motion`) ou usa economia de dados vê tudo no estado
@@ -63,9 +64,10 @@ Faltam hoje: `cnpj`, `endereco`, `contato` e `contatoLink`, `checkoutUrl`, `parc
 `garantia`, `garantiaInstalacao`, `bonus`, `bonusPrazo` e `entrega`. Sem `checkoutUrl`, os botões
 só rolam até a oferta. Os pixels (`metaPixelId`, `tiktokPixelId`) só carregam se preenchidos.
 
-Fora do `config.js` há um aviso a resolver direto no `index.html`: na seção "A conta", o preço do
-editor por vídeo está como `[PREENCHER: preço por vídeo, com fonte]`, porque não achei um número
-com fonte datada. Preencha com a fonte ou apague a linha.
+Todos os botões usam o mesmo texto ("Quero entrar na onda"); troque em `botao` e `botaoBarra`.
+A assinatura da IA aparece em quatro lugares: "o que você vai precisar", a linha miúda embaixo do
+botão da oferta, duas perguntas e o rodapé. Onde ela não aparece, a página também não diz
+"sem custo por vídeo".
 
 ## 2. Veja no seu computador
 
@@ -94,7 +96,7 @@ começo do `index.html`. `sprite.mjs`, `src/cena.js` e as dependências `gsap` e
 ## 4. Publique
 
 **Não publique sem aprovação.** A pasta `site/` é o repositório `filipejefte/supervideo-site`
-(GitHub Pages, branch `main`). No ar ainda está a versão 5; a versão 6 está só no disco.
+(GitHub Pages, branch `main`). No ar está a versão 6.0; a 6.1 está só no disco.
 
 Antes de publicar:
 
@@ -114,10 +116,10 @@ Lighthouse 12, celular 390 × 844, 4G simulada, servidor local sem compressão (
 | Nota de desempenho | 96 |
 | Nota de acessibilidade | 100 |
 | Primeira pintura (FCP) | 1,2 s |
-| Maior elemento (LCP) | 1,8 s |
-| Bloqueio de linha principal (TBT) | 190 ms |
+| Maior elemento (LCP) | 1,9 s |
+| Bloqueio de linha principal (TBT) | 200 ms |
 | Mudança de layout (CLS) | 0,009 |
-| Peso da primeira carga | 244 KiB |
+| Peso da primeira carga | 241 KiB |
 
 A fonte só é pedida depois da primeira pintura (script curto no `<head>`), e o mar só começa a
 se mexer depois que a página carregou, a 30 quadros por segundo e só enquanto está na tela. A
@@ -135,8 +137,8 @@ galeria nas abas de "O que você leva". Os vídeos horizontais ficaram de fora.
   renderizar de novo com narração e trilha.
 - A gravação real de 30 a 60 segundos do pedido virando vídeo não existe. A demonstração da
   seção 3 é uma simulação, marcada na página como acelerada.
-- A cena do verificador em "Como funciona" é uma ilustração (está escrito na página).
 - Bônus, prazo dos bônus, garantia, parcelamento, CNPJ, contato e checkout: sem dados, nada foi
   inventado.
+- A versão 6.1 está só no disco: no ar continua a 6.0 (commit `1d1797f`).
 - O preço do CapCut (R$ 87,90 por mês, consultado em 05/12/2026) pode variar por região; confira.
 - As regras de monetização mudam; revise as fontes antes de publicar e a cada poucos meses.
