@@ -10,7 +10,7 @@ media/folha-de-quadros.jpg
 media/galeria/promo.*
 media/galeria/rosto.*
 media/galeria/sobreposicao.jpg
-media/galeria/thumbnail.jpg
+# media/galeria/thumbnail.jpg  (a v6 usa: aba "Publicar")
 
 Thumbs.db
 .DS_Store

@@ -6,22 +6,29 @@
  */
 window.SUPERVIDEO_LOJA = {
   // Obrigatórios
-  vendedor: '',        // seu nome ou o nome da empresa, ex.: 'Estúdio Exemplo Ltda.'
-  contato: '',         // texto do contato, ex.: 'suporte@seudominio.com.br'
-  contatoLink: '',     // link do contato, ex.: 'mailto:suporte@seudominio.com.br' ou 'https://wa.me/55...'
-  preco: '',           // só o valor, ex.: 'R$ 297' ou 'R$ 1.997,00' (com texto junto, a conta "cada vídeo sai a" some)
-  checkoutUrl: '',     // link do checkout (Hotmart, Kiwify, Eduzz, Stripe, Mercado Pago...)
+  vendedor: 'Evening Digital LTDA', // razão social de quem vende
+  cnpj: '',            // ex.: '00.000.000/0001-00' (exigido pelo Decreto 7.962/2013)
+  endereco: '',        // endereço da empresa, ex.: 'Rua Exemplo, 100, São Paulo, SP'
+  contato: '',         // texto do contato, ex.: 'WhatsApp (11) 90000-0000' ou 'suporte@seudominio.com.br'
+  contatoLink: '',     // link do contato, ex.: 'https://wa.me/5511900000000' ou 'mailto:suporte@seudominio.com.br'
+  preco: 'R$ 197',     // só o valor
+  precoAntigo: 'R$ 449', // o "de"
+  checkoutUrl: '',     // link do checkout (Hotmart, Kiwify...). Vazio: os botões rolam até a oferta
+  parcelamento: '',    // ex.: 'Ou 12x de R$ 19,70 no cartão.'
   garantia: '',        // ex.: '7 dias de garantia: se não gostar, devolvemos 100% do valor.'
-  atualizacoes: '',    // ex.: 'Atualizações gratuitas por 12 meses.'
+  garantiaInstalacao: '', // ex.: 'Se não conseguir instalar, a gente instala com você ou devolve o valor.'
+  bonus: '',           // os bônus, ex.: 'pacote de nichos, roteiros prontos e instalação assistida.'
+  bonusPrazo: '',      // prazo REAL dos bônus, ex.: 'Os bônus saem em 31/01/2027.' Nunca um prazo que reinicia
+  entrega: '',         // o que chega depois da compra, ex.: 'Acesso imediato: o link e o guia chegam no seu e-mail.'
 
   // Opcionais (vazio = não aparece)
-  precoAntigo: '',     // ex.: 'R$ 497'
-  parcelamento: '',    // ex.: 'ou 12x de R$ 29,70'
+  atualizacoes: '',    // ex.: 'Atualizações gratuitas por 12 meses.'
   plataformaPagamento: '', // ex.: 'Pagamento processado pela Hotmart.'
+  metaPixelId: '',     // código do pixel da Meta (só números). Vazio = nada é carregado
+  tiktokPixelId: '',   // código do pixel do TikTok. Vazio = nada é carregado
 
   // Textos com padrão (vazio = usa o padrão)
-  botao: '',           // padrão: 'Quero fazer meus vídeos'. Prefira até ~30 caracteres; mais longo, quebra em 2 linhas
-  botaoBarra: '',      // botão da barra do topo, até 24 caracteres. Vazio = repete o "botao" se ele couber,
-                       // senão 'Quero fazer meus vídeos'. Mais longo que isso, o celular corta com "…"
-  nomeProduto: '',     // padrão: 'SuperVideo'. Até ~24 caracteres
+  botao: '',           // botão do topo. Padrão: 'Quero entrar na onda'
+  botaoBarra: '',      // botão da barra fixa do rodapé. Padrão: 'Quero entrar na onda' (até ~22 caracteres)
+  nomeProduto: '',     // padrão: 'SuperVideo'
 };
