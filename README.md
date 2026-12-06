@@ -4,9 +4,9 @@
 > `supervideo-site`). A página foi refeita no molde de maquina.igorhenrique.com, mantendo a
 > identidade "Maré" (escuro + ciano, o mar em canvas). Folha de estilo nova (`css/site.css`),
 > títulos em peso médio com uma palavra em itálico serifado (Instrument Serif), botões em pílula.
-> Dez seções: topo com a vaga da VSL vertical, você pede (conversa simulada + 3 passos), na
-> prática (linha de montagem + "Funciona com"), formatos (seção clara, uma vaga 9:16 e seis
-> fichas), a onda da vez, como se ganha, o que trava (+ cartão de virada), o que você precisa e a
+> Dez seções: topo com a vaga da VSL vertical, a onda da vez, você pede (conversa simulada + 3
+> passos), na prática (linha de montagem + "Funciona com"), formatos (seção clara, uma vaga 9:16
+> e seis fichas), como se ganha, o que trava (+ cartão de virada), o que você precisa e a
 > oferta, perguntas (seção clara) e fechamento. Não há barra no alto; a barra fixa de baixo fica.
 > **Não há nenhum vídeo na página:** as duas vagas estão marcadas no HTML com o comentário
 > `VAGA` (a `.aparelho` do topo e a `.vitrine__cel` dos formatos).
