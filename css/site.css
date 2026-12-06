@@ -57,7 +57,7 @@ mark { background: none; color: var(--ciano); }
 /* ---------- barra do alto: a maré sobe com a rolagem ---------- */
 .capitulos { position: sticky; top: 0; z-index: 30; padding: 0 var(--lado); background: rgba(3, 8, 16, .82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid transparent; transition: border-color .2s; }
 .capitulos.rolou { border-bottom-color: var(--linha); }
-.capitulos ol { position: absolute; left: 0; right: 0; bottom: -1px; display: grid; grid-template-columns: repeat(12, 1fr); }
+.capitulos ol { position: absolute; left: 0; right: 0; bottom: -1px; display: grid; grid-template-columns: repeat(13, 1fr); }
 .capitulos li { height: 2px; overflow: hidden; }
 .capitulos li i { display: block; height: 100%; background: var(--ciano); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
 .capitulos__linha { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 56px; }
@@ -104,7 +104,7 @@ h1 em path { stroke: var(--ciano); stroke-width: 5; stroke-linecap: round; strok
 .mar__aviso { position: absolute; left: 50%; top: 6px; z-index: 4; transform: translateX(-50%); white-space: nowrap; font-size: 12px; font-weight: 600; letter-spacing: .03em; color: var(--espuma); background: rgba(3, 8, 16, .78); border: 1px solid rgba(221, 251, 255, .2); padding: 5px 10px; border-radius: 99px; }
 
 /* ---------- 2. o que trava ---------- */
-.trava { background: var(--fundo-2); padding: 60px 0 64px; }
+.trava { padding: 60px 0 64px; }
 .dores { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .dor { background: var(--painel); border: 1px solid var(--linha); border-radius: 20px; padding: 10px 10px 16px; text-align: center; }
 .dor__tela { position: relative; height: 104px; border-radius: 13px; background: #050D16; border: 1px solid var(--linha); overflow: hidden; padding: 9px 10px; text-align: left; }
@@ -152,8 +152,9 @@ h1 em path { stroke: var(--ciano); stroke-width: 5; stroke-linecap: round; strok
 .agora__fecho { margin-top: 44px; font-size: clamp(28px, 7.8vw, 54px); line-height: 1.02; font-weight: 800; font-stretch: 104%; letter-spacing: -.028em; max-width: 18ch; }
 .agora__fecho em { font-style: normal; color: var(--ciano); }
 .pedir { padding-top: 56px; padding-bottom: 64px; display: grid; gap: 24px; }
-.pedir h3 { font-size: clamp(27px, 7.4vw, 44px); line-height: 1.04; font-weight: 800; letter-spacing: -.028em; }
-.pedir__texto p { margin-top: 12px; color: var(--suave); max-width: 44ch; }
+.pede { background: var(--fundo-2); }
+.pedir h2 { margin-top: 14px; font-size: clamp(27px, 7.4vw, 44px); line-height: 1.04; font-weight: 800; letter-spacing: -.028em; }
+.pedir__texto p:not(.etiqueta) { margin-top: 12px; color: var(--suave); max-width: 44ch; }
 .fichas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .ficha, .grupos__abas button { min-height: 46px; padding: 0 16px; border-radius: 99px; border: 1px solid var(--linha); background: transparent; font-weight: 620; font-size: 15px; cursor: pointer; white-space: nowrap; transition: background-color .15s, color .15s, border-color .15s; }
 .ficha[aria-pressed="true"], .grupos__abas button[aria-selected="true"] { background: var(--ciano); border-color: var(--ciano); color: var(--sobre); }
@@ -172,7 +173,7 @@ h1 em path { stroke: var(--ciano); stroke-width: 5; stroke-linecap: round; strok
 .pedir__tela video { width: 100%; height: 100%; object-fit: cover; border-radius: 17px; }
 
 /* ---------- 4. feitos ---------- */
-.feitos { background: var(--fundo-2); padding: 60px 0 64px; }
+.feitos { padding: 60px 0 64px; }
 .feed { margin-top: 32px; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px var(--lado) 18px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .feed::-webkit-scrollbar { display: none; }
 .feed__item { flex: none; width: min(72vw, 300px); scroll-snap-align: center; }
@@ -186,7 +187,7 @@ h1 em path { stroke: var(--ciano); stroke-width: 5; stroke-linecap: round; strok
 .feitos .botao { margin-top: 28px; width: 100%; }
 
 /* ---------- 5. como funciona ---------- */
-.como { padding: 60px 0 64px; }
+.como { background: var(--fundo-2); padding: 60px 0 64px; }
 .precisa { margin-top: 28px; background: var(--painel); border: 1px solid var(--linha); border-radius: 20px; padding: 4px 18px; max-width: 620px; }
 .precisa li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--linha); font-size: 15.5px; color: var(--suave); line-height: 1.4; }
 .precisa li:last-child { border-bottom: 0; }
@@ -400,7 +401,7 @@ h1 em path { stroke: var(--ciano); stroke-width: 5; stroke-linecap: round; strok
 
 /* ---------- celular: seções centralizadas e mais curtas ---------- */
 @media (max-width: 899px) {
-  h2, .passos__titulo, .pedir h3, .quem h3 { text-align: center; }
+  h2, .passos__titulo, .quem h3 { text-align: center; }
   .dentro > .etiqueta { display: flex; justify-content: center; }
   .virada, .onda__virada, .agora .dentro, .pedir__texto, .feitos__nichos, .precisa__celular, .ganha__abre, .ganha .miudo, .tres li, .conta__linha, .perguntas__fala, .fim { text-align: center; }
   .onda__virada, .agora__texto, .agora__fecho, .ganha__abre, .tres p, .conta__como, .fim h2 { margin-inline: auto; }

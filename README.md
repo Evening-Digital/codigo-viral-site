@@ -20,6 +20,15 @@ topo sai da tela e some quando o botão da oferta está à vista.
 Fundo de água funda, texto claro, ciano como única cor de ação, coral só para o que é negado.
 Fonte Archivo (Google Fonts), larga e em caixa normal nos títulos.
 
+## A ordem (versão 6.3)
+
+A ordem foi refeita para quem chega de um anúncio sem conhecer o assunto: primeiro a onda e o
+dinheiro, depois o que trava, depois o produto. São 13 seções, nesta ordem: topo, a onda da vez,
+como se ganha, o que trava, "Você pede. Ela faz o vídeo." (agora seção própria, com a frase que
+diz o que a SuperVideo é), feito com ela, como funciona, o que você leva, a conta, oferta, para
+quem é, perguntas e fechamento. A tabela abaixo descreve cada seção, ainda com a numeração do
+briefing.
+
 ## A página, seção por seção
 
 | # | Seção | A ideia visual |
@@ -97,7 +106,7 @@ começo do `index.html`. `sprite.mjs`, `src/cena.js` e as dependências `gsap` e
 ## 4. Publique
 
 **Não publique sem aprovação.** A pasta `site/` é o repositório `filipejefte/supervideo-site`
-(GitHub Pages, branch `main`). No ar está a versão 6.1; a 6.2 está só no disco.
+(GitHub Pages, branch `main`). No ar está a versão 6.2; a 6.3 está só no disco.
 
 Antes de publicar:
 
@@ -140,7 +149,7 @@ galeria nas abas de "O que você leva". Os vídeos horizontais ficaram de fora.
   seção 3 é uma simulação, marcada na página como acelerada.
 - Bônus, prazo dos bônus, garantia, parcelamento, CNPJ, contato e checkout: sem dados, nada foi
   inventado.
-- A versão 6.2 está só no disco: no ar continua a 6.1 (commit `402438d`).
+- A versão 6.3 está só no disco: no ar continua a 6.2 (commit `fde8f67`).
 - As telinhas dos cartões de dor e os palcos "Multiplicar" e "Usar sem medo" são desenhos, não capturas.
 - O preço do CapCut (R$ 87,90 por mês, consultado em 05/12/2026) pode variar por região; confira.
 - As regras de monetização mudam; revise as fontes antes de publicar e a cada poucos meses.
