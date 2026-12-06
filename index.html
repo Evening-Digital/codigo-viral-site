@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PRÉVIA: tirar esta linha quando o config.js estiver completo, para o Google indexar a página -->
 <meta name="robots" content="noindex">
-<title>SuperVideo: transforme a IA na sua nova fonte de renda</title>
-<meta name="description" content="A SuperVideo cria Shorts, Reels e TikToks prontos para postar, com roteiro, narração, animação, legenda e trilha, sem você aparecer, gravar ou editar.">
-<meta property="og:title" content="SuperVideo: transforme a IA na sua nova fonte de renda">
+<title>Código Viral: transforme a IA na sua nova fonte de renda</title>
+<meta name="description" content="O Código Viral cria Shorts, Reels e TikToks prontos para postar, sem você aparecer, gravar ou editar.">
+<meta property="og:title" content="Código Viral: transforme a IA na sua nova fonte de renda">
 <meta property="og:description" content="Shorts, Reels e TikToks prontos para postar, sem você aparecer, gravar ou editar.">
 <meta property="og:image" content="https://filipejefte.github.io/supervideo-site/media/galeria/explicador.jpg">
 <meta property="og:type" content="website">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>(function(){var f=0,p=function(){if(f)return;f=1;var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap";document.head.appendChild(l)};try{new PerformanceObserver(function(e){if(e.getEntriesByName("first-contentful-paint").length)p()}).observe({type:"paint",buffered:true})}catch(e){}setTimeout(p,2500)})()</script>
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap"></noscript>
-<link rel="stylesheet" href="css/site.css?v=10.2">
+<link rel="stylesheet" href="css/site.css?v=11.0">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -35,123 +35,84 @@
 <!-- Barra de capítulos: as seções, como a barra de progresso de um vídeo -->
 <nav class="capitulos" aria-label="Capítulos da página">
   <ol data-capitulos aria-hidden="true">
-    <li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li>
-    <li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li>
+    <li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li>
   </ol>
   <div class="capitulos__linha">
-    <a class="marca" href="#inicio" aria-label="SuperVideo, voltar ao início">
+    <a class="marca" href="#inicio" aria-label="Código Viral, voltar ao início">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="7" fill="#19E3F2"/><path d="M9.5 7.5 16.5 12l-7 4.5Z" fill="#04141A"/></svg>
-      <span data-loja="nomeProduto">SuperVideo</span>
+      <span data-loja="nomeProduto">Código Viral</span>
     </a>
-    <span class="capitulos__onde" data-onde aria-hidden="true">01/13 · A promessa</span>
+    <span class="capitulos__onde" data-onde aria-hidden="true">01/10 · A promessa</span>
   </div>
 </nav>
 
 <main id="conteudo">
 
-<!-- 1. Topo: prometer e mostrar em 5 segundos ============================================ -->
+<!-- 1. Topo: promessa, vídeo de apresentação (VSL) e botão =============================== -->
 <header class="topo" id="inicio" data-cap="A promessa">
   <div class="topo__texto">
     <p class="etiqueta">A nova onda da internet já começou.</p>
     <h1>Transforme a IA na sua nova <em>fonte de renda.<svg viewBox="0 0 300 20" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M3 12c28-12 46-12 72 0s46 12 74 0 46-12 74 0 46 10 74-2"/></svg></em></h1>
-    <p class="topo__sub">A SuperVideo cria <b>Shorts, Reels e TikToks prontos para postar</b>, com roteiro, narração, animação, legenda e trilha, sem você aparecer, gravar ou editar.</p>
+    <p class="topo__sub">O Código Viral cria <b>Shorts, Reels e TikToks prontos para postar</b>, sem você aparecer, gravar ou editar.</p>
   </div>
-  <div class="mar" data-mar>
-    <canvas class="mar__fundo" aria-hidden="true"></canvas>
-    <p class="mar__aviso" data-aviso>Demonstração acelerada</p>
-    <div class="cel" data-cel>
-      <div class="cel__tela" data-tela>
-        <video muted loop playsinline preload="metadata" poster="media/galeria/noticia-vertical.jpg" src="media/galeria/noticia-vertical.mp4" aria-label="Vídeo vertical de notícia feito com a SuperVideo"></video>
-        <div class="cel__pedido">
-          <small>O pedido</small>
-          <p class="cel__balao"><span data-digita></span><span class="cursor" aria-hidden="true"></span></p>
-          <ul class="cel__etapas" data-etapas-topo>
-            <li>roteiro</li><li>narração</li><li>manchete animada</li><li>legenda</li><li>trilha</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <canvas class="mar__frente" aria-hidden="true"></canvas>
+  <!-- VAGA DO VÍDEO DE APRESENTAÇÃO: trocar o conteúdo de .vsl__quadro pelo player -->
+  <div class="vsl">
+    <div class="vsl__quadro"><div class="vaga"><span>Vídeo de apresentação</span></div></div>
   </div>
   <div class="topo__acao">
     <a class="botao" data-checkout data-cta-topo href="#oferta"><span data-loja="botao">Quero entrar na onda</span><svg aria-hidden="true"><use href="#i-seta"/></svg></a>
     <p class="selo">De <s data-loja="precoAntigo">[PREENCHER: preço antigo]</s> por <strong data-loja="preco">[PREENCHER: preço]</strong> <span>pagamento único</span></p>
   </div>
+  <div class="mar" data-mar aria-hidden="true"><canvas class="mar__fundo"></canvas></div>
 </header>
 
-<!-- 3. A onda da vez: a oportunidade e o mecanismo ======================================== -->
+<!-- 2. A onda da vez ====================================================================== -->
 <section class="onda" id="onda" data-cap="A onda da vez" aria-labelledby="t-onda">
   <div class="dentro">
     <p class="etiqueta">A onda da vez</p>
-    <h2 data-entra id="t-onda">Toda virada da internet teve quem chegou cedo.</h2>
-
+    <h2 data-entra id="t-onda">Toda onda teve quem chegou cedo.</h2>
     <ol class="ondas">
       <li class="ondas__item" data-entra style="--h:.28">
-        <span class="ondas__ano">2017</span>
         <svg class="ondas__crista" viewBox="0 0 320 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50c40 0 60-14 90-14s50 14 90 14 60-14 90-14 30 8 50 14"/></svg>
-        <p><b>Bitcoin.</b> De menos de US$ 1 mil a US$ 13 mil no mesmo ano. <a class="fonte" href="https://istoe.com.br/bitcoin-passa-de-us-13-mil-e-vira-desejo-de-consumo" target="_blank" rel="noopener">IstoÉ<svg aria-hidden="true"><use href="#i-fonte"/></svg></a></p>
+        <span class="ondas__ano">2017</span>
+        <p><b>Bitcoin</b></p>
       </li>
       <li class="ondas__item" data-entra style="--h:.5">
-        <span class="ondas__ano">2020</span>
         <svg class="ondas__crista" viewBox="0 0 320 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50c40 0 60-24 90-24s50 24 90 24 60-24 90-24 30 14 50 24"/></svg>
-        <p><b>Cursos online e TikTok.</b> A Hotmart mais que dobrou e o TikTok virou o aplicativo mais baixado do mundo. <a class="fonte" href="https://consumidormoderno.com.br/procura-por-cursos-online-dispara-na-pandemia/" target="_blank" rel="noopener">Consumidor Moderno<svg aria-hidden="true"><use href="#i-fonte"/></svg></a> <a class="fonte" href="https://www.cnnbrasil.com.br/tecnologia/tiktok-vence-facebook-e-vira-o-aplicativo-com-mais-downloads-em-2020/" target="_blank" rel="noopener">CNN Brasil<svg aria-hidden="true"><use href="#i-fonte"/></svg></a></p>
+        <span class="ondas__ano">2020</span>
+        <p><b>TikTok</b></p>
       </li>
       <li class="ondas__item" data-entra style="--h:.72">
-        <span class="ondas__ano">2023</span>
         <svg class="ondas__crista" viewBox="0 0 320 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52c40 0 60-36 90-36s50 36 90 36 60-36 90-36 30 22 50 36"/></svg>
-        <p><b>Shorts pagos.</b> O YouTube começou a pagar quem posta vídeo curto. <a class="fonte" href="https://www.engadget.com/youtube-will-begin-sharing-ad-revenue-with-shorts-creators-on-february-1st-190718650.html" target="_blank" rel="noopener">Engadget<svg aria-hidden="true"><use href="#i-fonte"/></svg></a></p>
+        <span class="ondas__ano">2023</span>
+        <p><b>Shorts pagos</b></p>
       </li>
     </ol>
-    <p class="onda__virada" data-entra>Quem entrou no começo saiu na frente. A maioria só percebeu quando já estava lotado.</p>
   </div>
-
   <div class="agora">
     <div class="dentro">
       <span class="agora__ano" aria-hidden="true">2026</span>
-      <p class="agora__texto"><strong>A onda de agora é vídeo curto feito com IA.</strong> Só os Shorts do YouTube passam de <span class="numero"><span data-conta="200">200</span> bilhões</span> de visualizações por dia. <a class="fonte" href="https://blog.google/intl/en-mena/product-updates/connect-communicate/new-opportunities-to-earn-and-changes-to-the-youtube-partner-program/" target="_blank" rel="noopener">YouTube<svg aria-hidden="true"><use href="#i-fonte"/></svg></a></p>
-      <div class="detalhe" data-entra>
-        <p class="detalhe__rotulo">O detalhe que separa quem ganha</p>
-        <p><mark>As plataformas pagam vídeo original.</mark> Canais que só despejavam vídeo igual foram derrubados em 2026. <a class="fonte" href="https://thenextweb.com/news/youtube-ai-slop-crackdown-faceless-creators-collateral-damage" target="_blank" rel="noopener">The Next Web<svg aria-hidden="true"><use href="#i-fonte"/></svg></a></p>
-      </div>
-      <p class="agora__fecho">A SuperVideo foi feita para isso: Shorts, Reels e TikToks em escala, <em>com a sua cara.</em></p>
+      <p class="agora__texto"><strong>Agora é vídeo curto feito com IA.</strong> Os Shorts passam de <span class="numero"><span data-conta="200">200</span> bilhões</span> de visualizações por dia. <a class="fonte" href="https://blog.google/intl/en-mena/product-updates/connect-communicate/new-opportunities-to-earn-and-changes-to-the-youtube-partner-program/" target="_blank" rel="noopener">YouTube<svg aria-hidden="true"><use href="#i-fonte"/></svg></a></p>
     </div>
   </div>
 </section>
 
-<!-- 6. Como se ganha dinheiro com vídeo: realidade ======================================== -->
+<!-- 3. Como se ganha ====================================================================== -->
 <section class="ganha" id="ganha" data-cap="Como se ganha" aria-labelledby="t-ganha">
   <div class="dentro">
     <p class="etiqueta">Sem enrolação</p>
-    <h2 data-entra id="t-ganha">Como se ganha dinheiro com vídeo</h2>
-    <p class="ganha__abre">Ninguém pode prometer quanto você vai ganhar. O que dá para mostrar é como cada plataforma paga.</p>
-
+    <h2 data-entra id="t-ganha">Como o vídeo vira dinheiro</h2>
     <ol class="degraus">
-      <li class="degrau" data-entra style="--w:58%">
-        <span class="degrau__marco">Desde os primeiros vídeos</span>
-        <h3>Afiliados, TikTok Shop e publis</h3>
-        <p>Sem número mínimo de seguidores.</p>
-      </li>
-      <li class="degrau" data-entra style="--w:70%">
-        <span class="degrau__marco">500 seguidores</span>
-        <h3>Presentes nos Reels</h3>
-        <p>O primeiro marco do Instagram no Brasil. <a class="fonte" href="https://www.alura.com.br/artigos/monetizacao-no-instagram-reels" target="_blank" rel="noopener">Alura<svg aria-hidden="true"><use href="#i-fonte"/></svg></a></p>
-      </li>
-      <li class="degrau" data-entra style="--w:84%">
-        <span class="degrau__marco">10 mil seguidores</span>
-        <h3>Recompensas do TikTok</h3>
-        <p>Para vídeos de 1 minuto ou mais. <a class="fonte" href="https://canaltech.com.br/redes-sociais/tiktok-lanca-programa-de-monetizacao-e-foca-em-videos-longos-282661/" target="_blank" rel="noopener">Canaltech<svg aria-hidden="true"><use href="#i-fonte"/></svg></a></p>
-      </li>
-      <li class="degrau" data-entra style="--w:100%">
-        <span class="degrau__marco">1.000 inscritos e 10 milhões de visualizações em 90 dias</span>
-        <h3>Anúncios dos Shorts</h3>
-        <p>O YouTube divide a receita com você. <a class="fonte" href="https://support.google.com/youtube/answer/72851?hl=pt-BR" target="_blank" rel="noopener">Ajuda do YouTube<svg aria-hidden="true"><use href="#i-fonte"/></svg></a></p>
-      </li>
+      <li class="degrau" data-entra style="--w:58%"><span class="degrau__marco">Desde o primeiro vídeo</span><h3>Afiliados e publis</h3></li>
+      <li class="degrau" data-entra style="--w:70%"><span class="degrau__marco">500 seguidores</span><h3>Presentes nos Reels</h3></li>
+      <li class="degrau" data-entra style="--w:84%"><span class="degrau__marco">10 mil seguidores</span><h3>Recompensas do TikTok</h3></li>
+      <li class="degrau" data-entra style="--w:100%"><span class="degrau__marco">1.000 inscritos e 10 milhões de views em 90 dias</span><h3>Anúncios dos Shorts</h3></li>
     </ol>
-    <p class="miudo">Regras conferidas em dezembro de 2026. Elas mudam: confira antes de contar com elas.</p>
+    <p class="miudo">Sem promessa de ganho. Regras de dezembro de 2026, que podem mudar. <a class="fonte" href="https://www.alura.com.br/artigos/monetizacao-no-instagram-reels" target="_blank" rel="noopener">Alura<svg aria-hidden="true"><use href="#i-fonte"/></svg></a> <a class="fonte" href="https://canaltech.com.br/redes-sociais/tiktok-lanca-programa-de-monetizacao-e-foca-em-videos-longos-282661/" target="_blank" rel="noopener">Canaltech<svg aria-hidden="true"><use href="#i-fonte"/></svg></a> <a class="fonte" href="https://support.google.com/youtube/answer/72851?hl=pt-BR" target="_blank" rel="noopener">Ajuda do YouTube<svg aria-hidden="true"><use href="#i-fonte"/></svg></a></p>
   </div>
 </section>
 
-<!-- 2. Por que você ainda não começou: identificação ====================================== -->
+<!-- 4. Por que você ainda não começou: identificação ====================================== -->
 <section class="trava" id="trava" data-cap="O que trava" aria-labelledby="t-trava">
   <div class="dentro">
     <p class="etiqueta">É aqui que todo mundo trava</p>
@@ -163,7 +124,7 @@
           <i style="--a:6%;--b:34%"></i><i style="--a:22%;--b:52%"></i><i style="--a:10%;--b:24%"></i>
         </div>
         <h3><span class="risco">“Não sei editar.”</span></h3>
-        <p>Ela edita.</p>
+        <p>Ele edita.</p>
       </li>
       <li class="dor" data-entra>
         <div class="dor__tela m-camera" aria-hidden="true">
@@ -171,7 +132,7 @@
           <span class="m-rosto"></span>
         </div>
         <h3><span class="risco">“Não quero aparecer.”</span></h3>
-        <p>Sem rosto e sem a sua voz: ela narra.</p>
+        <p>Sem rosto e sem a sua voz: ele narra.</p>
       </li>
       <li class="dor" data-entra>
         <div class="dor__tela m-relogio" aria-hidden="true">
@@ -198,23 +159,23 @@
   </div>
 </section>
 
-<!-- A saída: o mecanismo ================================================================ -->
+<!-- 5. A saída: o mecanismo =============================================================== -->
 <section class="pede" id="pede" data-cap="Você pede" aria-labelledby="t-pede">
   <div class="dentro pedir" data-pedir>
     <div class="pedir__texto">
       <p class="etiqueta">A saída</p>
-      <h2 data-entra id="t-pede">Você pede. Ela faz o vídeo.</h2>
-      <p>A SuperVideo é um programa que você instala no computador e usa conversando com o Claude ou o ChatGPT. Toque num pedido e veja:</p>
+      <h2 data-entra id="t-pede">Você pede. Ele faz o vídeo.</h2>
+      <p>Um programa que você usa conversando com o Claude ou o ChatGPT.</p>
       <div class="fichas" role="group" aria-label="Pedidos de exemplo">
-        <button type="button" class="ficha" aria-pressed="false" data-frase="Faz um vídeo de 60 segundos explicando por que o gelo flutua, com boneco palito." data-video="media/galeria/explicador.mp4" data-poster="media/galeria/explicador.jpg" data-etapas="roteiro|narração|bonecos animados|legenda|trilha">Curiosidade</button>
-        <button type="button" class="ficha" aria-pressed="false" data-frase="Transforma essa notícia num vídeo vertical, com manchete animada." data-video="media/galeria/noticia-vertical.mp4" data-poster="media/galeria/noticia-vertical.jpg" data-etapas="roteiro|narração|manchete|legenda|trilha">Notícia</button>
-        <button type="button" class="ficha" aria-pressed="false" data-frase="Faz um vídeo com o texto aparecendo no ritmo da narração, estilo TikTok." data-video="media/galeria/tipografia.mp4" data-poster="media/galeria/tipografia.jpg" data-etapas="roteiro|narração|texto animado|ritmo|trilha">Texto animado</button>
+        <button type="button" class="ficha" aria-pressed="false" data-frase="Faz um vídeo de 60 segundos explicando por que o gelo flutua." data-etapas="roteiro|narração|animação|legenda|trilha">Curiosidade</button>
+        <button type="button" class="ficha" aria-pressed="false" data-frase="Transforma essa notícia num vídeo vertical, com manchete animada." data-etapas="roteiro|narração|manchete|legenda|trilha">Notícia</button>
+        <button type="button" class="ficha" aria-pressed="false" data-frase="Faz um vídeo com o texto aparecendo no ritmo da narração." data-etapas="roteiro|narração|texto animado|ritmo|trilha">Texto animado</button>
       </div>
     </div>
     <div class="pedir__palco janela">
       <div class="janela__topo">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="7" fill="#19E3F2"/><path d="M9.5 7.5 16.5 12l-7 4.5Z" fill="#04141A"/></svg>
-        <b>SuperVideo</b>
+        <b>Código Viral</b>
         <span data-pedir-fase>Passo 1 de 3 · Você pede</span>
       </div>
       <div class="janela__corpo">
@@ -222,75 +183,52 @@
           <p class="conversa__voce"><span data-pedir-frase>Toque num pedido acima.</span></p>
           <ul class="conversa__etapas" data-pedir-etapas></ul>
         </div>
-        <div class="pedir__tela">
-          <video muted loop playsinline preload="none" poster="media/galeria/explicador.jpg" data-pedir-video aria-label="Vídeo feito com a SuperVideo a partir do pedido escolhido"></video>
-        </div>
+        <!-- VAGA DE VÍDEO: o resultado de cada pedido -->
+        <div class="pedir__tela" data-pedir-tela><div class="vaga"><span data-pedir-vaga>Seu vídeo</span></div></div>
       </div>
-      <p class="miudo">Demonstração acelerada: o tempo real depende do vídeo e do computador.</p>
+      <p class="miudo">Ilustração acelerada.</p>
     </div>
   </div>
 </section>
 
-<!-- 4. Feito com a SuperVideo: prova ====================================================== -->
-<section class="feitos" id="feitos" data-cap="Feito com ela" aria-labelledby="t-feitos">
+<!-- 6. Exemplos: vagas para os vídeos ===================================================== -->
+<section class="feitos" id="feitos" data-cap="Exemplos" aria-labelledby="t-feitos">
   <div class="dentro">
-    <p class="etiqueta">Feito com a SuperVideo</p>
-    <h2 data-entra id="t-feitos">Vídeos que você postaria. Cada um começou com um pedido.</h2>
+    <p class="etiqueta">Exemplos</p>
+    <h2 data-entra id="t-feitos">Prontos para postar.</h2>
   </div>
-  <div class="feed" data-feed tabindex="0" aria-label="Vídeos de exemplo. Deslize para o lado.">
-    <figure class="feed__item">
-      <div class="feed__tela"><video muted loop playsinline preload="none" poster="media/galeria/explicador.jpg" data-src="media/galeria/explicador.mp4" aria-label="Explicador vertical de curiosidade, 40 segundos"></video></div>
-      <figcaption><span>Curiosidade · 40 s</span>“Explica por que o gelo flutua, com boneco palito.”</figcaption>
-    </figure>
-    <figure class="feed__item">
-      <div class="feed__tela"><video muted loop playsinline preload="none" poster="media/galeria/noticia-vertical.jpg" data-src="media/galeria/noticia-vertical.mp4" aria-label="Notícia vertical com manchete animada, 31 segundos"></video></div>
-      <figcaption><span>Notícia · 31 s</span>“Transforma essa notícia num vídeo vertical, com manchete animada.”</figcaption>
-    </figure>
-    <figure class="feed__item">
-      <div class="feed__tela"><video muted loop playsinline preload="none" poster="media/galeria/tipografia.jpg" data-src="media/galeria/tipografia.mp4" aria-label="Texto animado no ritmo da narração, 8 segundos"></video></div>
-      <figcaption><span>Texto animado · 8 s</span>“Texto no ritmo da narração, estilo TikTok.”</figcaption>
-    </figure>
+  <!-- VAGAS DE VÍDEO: um vídeo 9:16 em cada .feed__tela -->
+  <div class="feed" data-feed tabindex="0" aria-label="Exemplos. Deslize para o lado.">
+    <figure class="feed__item"><div class="feed__tela"><div class="vaga"><span>Vídeo de exemplo</span></div></div><figcaption><span>Curiosidade</span></figcaption></figure>
+    <figure class="feed__item"><div class="feed__tela"><div class="vaga"><span>Vídeo de exemplo</span></div></div><figcaption><span>Notícia</span></figcaption></figure>
+    <figure class="feed__item"><div class="feed__tela"><div class="vaga"><span>Vídeo de exemplo</span></div></div><figcaption><span>Texto animado</span></figcaption></figure>
   </div>
   <div class="dentro">
-    <p class="feitos__nichos">Você escolhe o nicho. Ela faz o vídeo.</p>
+    <p class="feitos__nichos">Você escolhe o nicho.</p>
     <div class="faixa faixa--fichas"><div class="faixa__trilho"><ul class="nichos faixa__grupo"><li>Curiosidades</li><li>Histórias</li><li>Notícias</li><li>Finanças</li><li>Cortes</li><li>Dublagem</li><li>Vídeo deitado</li></ul><ul class="nichos faixa__grupo" aria-hidden="true"><li>Curiosidades</li><li>Histórias</li><li>Notícias</li><li>Finanças</li><li>Cortes</li><li>Dublagem</li><li>Vídeo deitado</li></ul></div></div>
     <a class="botao" data-checkout href="#oferta"><span data-loja="botao">Quero entrar na onda</span><svg aria-hidden="true"><use href="#i-seta"/></svg></a>
   </div>
 </section>
 
-<!-- 5. Como funciona: o caminho real ====================================================== -->
+<!-- 7. Como funciona ====================================================================== -->
 <section class="como" id="como" data-cap="Como funciona" aria-labelledby="t-como">
   <div class="dentro">
     <p class="etiqueta">Como funciona</p>
-    <h2 data-entra id="t-como">Antes de tudo: o que você vai precisar.</h2>
+    <h2 data-entra id="t-como">O que você vai precisar.</h2>
     <ul class="precisa">
       <li><svg aria-hidden="true"><use href="#i-ok"/></svg><div><b>Um computador</b>Windows, Mac ou Linux.</div></li>
-      <li><svg aria-hidden="true"><use href="#i-ok"/></svg><div><b>Claude ou ChatGPT</b>A SuperVideo funciona dentro da IA que você já usa.</div></li>
-      <li><svg aria-hidden="true"><use href="#i-ok"/></svg><div><b>Dois programas gratuitos</b>O guia em português mostra como instalar.</div></li>
+      <li><svg aria-hidden="true"><use href="#i-ok"/></svg><div><b>Claude ou ChatGPT</b>Assinatura contratada à parte.</div></li>
+      <li><svg aria-hidden="true"><use href="#i-ok"/></svg><div><b>Dois programas gratuitos</b>O guia mostra como instalar.</div></li>
     </ul>
-    <p class="precisa__celular">No celular agora? Compre daqui e use depois, no computador.</p>
 
-    <h3 class="passos__titulo">Depois, são quatro passos.</h3>
+    <h3 class="passos__titulo">Depois, quatro passos.</h3>
     <ol class="passos">
-      <li class="passo" data-entra>
-        <span class="passo__n" aria-hidden="true">1</span>
-        <div><h4>Instale uma vez.</h4><p>O guia leva você. No fim, um verificador confirma que está tudo pronto.</p></div>
-      </li>
-      <li class="passo" data-entra>
-        <span class="passo__n" aria-hidden="true">2</span>
-        <div><h4>Peça.</h4><p>Escreva o assunto, como numa conversa.</p></div>
-      </li>
-      <li class="passo" data-entra>
-        <span class="passo__n" aria-hidden="true">3</span>
-        <div><h4>Aprove a prévia.</h4><p>Gostou, aprova. Não gostou, pede a mudança.</p></div>
-      </li>
-      <li class="passo" data-entra>
-        <span class="passo__n" aria-hidden="true">4</span>
-        <div><h4>Poste.</h4><p>O vídeo vem com título, descrição e três capas.</p></div>
-      </li>
+      <li class="passo" data-entra><span class="passo__n" aria-hidden="true">1</span><div><h4>Instale</h4></div></li>
+      <li class="passo" data-entra><span class="passo__n" aria-hidden="true">2</span><div><h4>Peça</h4></div></li>
+      <li class="passo" data-entra><span class="passo__n" aria-hidden="true">3</span><div><h4>Aprove</h4></div></li>
+      <li class="passo" data-entra><span class="passo__n" aria-hidden="true">4</span><div><h4>Poste</h4></div></li>
     </ol>
 
-    <h3 class="passos__titulo">Enquanto você espera, ela monta.</h3>
     <div class="montagem" role="img" aria-label="Animação: o pedido vira roteiro, narração, animação, legenda e trilha, até o vídeo ficar pronto.">
       <div class="montagem__pedido"><b>Você</b><p>Faz um vídeo curto explicando por que o gelo flutua.</p></div>
       <div class="montagem__pistas">
@@ -303,96 +241,17 @@
       </div>
       <p class="montagem__fim"><span>Vídeo pronto</span></p>
     </div>
-    <p class="miudo montagem__nota">Ilustração acelerada do que ela faz a cada pedido.</p>
+    <p class="miudo montagem__nota">Ilustração acelerada.</p>
   </div>
 </section>
 
-<!-- 7. O que você leva: o arsenal ========================================================= -->
-<section class="leva" id="leva" data-cap="O que você leva" aria-labelledby="t-leva">
-  <div class="dentro">
-    <p class="etiqueta">O que você leva</p>
-    <h2 data-entra id="t-leva">Um estúdio de vídeo inteiro, no seu computador.</h2>
-
-    <ul class="tres">
-      <li data-entra><span>01</span><h3>Você paga uma vez.</h3><p>A SuperVideo não cobra por vídeo nem por crédito. Tudo roda no seu computador.</p></li>
-      <li data-entra><span>02</span><h3>Trilha e efeitos criados na hora.</h3><p>Livres de direitos autorais. Nada de perfil travado por causa da música.</p></li>
-      <li data-entra><span>03</span><h3>Ela confere antes de entregar.</h3><p>Imagem, volume e legenda revisados. Depois, você aprova a prévia.</p></li>
-    </ul>
-
-    <div class="grupos" data-abas>
-      <div class="grupos__abas" role="tablist" aria-label="O que a SuperVideo faz">
-        <button role="tab" type="button" id="aba-criar" aria-controls="painel-criar" aria-selected="true"><i>01</i>Criar do zero</button>
-        <button role="tab" type="button" id="aba-multi" aria-controls="painel-multi" aria-selected="false" tabindex="-1"><i>02</i>Multiplicar</button>
-        <button role="tab" type="button" id="aba-cara" aria-controls="painel-cara" aria-selected="false" tabindex="-1"><i>03</i>Ter a sua cara</button>
-        <button role="tab" type="button" id="aba-publicar" aria-controls="painel-publicar" aria-selected="false" tabindex="-1"><i>04</i>Publicar</button>
-        <button role="tab" type="button" id="aba-medo" aria-controls="painel-medo" aria-selected="false" tabindex="-1"><i>05</i>Usar sem medo</button>
-      </div>
-      <div class="grupos__painel" role="tabpanel" id="painel-criar" aria-labelledby="aba-criar">
-        <div class="grupos__palco"><div class="mini"><video muted loop playsinline preload="none" poster="media/galeria/explicador.jpg" data-src="media/galeria/explicador.mp4" aria-label="Explicador vertical feito com a SuperVideo"></video></div></div>
-        <h3>Um vídeo completo a partir de um assunto.</h3>
-        <p>Explicadores, histórias com bonecos, texto animado, notícias e gráficos.</p>
-      </div>
-      <div class="grupos__painel" role="tabpanel" id="painel-multi" aria-labelledby="aba-multi" hidden>
-        <div class="grupos__palco"><div class="m-multi" aria-hidden="true"><span>Vídeo longo</span><i>Corte</i><i>Dublado</i><i>Versão B</i></div></div>
-        <h3>Um vídeo vira vários.</h3>
-        <p>Cortes de vídeos longos, dublagem e versões para testar.</p>
-        <p class="miudo">Cortes e dublagem só de vídeos seus ou com autorização do dono.</p>
-      </div>
-      <div class="grupos__painel" role="tabpanel" id="painel-cara" aria-labelledby="aba-cara" hidden>
-        <div class="grupos__palco grupos__palco--par">
-          <div class="mini"><img src="media/galeria/noticia-vertical.jpg" alt="Quadro de uma notícia vertical em estilo escuro" width="540" height="960" loading="lazy" decoding="async"></div>
-          <div class="mini"><img src="media/galeria/tipografia.jpg" alt="Quadro de um vídeo de texto animado" width="540" height="960" loading="lazy" decoding="async"></div>
-        </div>
-        <h3>Um canal que não parece modelo repetido.</h3>
-        <p>89 estilos visuais, as suas cores ou o estilo de um vídeo de referência.</p>
-      </div>
-      <div class="grupos__painel" role="tabpanel" id="painel-publicar" aria-labelledby="aba-publicar" hidden>
-        <div class="grupos__palco"><img class="deitada" src="media/galeria/thumbnail.jpg" alt="Capa de vídeo feita com a SuperVideo" width="1280" height="720" loading="lazy" decoding="async"></div>
-        <h3>Do vídeo pronto ao post.</h3>
-        <p>Título, descrição e três opções de capa.</p>
-      </div>
-      <div class="grupos__painel" role="tabpanel" id="painel-medo" aria-labelledby="aba-medo" hidden>
-        <div class="grupos__palco"><ul class="m-lista" aria-hidden="true"><li>Uso comercial</li><li>Guia em português</li><li>Atualizações</li></ul></div>
-        <h3>Segurança para investir no canal.</h3>
-        <p>Uso comercial liberado, guia em português e atualizações. <span data-loja="atualizacoes" hidden></span></p>
-      </div>
-    </div>
-    <a class="botao" data-checkout href="#oferta"><span data-loja="botao">Quero entrar na onda</span><svg aria-hidden="true"><use href="#i-seta"/></svg></a>
-  </div>
-</section>
-
-<!-- 8. A conta: ancorar o preço =========================================================== -->
-<section class="conta" id="conta" data-cap="A conta" aria-labelledby="t-conta">
-  <div class="dentro">
-    <p class="etiqueta">A conta</p>
-    <h2 data-entra id="t-conta">Quanto custa fazer vídeo hoje.</h2>
-    <div class="conta__linhas">
-      <div class="conta__linha" data-entra>
-        <span class="conta__quem">Editor de vídeo</span>
-        <strong class="conta__palavra">Por vídeo</strong>
-        <span class="conta__como">toda vez que você posta</span>
-      </div>
-      <div class="conta__linha" data-entra>
-        <span class="conta__quem">Ferramenta por assinatura</span>
-        <strong>R$ 87,90</strong>
-        <span class="conta__como">todo mês, com limite de créditos. <a class="fonte" href="https://www.capcut.com/pricing" target="_blank" rel="noopener">CapCut Pro<svg aria-hidden="true"><use href="#i-fonte"/></svg></a></span>
-      </div>
-      <div class="conta__linha conta__linha--nossa" data-entra>
-        <span class="conta__quem"><span data-loja="nomeProduto">SuperVideo</span></span>
-        <strong data-loja="preco">[PREENCHER: preço]</strong>
-        <span class="conta__como">uma vez só.</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 9. Oferta: decidir ==================================================================== -->
+<!-- 8. Oferta: decidir ==================================================================== -->
 <section class="oferta" id="oferta" data-cap="A oferta" aria-labelledby="t-oferta">
   <div class="dentro">
     <div class="cartao">
       <p class="cartao__pilula">Pagamento único</p>
-      <h2 class="cartao__nome" id="t-oferta"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="7" fill="#19E3F2"/><path d="M9.5 7.5 16.5 12l-7 4.5Z" fill="#04141A"/></svg><span data-loja="nomeProduto">SuperVideo</span></h2>
-      <p class="cartao__desc">Peça em português e receba Shorts, Reels e TikToks prontos para postar.</p>
+      <h2 class="cartao__nome" id="t-oferta"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="7" fill="#19E3F2"/><path d="M9.5 7.5 16.5 12l-7 4.5Z" fill="#04141A"/></svg><span data-loja="nomeProduto">Código Viral</span></h2>
+      <p class="cartao__desc">Shorts, Reels e TikToks prontos para postar.</p>
       <p class="cartao__de">de <s data-loja="precoAntigo">[PREENCHER: preço antigo]</s> por</p>
       <p class="cartao__valor" data-loja="preco">[PREENCHER: preço]</p>
       <p class="cartao__parcela" data-loja="parcelamento">[PREENCHER: parcelamento]</p>
@@ -401,13 +260,11 @@
 
       <p class="cartao__rotulo"><span>O que você recebe</span></p>
       <ul class="cartao__itens" data-entra>
-        <li><svg aria-hidden="true"><use href="#i-ok"/></svg>A SuperVideo completa, para instalar no seu computador</li>
-        <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Guia em português e verificador de instalação</li>
+        <li><svg aria-hidden="true"><use href="#i-ok"/></svg>O Código Viral completo, no seu computador</li>
+        <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Guia de instalação em português</li>
         <li><svg aria-hidden="true"><use href="#i-ok"/></svg>89 estilos visuais</li>
-        <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Trilhas e efeitos livres de direitos autorais</li>
-        <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Cortes, dublagem e versões para testar</li>
-        <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Título, descrição e capas para cada vídeo</li>
-        <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Uso comercial liberado: os vídeos são seus</li>
+        <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Trilhas livres de direitos autorais</li>
+        <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Uso comercial liberado</li>
         <li class="cartao__bonus"><svg aria-hidden="true"><use href="#i-mais"/></svg><span><b>Bônus:</b> <span data-loja="bonus">[PREENCHER: bônus]</span> <span data-loja="bonusPrazo">[PREENCHER: prazo real dos bônus]</span></span></li>
       </ul>
 
@@ -423,32 +280,11 @@
   </div>
 </section>
 
-<!-- 10. Para quem é e para quem não é: qualificar ========================================= -->
-<section class="quem" id="quem" data-cap="Para quem é" aria-labelledby="t-quem">
-  <h2 class="so-leitor" id="t-quem">Para quem é e para quem não é</h2>
-  <div class="quem__lado quem__lado--sim">
-    <h3>É para você se…</h3>
-    <ul>
-      <li><svg aria-hidden="true"><use href="#i-ok"/></svg>tem um computador e quer construir um canal com constância</li>
-      <li><svg aria-hidden="true"><use href="#i-ok"/></svg>quer renda extra sem aparecer e sem aprender a editar</li>
-      <li><svg aria-hidden="true"><use href="#i-ok"/></svg>topa escolher um nicho e revisar o que posta</li>
-    </ul>
-  </div>
-  <div class="quem__lado quem__lado--nao">
-    <h3>Não é para você se…</h3>
-    <ul>
-      <li><svg aria-hidden="true"><use href="#i-nao"/></svg>quer dinheiro garantido ou rápido</li>
-      <li><svg aria-hidden="true"><use href="#i-nao"/></svg>só tem celular</li>
-      <li><svg aria-hidden="true"><use href="#i-nao"/></svg>quer postar o mesmo vídeo cem vezes</li>
-    </ul>
-  </div>
-</section>
-
-<!-- 11. Perguntas: objeções =============================================================== -->
+<!-- 9. Perguntas: objeções =============================================================== -->
 <section class="perguntas" id="perguntas" data-cap="Perguntas" aria-labelledby="t-perguntas">
   <div class="dentro">
     <p class="etiqueta">Perguntas</p>
-    <h2 data-entra id="t-perguntas">Antes de entrar, tire as dúvidas.</h2>
+    <h2 data-entra id="t-perguntas">Dúvidas.</h2>
     <div class="perguntas__lista">
       <details>
         <summary>O que eu preciso ter?<svg aria-hidden="true"><use href="#i-mais"/></svg></summary>
@@ -460,7 +296,7 @@
       </details>
       <details>
         <summary>Tem custo por vídeo?<svg aria-hidden="true"><use href="#i-mais"/></svg></summary>
-        <p>Não. Narração, legenda, trilha e o vídeo final são feitos no seu computador. Fora a SuperVideo, você só paga a sua assinatura do Claude ou do ChatGPT. Recursos pagos de outras IAs são opcionais, e ela pergunta antes de usar.</p>
+        <p>Não. Narração, legenda, trilha e o vídeo final são feitos no seu computador. Fora o Código Viral, você só paga a sua assinatura do Claude ou do ChatGPT. Recursos pagos de outras IAs são opcionais, e ele pergunta antes de usar.</p>
       </details>
       <details>
         <summary>As plataformas pagam vídeo feito com IA?<svg aria-hidden="true"><use href="#i-mais"/></svg></summary>
@@ -483,15 +319,13 @@
   </div>
 </section>
 
-<!-- 12. Fechamento: o chamado ============================================================= -->
+<!-- 10. Fechamento ======================================================================== -->
 <section class="fim" id="fim" data-cap="O chamado" aria-labelledby="t-fim">
   <div class="fim__mar" data-mar aria-hidden="true"><canvas class="mar__fundo"></canvas></div>
   <div class="dentro">
-    <p class="fim__antes">Daqui a 3 meses, seu canal pode estar no ar.</p>
     <h2 data-entra id="t-fim">Toda onda tem quem entra e quem <mark>só assiste.</mark></h2>
     <a class="botao botao--grande" data-checkout href="#oferta"><span data-loja="botao">Quero entrar na onda</span><svg aria-hidden="true"><use href="#i-seta"/></svg></a>
     <p class="fim__preco">De <s data-loja="precoAntigo">[PREENCHER: preço antigo]</s> por <strong data-loja="preco">[PREENCHER: preço]</strong>, pagamento único</p>
-    <p class="fim__bonus"><span data-loja="bonusPrazo">[PREENCHER: prazo real dos bônus]</span></p>
   </div>
 </section>
 
@@ -499,8 +333,8 @@
 
 <footer class="rodape">
   <div class="dentro">
-    <p><b><span data-loja="nomeProduto">SuperVideo</span></b>, vendida por <span data-loja="vendedor">[PREENCHER: empresa]</span>, CNPJ <span data-loja="cnpj">[PREENCHER: CNPJ]</span>. <span data-loja="endereco">[PREENCHER: endereço]</span>. Contato: <a data-loja-link="contatoLink" href="#"><span data-loja="contato">[PREENCHER: WhatsApp ou e-mail]</span></a>.</p>
-    <p class="miudo">A SuperVideo é um produto digital. Não garantimos ganhos: o resultado depende do que você publica e das regras de cada plataforma, que podem mudar. As demonstrações desta página são aceleradas, e todos os vídeos foram feitos com a SuperVideo. Claude (Anthropic) e ChatGPT (OpenAI) são ferramentas de terceiros, contratadas à parte. YouTube, TikTok e Instagram são marcas de seus donos. A SuperVideo não tem vínculo com nenhuma dessas empresas.</p>
+    <p><b><span data-loja="nomeProduto">Código Viral</span></b>, vendido por <span data-loja="vendedor">[PREENCHER: empresa]</span>, CNPJ <span data-loja="cnpj">[PREENCHER: CNPJ]</span>. <span data-loja="endereco">[PREENCHER: endereço]</span>. Contato: <a data-loja-link="contatoLink" href="#"><span data-loja="contato">[PREENCHER: WhatsApp ou e-mail]</span></a>.</p>
+    <p class="miudo">O Código Viral é um produto digital. Não garantimos ganhos: o resultado depende do que você publica e das regras de cada plataforma, que podem mudar. As demonstrações desta página são ilustrações aceleradas. Claude (Anthropic) e ChatGPT (OpenAI) são ferramentas de terceiros, contratadas à parte. YouTube, TikTok e Instagram são marcas de seus donos. O Código Viral não tem vínculo com nenhuma dessas empresas.</p>
   </div>
 </footer>
 
@@ -511,6 +345,6 @@
 </div>
 
 <script src="config.js?v=6.0"></script>
-<script src="js/app/app.js?v=9.2"></script>
+<script src="js/app/app.js?v=10.0"></script>
 </body>
 </html>

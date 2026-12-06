@@ -30,5 +30,5 @@ window.SUPERVIDEO_LOJA = {
   // Textos com padrão (vazio = usa o padrão)
   botao: '',           // botão do topo. Padrão: 'Quero entrar na onda'
   botaoBarra: '',      // botão da barra fixa do rodapé. Padrão: 'Quero entrar na onda' (até ~22 caracteres)
-  nomeProduto: '',     // padrão: 'SuperVideo'
+  nomeProduto: '',     // padrão: 'Código Viral'
 };
