@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>(function(){var f=0,p=function(){if(f)return;f=1;var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap";document.head.appendChild(l)};try{new PerformanceObserver(function(e){if(e.getEntriesByName("first-contentful-paint").length)p()}).observe({type:"paint",buffered:true})}catch(e){}setTimeout(p,2500)})()</script>
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap"></noscript>
-<link rel="stylesheet" href="css/site.css?v=8.2">
+<link rel="stylesheet" href="css/site.css?v=9.4">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -55,10 +55,6 @@
     <p class="etiqueta">A nova onda da internet já começou.</p>
     <h1>Transforme a IA na sua nova <em>fonte de renda.<svg viewBox="0 0 300 20" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M3 12c28-12 46-12 72 0s46 12 74 0 46-12 74 0 46 10 74-2"/></svg></em></h1>
     <p class="topo__sub">A SuperVideo cria <b>Shorts, Reels e TikToks prontos para postar</b>, com roteiro, narração, animação, legenda e trilha, sem você aparecer, gravar ou editar.</p>
-    <div class="topo__acao">
-      <a class="botao" data-checkout data-cta-topo href="#oferta"><span data-loja="botao">Quero entrar na onda</span><svg aria-hidden="true"><use href="#i-seta"/></svg></a>
-      <p class="selo">De <s data-loja="precoAntigo">[PREENCHER: preço antigo]</s> por <strong data-loja="preco">[PREENCHER: preço]</strong> <span>pagamento único</span></p>
-    </div>
   </div>
   <div class="mar" data-mar>
     <canvas class="mar__fundo" aria-hidden="true"></canvas>
@@ -76,7 +72,10 @@
       </div>
     </div>
     <canvas class="mar__frente" aria-hidden="true"></canvas>
-    <a class="mar__ver link" href="#feitos">Ver vídeos feitos com ela</a>
+  </div>
+  <div class="topo__acao">
+    <a class="botao" data-checkout data-cta-topo href="#oferta"><span data-loja="botao">Quero entrar na onda</span><svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+    <p class="selo">De <s data-loja="precoAntigo">[PREENCHER: preço antigo]</s> por <strong data-loja="preco">[PREENCHER: preço]</strong> <span>pagamento único</span></p>
   </div>
 </header>
 
@@ -85,12 +84,40 @@
   <div class="dentro">
     <p class="etiqueta">É aqui que todo mundo trava</p>
     <h2 id="t-trava">Por que você ainda não começou</h2>
-    <ul class="trava__lista">
-      <li data-entra><span class="risco">“Não sei editar.”</span><b>Ela edita.</b></li>
-      <li data-entra><span class="risco">“Não quero aparecer.”</span><b>Nenhum vídeo precisa do seu rosto.</b></li>
-      <li data-entra><span class="risco">“Gravar a minha voz? Não.”</span><b>Ela narra.</b></li>
-      <li data-entra><span class="risco">“Não tenho tempo.”</span><b>Você pede em uma frase.</b></li>
-      <li data-entra><span class="risco">“Editor cobra por vídeo.”</span><b>Aqui você paga uma vez.</b></li>
+    <ul class="dores">
+      <li class="dor" data-entra>
+        <div class="dor__tela m-editor" aria-hidden="true">
+          <small>Linha do tempo</small>
+          <i style="--a:6%;--b:34%"></i><i style="--a:22%;--b:52%"></i><i style="--a:10%;--b:24%"></i>
+        </div>
+        <h3><span class="risco">“Não sei editar.”</span></h3>
+        <p>Ela edita.</p>
+      </li>
+      <li class="dor" data-entra>
+        <div class="dor__tela m-camera" aria-hidden="true">
+          <small><b></b>Gravando</small>
+          <span class="m-rosto"></span>
+        </div>
+        <h3><span class="risco">“Não quero aparecer.”</span></h3>
+        <p>Sem rosto e sem a sua voz: ela narra.</p>
+      </li>
+      <li class="dor" data-entra>
+        <div class="dor__tela m-relogio" aria-hidden="true">
+          <small>Editando 1 vídeo</small>
+          <span class="m-ponteiro"></span>
+          <i></i>
+        </div>
+        <h3><span class="risco">“Não tenho tempo.”</span></h3>
+        <p>Você pede em uma frase.</p>
+      </li>
+      <li class="dor" data-entra>
+        <div class="dor__tela m-recibo" aria-hidden="true">
+          <small>Editor</small>
+          <span>Vídeo 1<b>cobrado</b></span><span>Vídeo 2<b>cobrado</b></span><span>Vídeo 3<b>cobrado</b></span>
+        </div>
+        <h3><span class="risco">“Editor cobra por vídeo.”</span></h3>
+        <p>Aqui você paga uma vez.</p>
+      </li>
     </ul>
     <div class="virada">
       <p class="trava__fecho">O que travava era fazer o vídeo. <mark>Isso acabou.</mark></p>
@@ -147,13 +174,20 @@
         <button type="button" class="ficha" aria-pressed="false" data-frase="Faz um vídeo com o texto aparecendo no ritmo da narração, estilo TikTok." data-video="media/galeria/tipografia.mp4" data-poster="media/galeria/tipografia.jpg" data-etapas="roteiro|narração|texto animado|ritmo|trilha">Texto animado</button>
       </div>
     </div>
-    <div class="pedir__palco">
-      <div class="conversa" aria-live="polite">
-        <p class="conversa__voce"><span data-pedir-frase>Toque num pedido acima.</span></p>
-        <ul class="conversa__etapas" data-pedir-etapas></ul>
+    <div class="pedir__palco janela">
+      <div class="janela__topo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="7" fill="#19E3F2"/><path d="M9.5 7.5 16.5 12l-7 4.5Z" fill="#04141A"/></svg>
+        <b>SuperVideo</b>
+        <span data-pedir-fase>Passo 1 de 3 · Você pede</span>
       </div>
-      <div class="pedir__tela">
-        <video muted loop playsinline preload="none" poster="media/galeria/explicador.jpg" data-pedir-video aria-label="Vídeo feito com a SuperVideo a partir do pedido escolhido"></video>
+      <div class="janela__corpo">
+        <div class="conversa" aria-live="polite">
+          <p class="conversa__voce"><span data-pedir-frase>Toque num pedido acima.</span></p>
+          <ul class="conversa__etapas" data-pedir-etapas></ul>
+        </div>
+        <div class="pedir__tela">
+          <video muted loop playsinline preload="none" poster="media/galeria/explicador.jpg" data-pedir-video aria-label="Vídeo feito com a SuperVideo a partir do pedido escolhido"></video>
+        </div>
       </div>
       <p class="miudo">Demonstração acelerada: o tempo real depende do vídeo e do computador.</p>
     </div>
@@ -252,11 +286,6 @@
         <p>O YouTube divide a receita com você. <a class="fonte" href="https://support.google.com/youtube/answer/72851?hl=pt-BR" target="_blank" rel="noopener">Ajuda do YouTube<svg aria-hidden="true"><use href="#i-fonte"/></svg></a></p>
       </li>
     </ol>
-
-    <div class="corta">
-      <h3><svg aria-hidden="true"><use href="#i-nao"/></svg>O que as plataformas cortam</h3>
-      <p>Vídeo genérico, repetido, com cara de produção em massa. Por isso a SuperVideo faz um vídeo por vez, no seu nicho e no seu estilo. <a class="fonte" href="https://www.tubefilter.com/2026/07/13/youtube-inauthentic-content-monetization-policy-update/" target="_blank" rel="noopener">Tubefilter<svg aria-hidden="true"><use href="#i-fonte"/></svg></a></p>
-    </div>
     <p class="miudo">Regras conferidas em dezembro de 2026. Elas mudam: confira antes de contar com elas.</p>
   </div>
 </section>
@@ -275,48 +304,40 @@
 
     <div class="grupos" data-abas>
       <div class="grupos__abas" role="tablist" aria-label="O que a SuperVideo faz">
-        <button role="tab" type="button" id="aba-criar" aria-controls="painel-criar" aria-selected="true">Criar do zero</button>
-        <button role="tab" type="button" id="aba-multi" aria-controls="painel-multi" aria-selected="false" tabindex="-1">Multiplicar</button>
-        <button role="tab" type="button" id="aba-cara" aria-controls="painel-cara" aria-selected="false" tabindex="-1">Ter a sua cara</button>
-        <button role="tab" type="button" id="aba-publicar" aria-controls="painel-publicar" aria-selected="false" tabindex="-1">Publicar</button>
-        <button role="tab" type="button" id="aba-medo" aria-controls="painel-medo" aria-selected="false" tabindex="-1">Usar sem medo</button>
+        <button role="tab" type="button" id="aba-criar" aria-controls="painel-criar" aria-selected="true"><i>01</i>Criar do zero</button>
+        <button role="tab" type="button" id="aba-multi" aria-controls="painel-multi" aria-selected="false" tabindex="-1"><i>02</i>Multiplicar</button>
+        <button role="tab" type="button" id="aba-cara" aria-controls="painel-cara" aria-selected="false" tabindex="-1"><i>03</i>Ter a sua cara</button>
+        <button role="tab" type="button" id="aba-publicar" aria-controls="painel-publicar" aria-selected="false" tabindex="-1"><i>04</i>Publicar</button>
+        <button role="tab" type="button" id="aba-medo" aria-controls="painel-medo" aria-selected="false" tabindex="-1"><i>05</i>Usar sem medo</button>
       </div>
       <div class="grupos__painel" role="tabpanel" id="painel-criar" aria-labelledby="aba-criar">
-        <div>
-          <h3>Um vídeo completo a partir de um assunto.</h3>
-          <p>Explicadores, histórias com bonecos, texto animado, notícias e gráficos.</p>
-        </div>
-        <img src="media/galeria/explicador.jpg" alt="Quadro de um explicador vertical com boneco palito" width="540" height="960" loading="lazy" decoding="async">
+        <div class="grupos__palco"><div class="mini"><video muted loop playsinline preload="none" poster="media/galeria/explicador.jpg" data-src="media/galeria/explicador.mp4" aria-label="Explicador vertical feito com a SuperVideo"></video></div></div>
+        <h3>Um vídeo completo a partir de um assunto.</h3>
+        <p>Explicadores, histórias com bonecos, texto animado, notícias e gráficos.</p>
       </div>
       <div class="grupos__painel" role="tabpanel" id="painel-multi" aria-labelledby="aba-multi" hidden>
-        <div>
-          <h3>Um vídeo vira vários.</h3>
-          <p>Cortes de vídeos longos, dublagem e versões para testar.</p>
-          <p class="miudo">Cortes e dublagem só de vídeos seus ou com autorização do dono.</p>
-        </div>
+        <div class="grupos__palco"><div class="m-multi" aria-hidden="true"><span>Vídeo longo</span><i>Corte</i><i>Dublado</i><i>Versão B</i></div></div>
+        <h3>Um vídeo vira vários.</h3>
+        <p>Cortes de vídeos longos, dublagem e versões para testar.</p>
+        <p class="miudo">Cortes e dublagem só de vídeos seus ou com autorização do dono.</p>
       </div>
       <div class="grupos__painel" role="tabpanel" id="painel-cara" aria-labelledby="aba-cara" hidden>
-        <div>
-          <h3>Um canal que não parece modelo repetido.</h3>
-          <p>89 estilos visuais, as suas cores ou o estilo de um vídeo de referência.</p>
+        <div class="grupos__palco grupos__palco--par">
+          <div class="mini"><img src="media/galeria/noticia-vertical.jpg" alt="Quadro de uma notícia vertical em estilo escuro" width="540" height="960" loading="lazy" decoding="async"></div>
+          <div class="mini"><img src="media/galeria/tipografia.jpg" alt="Quadro de um vídeo de texto animado" width="540" height="960" loading="lazy" decoding="async"></div>
         </div>
-        <div class="grupos__par">
-          <img src="media/galeria/noticia-vertical.jpg" alt="Quadro de uma notícia vertical em estilo escuro" width="540" height="960" loading="lazy" decoding="async">
-          <img src="media/galeria/tipografia.jpg" alt="Quadro de um vídeo de texto animado" width="540" height="960" loading="lazy" decoding="async">
-        </div>
+        <h3>Um canal que não parece modelo repetido.</h3>
+        <p>89 estilos visuais, as suas cores ou o estilo de um vídeo de referência.</p>
       </div>
       <div class="grupos__painel" role="tabpanel" id="painel-publicar" aria-labelledby="aba-publicar" hidden>
-        <div>
-          <h3>Do vídeo pronto ao post.</h3>
-          <p>Título, descrição e três opções de capa.</p>
-        </div>
-        <img class="deitada" src="media/galeria/thumbnail.jpg" alt="Capa de vídeo feita com a SuperVideo" width="1280" height="720" loading="lazy" decoding="async">
+        <div class="grupos__palco"><img class="deitada" src="media/galeria/thumbnail.jpg" alt="Capa de vídeo feita com a SuperVideo" width="1280" height="720" loading="lazy" decoding="async"></div>
+        <h3>Do vídeo pronto ao post.</h3>
+        <p>Título, descrição e três opções de capa.</p>
       </div>
       <div class="grupos__painel" role="tabpanel" id="painel-medo" aria-labelledby="aba-medo" hidden>
-        <div>
-          <h3>Segurança para investir no canal.</h3>
-          <p>Uso comercial liberado, guia em português e atualizações. <span data-loja="atualizacoes" hidden></span></p>
-        </div>
+        <div class="grupos__palco"><ul class="m-lista" aria-hidden="true"><li>Uso comercial</li><li>Guia em português</li><li>Atualizações</li></ul></div>
+        <h3>Segurança para investir no canal.</h3>
+        <p>Uso comercial liberado, guia em português e atualizações. <span data-loja="atualizacoes" hidden></span></p>
       </div>
     </div>
     <a class="botao" data-checkout href="#oferta"><span data-loja="botao">Quero entrar na onda</span><svg aria-hidden="true"><use href="#i-seta"/></svg></a>
@@ -473,6 +494,6 @@
 </div>
 
 <script src="config.js?v=6.0"></script>
-<script src="js/app/app.js?v=7.0"></script>
+<script src="js/app/app.js?v=8.0"></script>
 </body>
 </html>

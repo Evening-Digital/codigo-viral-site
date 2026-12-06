@@ -3,7 +3,7 @@
 Uma página estática: HTML, CSS e um JavaScript pequeno já compilado em `js/app/`. Funciona em
 qualquer hospedagem de arquivos (GitHub Pages, Netlify, Vercel, Cloudflare Pages), sem servidor.
 
-Esta é a **versão 6.1**, conceito "Maré" (escuro e ciano), com a copy e a oferta enxugadas a
+Esta é a **versão 6.2**, conceito "Maré" (escuro e ciano), com a copy e a oferta enxugadas a
 partir da análise de uma página de referência (`fontes/referencia-maquina-de-reels.md`). O storytelling (as 12 seções, a ordem
 e os textos aprovados) vem do briefing; o design é novo. Ficam guardados em `fontes/`: a versão 5
 (`versao-5/`), o conceito B "No ar", que não foi o escolhido (`versao-6-b/`), as referências
@@ -24,13 +24,13 @@ Fonte Archivo (Google Fonts), larga e em caixa normal nos títulos.
 
 | # | Seção | A ideia visual |
 |---|---|---|
-| 1 | Topo | O mar em canvas e o celular na crista, com o pedido virando vídeo (marcado como acelerado). |
-| 2 | Por que você ainda não começou | As objeções riscadas, com a resposta em ciano embaixo; a virada e o primeiro botão. |
-| 3 | A onda da vez | 2017, 2020 e 2023 com uma crista desenhada e a fonte de cada dado; 2026 num bloco de mar mais claro; depois a demonstração "Você pede. Ela faz o vídeo." |
+| 1 | Topo | Texto centralizado, o celular na crista do mar logo abaixo (o pedido vira vídeo, marcado como acelerado) e o botão colado embaixo dele, na primeira tela do celular. |
+| 2 | Por que você ainda não começou | Quatro cartões de dor, cada um com uma telinha desenhada e a objeção riscada; a virada e o primeiro botão. |
+| 3 | A onda da vez | 2017, 2020 e 2023 com uma crista desenhada e a fonte de cada dado; 2026 num bloco de mar mais claro; depois a demonstração "Você pede. Ela faz o vídeo." numa janela de conversa com as três fases. |
 | 4 | Feito com a SuperVideo | Um feed de três vídeos 9:16; toca o que está no meio. Os nichos em fichas. |
 | 5 | Como funciona | Os requisitos primeiro (computador, Claude ou ChatGPT, dois programas grátis), depois quatro passos em cartões compactos. |
 | 6 | Como se ganha dinheiro com vídeo | Linhas de maré que crescem: cada degrau é um marco de monetização, com a fonte; e o que as plataformas cortam. |
-| 7 | O que você leva | Três diferenciais e os grupos de recursos em abas. |
+| 7 | O que você leva | Três diferenciais e cinco formatos em fichas numeradas, um palco por vez (vídeo, imagem ou desenho). |
 | 8 | A conta | Três linhas: editor (por vídeo), ferramenta por assinatura e a SuperVideo (uma vez). |
 | 9 | Oferta | Um cartão só: preço, parcelamento, botão, "Claude ou ChatGPT contratados à parte", "O que você recebe", selo de garantia e botão. |
 | 10 | Para quem é e para quem não é | Dois blocos lado a lado. |
@@ -89,14 +89,15 @@ npm install
 npm run build
 ```
 
-O build apaga `site/js/app/` e compila com esbuild. Os ícones são um sprite SVG escrito à mão no
+O build apaga `site/js/app/` e compila com esbuild (para só sobrescrever, rode o `esbuild` do
+`package.json` sem a parte do `rmSync`). Os ícones são um sprite SVG escrito à mão no
 começo do `index.html`. `sprite.mjs`, `src/cena.js` e as dependências `gsap` e `three` do
 `package.json` são sobras da versão 5.
 
 ## 4. Publique
 
 **Não publique sem aprovação.** A pasta `site/` é o repositório `filipejefte/supervideo-site`
-(GitHub Pages, branch `main`). No ar está a versão 6.0; a 6.1 está só no disco.
+(GitHub Pages, branch `main`). No ar está a versão 6.1; a 6.2 está só no disco.
 
 Antes de publicar:
 
@@ -113,13 +114,13 @@ Lighthouse 12, celular 390 × 844, 4G simulada, servidor local sem compressão (
 
 | Medida | Valor |
 |---|---|
-| Nota de desempenho | 96 |
+| Nota de desempenho | 98 |
 | Nota de acessibilidade | 100 |
-| Primeira pintura (FCP) | 1,2 s |
-| Maior elemento (LCP) | 1,9 s |
-| Bloqueio de linha principal (TBT) | 200 ms |
-| Mudança de layout (CLS) | 0,009 |
-| Peso da primeira carga | 241 KiB |
+| Primeira pintura (FCP) | 1,1 s |
+| Maior elemento (LCP) | 1,8 s |
+| Bloqueio de linha principal (TBT) | 140 ms |
+| Mudança de layout (CLS) | 0,006 |
+| Peso da primeira carga | 250 KiB |
 
 A fonte só é pedida depois da primeira pintura (script curto no `<head>`), e o mar só começa a
 se mexer depois que a página carregou, a 30 quadros por segundo e só enquanto está na tela. A
@@ -139,6 +140,7 @@ galeria nas abas de "O que você leva". Os vídeos horizontais ficaram de fora.
   seção 3 é uma simulação, marcada na página como acelerada.
 - Bônus, prazo dos bônus, garantia, parcelamento, CNPJ, contato e checkout: sem dados, nada foi
   inventado.
-- A versão 6.1 está só no disco: no ar continua a 6.0 (commit `1d1797f`).
+- A versão 6.2 está só no disco: no ar continua a 6.1 (commit `402438d`).
+- As telinhas dos cartões de dor e os palcos "Multiplicar" e "Usar sem medo" são desenhos, não capturas.
 - O preço do CapCut (R$ 87,90 por mês, consultado em 05/12/2026) pode variar por região; confira.
 - As regras de monetização mudam; revise as fontes antes de publicar e a cada poucos meses.
