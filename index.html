@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>(function(){var f=0,p=function(){if(f)return;f=1;var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@1&display=swap";document.head.appendChild(l)};try{new PerformanceObserver(function(e){if(e.getEntriesByName("first-contentful-paint").length)p()}).observe({type:"paint",buffered:true})}catch(e){}setTimeout(p,2500)})()</script>
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@1&display=swap"></noscript>
-<link rel="stylesheet" href="css/site.css?v=12.1">
+<link rel="stylesheet" href="css/site.css?v=13.0">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -89,12 +89,14 @@
       <h2 data-entra id="t-pede">Você pede,<br>ele <em>faz o vídeo.</em></h2>
       <p class="sub">Escreva o assunto como numa conversa com o Claude ou o ChatGPT. O Código Viral faz o resto.</p>
     </div>
-    <div class="chat" data-pedir data-frases="Faz um vídeo de 60 segundos explicando por que o gelo flutua.|Transforma essa notícia num vídeo vertical, com manchete animada.|Faz um vídeo com o texto aparecendo no ritmo da narração." role="img" aria-label="Ilustração de uma conversa: você escreve o pedido, o Código Viral faz roteiro, narração, animação, legenda e trilha, e entrega o vídeo pronto.">
-      <div class="chat__topo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="7" fill="#19E3F2"/><path d="M9.5 7.5 16.5 12l-7 4.5Z" fill="#04141A"/></svg><div><b>Novo vídeo</b><small>Claude</small></div></div>
+    <div class="chat" data-pedir data-frases="Faz um vídeo de 60 segundos explicando por que o gelo flutua.|Transforma essa notícia num vídeo vertical, com manchete animada.|Faz um vídeo com o texto aparecendo no ritmo da narração." role="img" aria-label="Ilustração de uma conversa: você escreve o pedido, o Código Viral faz roteiro, narração, animação, legenda e trilha, mostra a prévia e entrega o vídeo pronto.">
+      <div class="chat__topo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="7" fill="#6AD3DF"/><path d="M9.5 7.5 16.5 12l-7 4.5Z" fill="#04141A"/></svg><div><b>Novo vídeo</b><small>Claude</small></div></div>
       <div class="chat__corpo">
         <p class="chat__ola" data-pedir-ola>Código Viral instalado. O que vamos criar?</p>
         <p class="chat__voce" data-pedir-bolha><span data-pedir-frase>Faz um vídeo de 60 segundos explicando por que o gelo flutua.</span></p>
         <ul class="chat__etapas" data-pedir-etapas><li>roteiro</li><li>narração</li><li>animação</li><li>legenda</li><li>trilha</li></ul>
+        <p class="chat__previa" data-pedir-previa>Prévia pronta. Quer mudar algo?</p>
+        <p class="chat__ok" data-pedir-ok>Ficou ótimo, pode finalizar.</p>
         <p class="chat__arquivo" data-pedir-arquivo><i>MP4</i><span><b>video-pronto.mp4</b>Pronto para postar</span></p>
       </div>
       <div class="chat__pe">
@@ -142,7 +144,25 @@
   </div>
 </section>
 
-<!-- 5. Formatos: uma vaga de vídeo e as fichas ============================================ -->
+<!-- 5. O que ele faz em cada vídeo: seis telinhas vivas ================================== -->
+<section class="sec sec--2 faz" id="faz" data-cap="O que ele faz" aria-labelledby="t-faz">
+  <div class="dentro">
+    <div class="cabeca">
+      <p class="pilula">Em cada vídeo</p>
+      <h2 data-entra id="t-faz">Tudo o que um editor <em>faria por você</em></h2>
+    </div>
+    <ul class="faz__lista">
+      <li class="cartaz" data-entra><div class="cartaz__tela t-roteiro" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>Escreve o roteiro</h3><p>A partir de uma frase sua.</p></li>
+      <li class="cartaz" data-entra><div class="cartaz__tela t-voz" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>Narra por você</h3><p>Sem gravar a sua voz.</p></li>
+      <li class="cartaz" data-entra><div class="cartaz__tela t-legenda" aria-hidden="true"><b style="--i:0">por</b><b style="--i:1">que</b><b style="--i:2">o</b><b style="--i:3">gelo</b><b style="--i:4">flutua</b></div><h3>Legenda no ritmo</h3><p>Palavra por palavra, junto com a fala.</p></li>
+      <li class="cartaz" data-entra><div class="cartaz__tela t-estilos" aria-hidden="true"><i style="--i:0;--c:#6AD3DF"></i><i style="--i:1;--c:#DDFBFF"></i><i style="--i:2;--c:#FF8A73"></i><i style="--i:3;--c:#9DB0BE"></i><i style="--i:4;--c:#F3D58A"></i><i style="--i:5;--c:#B9A7F0"></i></div><h3>89 estilos visuais</h3><p>Ou as cores do seu canal.</p></li>
+      <li class="cartaz" data-entra><div class="cartaz__tela t-trilha" aria-hidden="true"><i></i><small>Trilha original</small></div><h3>Cria a trilha</h3><p>Livre de direitos autorais.</p></li>
+      <li class="cartaz" data-entra><div class="cartaz__tela t-capas" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></div><h3>Título e capas</h3><p>Três opções de capa por vídeo.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6. Formatos: uma vaga de vídeo e as fichas ============================================ -->
 <section class="sec vitrine claro" id="formatos" data-cap="Formatos" aria-labelledby="t-formatos">
   <div class="dentro">
     <div class="cabeca">
@@ -252,8 +272,8 @@
     </ul>
     <div class="cartao">
       <p class="cartao__pilula">Pagamento único</p>
-      <div class="cena" aria-hidden="true"><span>Seu pedido</span><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="7" fill="#19E3F2"/><path d="M9.5 7.5 16.5 12l-7 4.5Z" fill="#04141A"/></svg><i></i><span>Vídeo pronto</span></div>
-      <h3 class="cartao__nome"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="7" fill="#19E3F2"/><path d="M9.5 7.5 16.5 12l-7 4.5Z" fill="#04141A"/></svg><span data-loja="nomeProduto">Código Viral</span></h3>
+      <div class="cena" aria-hidden="true"><span>Seu pedido</span><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="7" fill="#6AD3DF"/><path d="M9.5 7.5 16.5 12l-7 4.5Z" fill="#04141A"/></svg><i></i><span>Vídeo pronto</span></div>
+      <h3 class="cartao__nome"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="7" fill="#6AD3DF"/><path d="M9.5 7.5 16.5 12l-7 4.5Z" fill="#04141A"/></svg><span data-loja="nomeProduto">Código Viral</span></h3>
       <p class="cartao__desc">Shorts, Reels e TikToks prontos para postar.</p>
       <p class="cartao__de">de <s data-loja="precoAntigo">[PREENCHER: preço antigo]</s> por</p>
       <p class="cartao__valor" data-loja="preco">[PREENCHER: preço]</p>
@@ -272,7 +292,7 @@
       </ul>
 
       <div class="garantia">
-        <svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><circle cx="48" cy="48" r="43" stroke="#19E3F2" stroke-width="6" stroke-dasharray="7.5 6" stroke-linecap="round"/><circle cx="48" cy="48" r="33" fill="#0D3247" stroke="#DDFBFF" stroke-opacity=".5" stroke-width="1.5"/><path d="m35 49 9 9 17-19" stroke="#19E3F2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><circle cx="48" cy="48" r="43" stroke="#6AD3DF" stroke-width="6" stroke-dasharray="7.5 6" stroke-linecap="round"/><circle cx="48" cy="48" r="33" fill="#0D3247" stroke="#DDFBFF" stroke-opacity=".5" stroke-width="1.5"/><path d="m35 49 9 9 17-19" stroke="#6AD3DF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <h3>Garantia</h3>
         <p data-loja="garantia">[PREENCHER: garantia]</p>
       </div>
@@ -338,7 +358,7 @@
 
 <footer class="rodape">
   <div class="dentro">
-    <p class="marca"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="7" fill="#19E3F2"/><path d="M9.5 7.5 16.5 12l-7 4.5Z" fill="#04141A"/></svg><span data-loja="nomeProduto">Código Viral</span></p>
+    <p class="marca"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="7" fill="#6AD3DF"/><path d="M9.5 7.5 16.5 12l-7 4.5Z" fill="#04141A"/></svg><span data-loja="nomeProduto">Código Viral</span></p>
     <p>Vendido por <span data-loja="vendedor">[PREENCHER: empresa]</span>, CNPJ <span data-loja="cnpj">[PREENCHER: CNPJ]</span>. <span data-loja="endereco">[PREENCHER: endereço]</span>. Contato: <a data-loja-link="contatoLink" href="#"><span data-loja="contato">[PREENCHER: WhatsApp ou e-mail]</span></a>.</p>
     <p class="miudo">O Código Viral é um produto digital. Não garantimos ganhos: o resultado depende do que você publica e das regras de cada plataforma, que podem mudar. As demonstrações desta página são ilustrações aceleradas. Claude (Anthropic) e ChatGPT (OpenAI) são ferramentas de terceiros, contratadas à parte. YouTube, TikTok e Instagram são marcas de seus donos. O Código Viral não tem vínculo com nenhuma dessas empresas.</p>
   </div>
@@ -351,6 +371,6 @@
 </div>
 
 <script src="config.js?v=6.0"></script>
-<script src="js/app/app.js?v=11.0"></script>
+<script src="js/app/app.js?v=12.0"></script>
 </body>
 </html>

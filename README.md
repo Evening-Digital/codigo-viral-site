@@ -8,6 +8,9 @@
 > passos), na prática (linha de montagem + "Funciona com"), formatos (seção clara, uma vaga 9:16
 > e seis fichas), como se ganha, o que trava (+ cartão de virada), o que você precisa e a
 > oferta, perguntas (seção clara) e fechamento. Não há barra no alto; a barra fixa de baixo fica.
+> **Versão 9:** o destaque ficou mais suave (o ciano `#6AD3DF` sobra para botões e detalhes; as
+> palavras em destaque, o preço e o "2026" ficaram em branco-espuma), entrou a seção "O que ele
+> faz" (seis telinhas animadas em CSS) e a conversa simulada ganhou a prévia e a aprovação.
 > **Não há nenhum vídeo na página:** as duas vagas estão marcadas no HTML com o comentário
 > `VAGA` (a `.aparelho` do topo e a `.vitrine__cel` dos formatos).
 > O que está abaixo descreve a versão 6 e vale só como histórico.
