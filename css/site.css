@@ -153,7 +153,7 @@ mark { background: none; color: var(--ciano); }
 .grupos__painel h3 { font-size: clamp(24px, 6.6vw, 34px); line-height: 1.1; font-weight: 580; letter-spacing: -.03em; text-wrap: balance; }
 .grupos__painel p { margin: 10px auto 0; max-width: 34ch; color: #44586A; }
 .grupos__painel:not([hidden]) > * { animation: surge .45s cubic-bezier(.2, .8, .2, 1) backwards; }
-@keyframes surge { from { opacity: 0; transform: translateY(12px); } }
+@keyframes surge { from { transform: translateY(14px); } }
 
 /* ---------- 5. a onda da vez ---------- */
 .onda { padding-bottom: 0; }
