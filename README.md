@@ -29,6 +29,24 @@ diz o que a SuperVideo é), feito com ela, como funciona, o que você leva, a co
 quem é, perguntas e fechamento. A tabela abaixo descreve cada seção, ainda com a numeração do
 briefing.
 
+## O que se mexe sozinho (versão 6.4)
+
+A página foi pensada para parecer um vídeo: quase toda seção tem algo em movimento.
+
+- Faixa de palavras correndo logo abaixo do topo, e os nichos numa faixa que corre ao contrário.
+- Uma linha de onda que corre na borda de cima das seções de fundo mais claro.
+- As telinhas dos cartões de dor: a agulha do editor anda, o relógio gira, o recibo "cobra".
+- A demonstração "Você pede" troca de pedido sozinha, em ciclo, até alguém tocar numa ficha.
+- Os quatro passos se acendem em sequência, e a "linha de montagem" logo abaixo mostra roteiro,
+  narração, animação, legenda e trilha sendo montados até "Vídeo pronto".
+- Os formatos passam sozinhos: a ficha ativa enche e dá a vez à próxima, até alguém tocar.
+- Títulos entram ao rolar, "200 bilhões" conta, os itens da oferta entram em fila, o selo gira.
+- Onde o navegador permite, o "2026" e os cartões grandes crescem presos à rolagem.
+
+Cada seção só anima enquanto está na tela (classe `.parado`, posta pelo JavaScript). Com
+"menos movimento" ou economia de dados nada disso roda e os ciclos automáticos não acontecem.
+O bloco fica no fim do `css/site.css`, antes de "telas largas".
+
 ## A página, seção por seção
 
 | # | Seção | A ideia visual |
@@ -106,7 +124,7 @@ começo do `index.html`. `sprite.mjs`, `src/cena.js` e as dependências `gsap` e
 ## 4. Publique
 
 **Não publique sem aprovação.** A pasta `site/` é o repositório `filipejefte/supervideo-site`
-(GitHub Pages, branch `main`). No ar está a versão 6.2; a 6.3 está só no disco.
+(GitHub Pages, branch `main`). No ar está a versão 6.3; a 6.4 está só no disco.
 
 Antes de publicar:
 
@@ -123,13 +141,13 @@ Lighthouse 12, celular 390 × 844, 4G simulada, servidor local sem compressão (
 
 | Medida | Valor |
 |---|---|
-| Nota de desempenho | 98 |
+| Nota de desempenho | 94 a 96 |
 | Nota de acessibilidade | 100 |
 | Primeira pintura (FCP) | 1,1 s |
-| Maior elemento (LCP) | 1,8 s |
-| Bloqueio de linha principal (TBT) | 140 ms |
+| Maior elemento (LCP) | 2,0 s |
+| Bloqueio de linha principal (TBT) | 180 a 270 ms |
 | Mudança de layout (CLS) | 0,006 |
-| Peso da primeira carga | 250 KiB |
+| Peso da primeira carga | 262 KiB |
 
 A fonte só é pedida depois da primeira pintura (script curto no `<head>`), e o mar só começa a
 se mexer depois que a página carregou, a 30 quadros por segundo e só enquanto está na tela. A
@@ -149,7 +167,8 @@ galeria nas abas de "O que você leva". Os vídeos horizontais ficaram de fora.
   seção 3 é uma simulação, marcada na página como acelerada.
 - Bônus, prazo dos bônus, garantia, parcelamento, CNPJ, contato e checkout: sem dados, nada foi
   inventado.
-- A versão 6.3 está só no disco: no ar continua a 6.2 (commit `fde8f67`).
+- A versão 6.4 está só no disco: no ar continua a 6.3 (commit `eea70d1`).
+- A "linha de montagem" em "Como funciona" é uma ilustração (está escrito na página).
 - As telinhas dos cartões de dor e os palcos "Multiplicar" e "Usar sem medo" são desenhos, não capturas.
 - O preço do CapCut (R$ 87,90 por mês, consultado em 05/12/2026) pode variar por região; confira.
 - As regras de monetização mudam; revise as fontes antes de publicar e a cada poucos meses.

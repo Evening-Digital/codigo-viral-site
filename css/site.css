@@ -335,6 +335,110 @@ h1 em path { stroke: var(--ciano); stroke-width: 5; stroke-linecap: round; strok
 .fixa .a-preencher { font-size: 12px; }
 .fixa .botao { flex: 1; min-height: 52px; font-size: 15.5px; border-radius: 13px; padding: 0 12px; }
 
+/* =====================================================================================
+   Página viva: tudo o que se mexe sozinho. Cada seção só anima enquanto está na tela
+   (a classe .parado vem do JavaScript) e nada disso roda com "menos movimento".
+   ===================================================================================== */
+.parado *, .parado *::before, .parado *::after, .parado::before { animation-play-state: paused !important; }
+
+/* faixas que correm */
+.faixa { overflow: hidden; border-block: 1px solid var(--linha); padding: 13px 0; background: var(--fundo); }
+.faixa__trilho { display: flex; width: max-content; animation: corre 26s linear infinite; }
+.faixa__grupo { display: flex; align-items: center; gap: 26px; padding-right: 26px; flex: none; }
+.faixa__grupo span { display: flex; align-items: center; gap: 26px; font-size: 15px; font-weight: 720; font-stretch: 108%; letter-spacing: .01em; color: var(--espuma); white-space: nowrap; }
+.faixa__grupo span::after { content: ""; width: 22px; height: 8px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 16' fill='none'%3E%3Cpath d='M0 8c10-8 20-8 40 0s30 8 40 0' stroke='%2319E3F2' stroke-opacity='.55' stroke-width='1.6'/%3E%3C/svg%3E") center / contain no-repeat; }
+.faixa--fichas { border: 0; padding: 4px 0; margin: 14px calc(var(--lado) * -1) 0; background: none; }
+.faixa--fichas .faixa__trilho { animation-duration: 30s; animation-direction: reverse; }
+.faixa--fichas .faixa__grupo { gap: 8px; padding-right: 8px; margin-top: 0; flex-wrap: nowrap; }
+.faixa--fichas li { white-space: nowrap; }
+@keyframes corre { to { transform: translateX(-50%); } }
+
+/* a maré na borda das seções */
+.ganha::before, .pede::before, .como::before, .conta::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 16' fill='none'%3E%3Cpath d='M0 8c10-8 20-8 40 0s30 8 40 0' stroke='%2319E3F2' stroke-opacity='.55' stroke-width='1.6'/%3E%3C/svg%3E") 0 0 / 80px 16px repeat-x; animation: mare 5s linear infinite; pointer-events: none; }
+@keyframes mare { to { background-position: 80px 0; } }
+
+/* botões: a seta chama */
+.botao { position: relative; overflow: hidden; }
+.botao svg { animation: chama 1.8s ease-in-out infinite; }
+@keyframes chama { 50% { transform: translateX(5px); } }
+
+/* as telinhas das dores */
+.m-editor::after { animation: agulha 3.2s ease-in-out infinite alternate; }
+@keyframes agulha { from { left: 12%; } to { left: 86%; } }
+.m-ponteiro::before { animation: gira 3s linear infinite; }
+.m-ponteiro::after { animation: gira 18s linear infinite; }
+@keyframes gira { to { rotate: 380deg; } }
+.m-recibo span b { animation: cobra 2.4s ease-in-out infinite; }
+.m-recibo span:nth-of-type(2) b { animation-delay: .5s; }
+.m-recibo span:nth-of-type(3) b { animation-delay: 1s; }
+@keyframes cobra { 0%, 100% { opacity: .35; } 30%, 60% { opacity: 1; } }
+
+/* os quatro passos se acendem em sequência */
+.passo { animation: vez 10s ease-in-out infinite; }
+.passo .passo__n { animation: vez-n 10s ease-in-out infinite; }
+.passo:nth-child(2), .passo:nth-child(2) .passo__n { animation-delay: 2.5s; }
+.passo:nth-child(3), .passo:nth-child(3) .passo__n { animation-delay: 5s; }
+.passo:nth-child(4), .passo:nth-child(4) .passo__n { animation-delay: 7.5s; }
+@keyframes vez { 0%, 24% { border-color: var(--ciano); background-color: #0E2A3C; } 30%, 100% { border-color: var(--linha); background-color: var(--painel); } }
+@keyframes vez-n { 0%, 24% { background-color: var(--ciano); color: var(--sobre); } 30%, 100% { background-color: rgba(25, 227, 242, .14); color: var(--ciano); } }
+
+/* a linha de montagem */
+.montagem { margin-top: 20px; background: var(--painel); border: 1px solid var(--linha); border-radius: 22px; padding: 16px 14px 14px; max-width: 720px; text-align: left; }
+.montagem__pedido { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: rgba(3, 8, 16, .55); border: 1px solid var(--linha); }
+.montagem__pedido b { flex: none; font-size: 12.5px; font-weight: 750; padding: 4px 9px; border-radius: 8px; background: var(--ciano); color: var(--sobre); }
+.montagem__pedido p { font-size: 14.5px; line-height: 1.3; font-weight: 560; }
+.montagem__pistas { position: relative; margin-top: 14px; display: grid; gap: 8px; }
+.pista { display: grid; grid-template-columns: 76px 1fr; align-items: center; gap: 10px; }
+.pista span { font-size: 13px; font-weight: 700; color: var(--suave); animation: acende 12s linear infinite backwards; animation-delay: calc(var(--i) * 1.5s); }
+.pista i { height: 30px; border-radius: 8px; background-color: rgba(221, 251, 255, .05); animation: monta 12s linear infinite backwards; animation-delay: calc(var(--i) * 1.5s); }
+.pista__texto { background-image: linear-gradient(90deg, var(--espuma) 0 26%, transparent 26% 30%, var(--espuma) 30% 58%, transparent 58% 62%, var(--espuma) 62% 80%, transparent 80% 84%, var(--espuma) 84% 96%, transparent 96%); background-size: calc(100% - 16px) 5px; background-position: 8px 50%; background-repeat: no-repeat; }
+.pista__onda { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 20' fill='%2319E3F2'%3E%3Crect x='1' y='7' width='2' height='6' rx='1'/%3E%3Crect x='6' y='3' width='2' height='14' rx='1'/%3E%3Crect x='11' y='6' width='2' height='8' rx='1'/%3E%3Crect x='16' y='1' width='2' height='18' rx='1'/%3E%3Crect x='21' y='5' width='2' height='10' rx='1'/%3E%3Crect x='26' y='8' width='2' height='4' rx='1'/%3E%3Crect x='31' y='2' width='2' height='16' rx='1'/%3E%3Crect x='36' y='6' width='2' height='8' rx='1'/%3E%3Crect x='41' y='4' width='2' height='12' rx='1'/%3E%3C/svg%3E"); background-size: 48px 20px; background-position: 4px 50%; background-repeat: repeat-x; }
+.pista__onda--b { opacity: .6; background-size: 34px 14px; }
+.pista__quadros { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 20'%3E%3Crect width='34' height='20' rx='4' fill='%2319E3F2' fill-opacity='.5'/%3E%3C/svg%3E"); background-size: 38px 20px; background-position: 4px 50%; background-repeat: repeat-x; }
+.pista__blocos { background-image: linear-gradient(90deg, var(--coral) 0 18%, transparent 18% 22%, var(--coral) 22% 47%, transparent 47% 51%, var(--coral) 51% 66%, transparent 66% 70%, var(--coral) 70% 94%, transparent 94%); background-size: calc(100% - 16px) 9px; background-position: 8px 50%; background-repeat: no-repeat; }
+.montagem__agulha { position: absolute; top: -4px; bottom: -4px; left: 86px; width: 2px; border-radius: 2px; background: var(--espuma); animation: varre 12s linear infinite; }
+.montagem__fim { margin-top: 12px; display: flex; justify-content: flex-end; }
+.montagem__fim span { font-size: 13px; font-weight: 750; padding: 5px 11px; border-radius: 99px; background: var(--ciano); color: var(--sobre); animation: pronto 12s linear infinite; }
+.montagem__nota { margin-top: 10px; }
+@keyframes monta { 0% { clip-path: inset(0 100% 0 0); } 14% { clip-path: inset(0 0 0 0); } 92% { clip-path: inset(0 0 0 0); opacity: 1; } 99%, 100% { clip-path: inset(0 0 0 0); opacity: 0; } }
+@keyframes acende { 0%, 14% { color: var(--ciano); } 20%, 100% { color: var(--suave); } }
+@keyframes varre { 0% { left: 86px; opacity: 1; } 62% { left: calc(100% - 2px); opacity: 1; } 68%, 100% { left: calc(100% - 2px); opacity: 0; } }
+@keyframes pronto { 0%, 60% { opacity: .25; transform: scale(.96); } 66%, 92% { opacity: 1; transform: none; } 100% { opacity: .25; transform: scale(.96); } }
+
+/* formatos: a ficha ativa enche e passa a vez */
+.grupos__abas button { position: relative; overflow: hidden; }
+.grupos.auto .grupos__abas button[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--sobre); opacity: .45; transform-origin: 0 50%; animation: enche 6s linear forwards; }
+@keyframes enche { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.grupos__painel:not([hidden]) .grupos__palco > * { animation: surge .5s cubic-bezier(.2, .8, .2, 1) backwards; }
+.grupos__painel:not([hidden]) h3, .grupos__painel:not([hidden]) p { animation: surge .5s .08s cubic-bezier(.2, .8, .2, 1) backwards; }
+@keyframes surge { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+.m-multi i { animation: brota 4.5s ease-in-out infinite backwards; }
+.m-multi i:nth-of-type(2) { animation-delay: .35s; }
+.m-multi i:nth-of-type(3) { animation-delay: .7s; }
+@keyframes brota { 0% { opacity: 0; transform: translateY(-16px) scale(.9); } 14%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+
+/* oferta: os itens entram em fila e o selo gira */
+.js .cartao__itens[data-entra] { opacity: 1; transform: none; }
+.js .cartao__itens:not(.viu) li { opacity: 0; transform: translateY(14px); }
+.cartao__itens li { transition: opacity .45s ease, transform .5s cubic-bezier(.2, .8, .2, 1); }
+.cartao__itens li:nth-child(2) { transition-delay: .07s; } .cartao__itens li:nth-child(3) { transition-delay: .14s; }
+.cartao__itens li:nth-child(4) { transition-delay: .21s; } .cartao__itens li:nth-child(5) { transition-delay: .28s; }
+.cartao__itens li:nth-child(6) { transition-delay: .35s; } .cartao__itens li:nth-child(7) { transition-delay: .42s; }
+.cartao__itens li:nth-child(8) { transition-delay: .49s; }
+.garantia svg circle:first-child { transform-origin: 50% 50%; animation: gira-selo 36s linear infinite; }
+@keyframes gira-selo { to { transform: rotate(360deg); } }
+.degrau::before { background-image: linear-gradient(90deg, var(--ciano), var(--espuma), var(--ciano)); background-size: 200% 100%; animation: escorre 3.5s linear infinite; }
+@keyframes escorre { from { background-position: 0 0; } to { background-position: 200% 0; } }
+
+/* movimento preso à rolagem, onde o navegador sabe fazer */
+@supports (animation-timeline: view()) {
+  .agora__ano { animation: desliza linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  .janela, .cartao, .montagem, .grupos__palco { animation: cresce linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  .feed__item { animation: cresce linear both; animation-timeline: view(inline); animation-range: entry 0% entry 80%; }
+  @keyframes desliza { from { transform: translateX(-16%); opacity: .25; } }
+  @keyframes cresce { from { transform: scale(.93); } }
+}
+
 /* ---------- telas largas ---------- */
 @media (min-width: 900px) {
   :root { --lado: 56px; }
@@ -419,7 +523,7 @@ h1 em path { stroke: var(--ciano); stroke-width: 5; stroke-linecap: round; strok
 /* ---------- menos movimento ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js [data-entra] { opacity: 1; transform: none; }
+  .js [data-entra], .js .cartao__itens:not(.viu) li { opacity: 1; transform: none; }
   .js .degrau::before { transform: none; }
   .js .ondas__item .ondas__crista path { stroke-dashoffset: 0; }
   h1 em path { stroke-dashoffset: 0; }
