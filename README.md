@@ -1,12 +1,16 @@
 # Site de vendas do Código Viral
 
-> **Versão 7 (06/12/2026).** O produto passou a se chamar **Código Viral** (o repositório e o
-> endereço continuam `supervideo-site`). A página foi enxugada para 10 seções: topo com a vaga do
-> vídeo de apresentação (VSL), a onda da vez, como se ganha, o que trava, você pede, exemplos,
-> como funciona, oferta, perguntas e fechamento. Saíram "o que você leva", "a conta" e "para quem
-> é". **Não há nenhum vídeo na página:** onde um vídeo vai entrar existe uma vaga (`.vaga`),
-> marcada no HTML com o comentário `VAGA`: `.vsl__quadro` (16:9, topo), `.pedir__tela` (9:16) e
-> as três `.feed__tela` (9:16). O que está abaixo descreve a versão 6 e vale só como histórico.
+> **Versão 8 (06/12/2026).** Produto: **Código Viral** (o repositório e o endereço continuam
+> `supervideo-site`). A página foi refeita no molde de maquina.igorhenrique.com, mantendo a
+> identidade "Maré" (escuro + ciano, o mar em canvas). Folha de estilo nova (`css/site.css`),
+> títulos em peso médio com uma palavra em itálico serifado (Instrument Serif), botões em pílula.
+> Dez seções: topo com a vaga da VSL vertical, você pede (conversa simulada + 3 passos), na
+> prática (linha de montagem + "Funciona com"), formatos (seção clara, uma vaga 9:16 e seis
+> fichas), a onda da vez, como se ganha, o que trava (+ cartão de virada), o que você precisa e a
+> oferta, perguntas (seção clara) e fechamento. Não há barra no alto; a barra fixa de baixo fica.
+> **Não há nenhum vídeo na página:** as duas vagas estão marcadas no HTML com o comentário
+> `VAGA` (a `.aparelho` do topo e a `.vitrine__cel` dos formatos).
+> O que está abaixo descreve a versão 6 e vale só como histórico.
 
 Uma página estática: HTML, CSS e um JavaScript pequeno já compilado em `js/app/`. Funciona em
 qualquer hospedagem de arquivos (GitHub Pages, Netlify, Vercel, Cloudflare Pages), sem servidor.
