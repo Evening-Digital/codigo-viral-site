@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>(function(){var f=0,p=function(){if(f)return;f=1;var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@1&display=swap";document.head.appendChild(l)};try{new PerformanceObserver(function(e){if(e.getEntriesByName("first-contentful-paint").length)p()}).observe({type:"paint",buffered:true})}catch(e){}setTimeout(p,2500)})()</script>
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@1&display=swap"></noscript>
-<link rel="stylesheet" href="css/site.css?v=13.0">
+<link rel="stylesheet" href="css/site.css?v=14.0">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -29,6 +29,8 @@
   <symbol id="i-ok" viewBox="0 0 16 16" fill="none"><path d="m3 8.5 3.2 3.2L13 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-nao" viewBox="0 0 16 16" fill="none"><path d="m4 4 8 8m0-8-8 8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
   <symbol id="i-mais" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-som" viewBox="0 0 16 16" fill="none"><path d="M2.5 6.2v3.6h2.4L8 12.6V3.4L4.9 6.2H2.5Z" fill="currentColor"/><path d="M10.4 5.6a3.4 3.4 0 0 1 0 4.8M12.3 3.8a6 6 0 0 1 0 8.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-mudo" viewBox="0 0 16 16" fill="none"><path d="M2.5 6.2v3.6h2.4L8 12.6V3.4L4.9 6.2H2.5Z" fill="currentColor"/><path d="m10.6 6 3.6 4m0-4-3.6 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
   <symbol id="i-fonte" viewBox="0 0 16 16" fill="none"><path d="M6 3H3v10h10v-3M9 3h4v4m0-4L7.5 8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -171,23 +173,24 @@
       <p class="sub">Da curiosidade de 30 segundos ao corte de um vídeo longo.</p>
     </div>
     <div class="grupos" data-abas>
-      <!-- VAGA DE VÍDEO (9:16): um exemplo por formato -->
-      <div class="vitrine__cel aparelho"><div class="vaga"><span data-abas-rotulo>Vídeo de exemplo: Curiosidade</span></div></div>
+      <!-- VÍDEOS DE EXEMPLO (9:16): cada aba aponta o arquivo em data-video e a capa em data-capa; aba sem data-video mostra a vaga -->
+      <div class="vitrine__cel aparelho"><div class="tela"><video data-abas-video playsinline muted preload="none" poster="media/exemplos/curiosidade.jpg" aria-label="Vídeo de exemplo do formato escolhido"></video><div class="vaga" data-abas-vaga hidden><span data-abas-rotulo>Vídeo de exemplo: Curiosidade</span></div><button class="som" type="button" data-abas-som aria-pressed="false" aria-label="Ligar o som"><svg class="som__nao" aria-hidden="true"><use href="#i-mudo"/></svg><svg class="som__sim" aria-hidden="true"><use href="#i-som"/></svg></button></div></div>
       <div class="grupos__abas" role="tablist" aria-label="Formatos de vídeo">
-        <button role="tab" type="button" id="aba-curiosidade" aria-controls="painel-curiosidade" aria-selected="true" data-rotulo="Vídeo de exemplo: Curiosidade"><i>01</i>Curiosidade</button>
-        <button role="tab" type="button" id="aba-noticia" aria-controls="painel-noticia" aria-selected="false" tabindex="-1" data-rotulo="Vídeo de exemplo: Notícia"><i>02</i>Notícia</button>
-        <button role="tab" type="button" id="aba-texto" aria-controls="painel-texto" aria-selected="false" tabindex="-1" data-rotulo="Vídeo de exemplo: Texto animado"><i>03</i>Texto animado</button>
-        <button role="tab" type="button" id="aba-historia" aria-controls="painel-historia" aria-selected="false" tabindex="-1" data-rotulo="Vídeo de exemplo: História"><i>04</i>História</button>
-        <button role="tab" type="button" id="aba-corte" aria-controls="painel-corte" aria-selected="false" tabindex="-1" data-rotulo="Vídeo de exemplo: Corte"><i>05</i>Corte</button>
-        <button role="tab" type="button" id="aba-dublagem" aria-controls="painel-dublagem" aria-selected="false" tabindex="-1" data-rotulo="Vídeo de exemplo: Dublagem"><i>06</i>Dublagem</button>
+        <button role="tab" type="button" id="aba-curiosidade" data-video="media/exemplos/curiosidade.mp4" data-capa="media/exemplos/curiosidade.jpg" aria-controls="painel-curiosidade" aria-selected="true" data-rotulo="Vídeo de exemplo: Curiosidade"><i>01</i>Curiosidade</button>
+        <button role="tab" type="button" id="aba-noticia" data-video="media/exemplos/noticia.mp4" data-capa="media/exemplos/noticia.jpg" aria-controls="painel-noticia" aria-selected="false" tabindex="-1" data-rotulo="Vídeo de exemplo: Notícia"><i>02</i>Notícia</button>
+        <button role="tab" type="button" id="aba-texto" data-video="media/exemplos/texto.mp4" data-capa="media/exemplos/texto.jpg" aria-controls="painel-texto" aria-selected="false" tabindex="-1" data-rotulo="Vídeo de exemplo: Texto animado"><i>03</i>Texto animado</button>
+        <button role="tab" type="button" id="aba-historia" data-video="media/exemplos/historia.mp4" data-capa="media/exemplos/historia.jpg" aria-controls="painel-historia" aria-selected="false" tabindex="-1" data-rotulo="Vídeo de exemplo: História"><i>04</i>História</button>
+        <button role="tab" type="button" id="aba-corte" aria-controls="painel-corte" aria-selected="false" tabindex="-1" data-rotulo="Vaga: corte de um vídeo seu"><i>05</i>Corte</button>
+        <button role="tab" type="button" id="aba-dublagem" aria-controls="painel-dublagem" aria-selected="false" tabindex="-1" data-rotulo="Vaga: dublagem"><i>06</i>Dublagem</button>
       </div>
       <div class="grupos__painel" role="tabpanel" id="painel-curiosidade" aria-labelledby="aba-curiosidade"><h3>Um assunto vira explicação.</h3><p>Roteiro, narração e animação a partir de uma frase.</p></div>
       <div class="grupos__painel" role="tabpanel" id="painel-noticia" aria-labelledby="aba-noticia" hidden><h3>A notícia vira vídeo vertical.</h3><p>Com manchete animada e legenda.</p></div>
       <div class="grupos__painel" role="tabpanel" id="painel-texto" aria-labelledby="aba-texto" hidden><h3>As palavras no ritmo da voz.</h3><p>O texto aparece na tela junto com a narração.</p></div>
-      <div class="grupos__painel" role="tabpanel" id="painel-historia" aria-labelledby="aba-historia" hidden><h3>Histórias com personagens.</h3><p>Bonecos animados contam a história.</p></div>
+      <div class="grupos__painel" role="tabpanel" id="painel-historia" aria-labelledby="aba-historia" hidden><h3>Histórias com personagens.</h3><p>Personagem, cenário e narração desenhados para a sua história.</p></div>
       <div class="grupos__painel" role="tabpanel" id="painel-corte" aria-labelledby="aba-corte" hidden><h3>Um vídeo longo vira vários.</h3><p>Só de vídeos seus ou com autorização do dono.</p></div>
       <div class="grupos__painel" role="tabpanel" id="painel-dublagem" aria-labelledby="aba-dublagem" hidden><h3>O mesmo vídeo em outro idioma.</h3><p>Só de vídeos seus ou com autorização do dono.</p></div>
     </div>
+    <p class="miudo centro vitrine__nota">Vídeos feitos com o Código Viral. Toque no alto-falante para ouvir.</p>
     <p class="centro"><a class="botao" data-checkout href="#oferta"><span data-loja="botao">Quero entrar na onda</span><svg aria-hidden="true"><use href="#i-seta"/></svg></a></p>
   </div>
 </section>
@@ -205,7 +208,7 @@
       <li class="degrau" data-entra style="--w:84%"><span class="degrau__marco">10 mil seguidores</span><h3>Recompensas do TikTok</h3></li>
       <li class="degrau" data-entra style="--w:100%"><span class="degrau__marco">1.000 inscritos e 10 milhões de views em 90 dias</span><h3>Anúncios dos Shorts</h3></li>
     </ol>
-    <p class="miudo">Sem promessa de ganho. Regras de dezembro de 2026, que podem mudar. <a class="fonte" href="https://www.alura.com.br/artigos/monetizacao-no-instagram-reels" target="_blank" rel="noopener">Alura<svg aria-hidden="true"><use href="#i-fonte"/></svg></a> <a class="fonte" href="https://canaltech.com.br/redes-sociais/tiktok-lanca-programa-de-monetizacao-e-foca-em-videos-longos-282661/" target="_blank" rel="noopener">Canaltech<svg aria-hidden="true"><use href="#i-fonte"/></svg></a> <a class="fonte" href="https://support.google.com/youtube/answer/72851?hl=pt-BR" target="_blank" rel="noopener">Ajuda do YouTube<svg aria-hidden="true"><use href="#i-fonte"/></svg></a></p>
+    <p class="miudo">Sem promessa de ganho. Regras de dezembro de 2026, que podem mudar: a partir de fevereiro de 2027, canais novos do YouTube precisam de 20 milhões de views em 90 dias. <a class="fonte" href="https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/" target="_blank" rel="noopener">Blog do YouTube<svg aria-hidden="true"><use href="#i-fonte"/></svg></a> <a class="fonte" href="https://www.alura.com.br/artigos/monetizacao-no-instagram-reels" target="_blank" rel="noopener">Alura<svg aria-hidden="true"><use href="#i-fonte"/></svg></a> <a class="fonte" href="https://canaltech.com.br/redes-sociais/tiktok-lanca-programa-de-monetizacao-e-foca-em-videos-longos-282661/" target="_blank" rel="noopener">Canaltech<svg aria-hidden="true"><use href="#i-fonte"/></svg></a> <a class="fonte" href="https://support.google.com/youtube/answer/72851?hl=pt-BR" target="_blank" rel="noopener">Ajuda do YouTube<svg aria-hidden="true"><use href="#i-fonte"/></svg></a></p>
   </div>
 </section>
 
@@ -371,6 +374,6 @@
 </div>
 
 <script src="config.js?v=6.0"></script>
-<script src="js/app/app.js?v=12.0"></script>
+<script src="js/app/app.js?v=13.0"></script>
 </body>
 </html>

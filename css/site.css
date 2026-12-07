@@ -146,7 +146,16 @@ mark { background: none; color: var(--ciano); }
 .grupos__abas button { position: relative; overflow: hidden; flex: none; min-height: 46px; padding: 0 16px; border-radius: 99px; border: 1px solid rgba(6, 18, 27, .16); background: #fff; font-weight: 640; font-size: 15px; cursor: pointer; white-space: nowrap; transition: background-color .15s, color .15s, border-color .15s; }
 .grupos__abas button i { font-style: normal; font-size: 12px; font-weight: 700; margin-right: 7px; opacity: .6; font-variant-numeric: tabular-nums; }
 .grupos__abas button[aria-selected="true"] { background: var(--escuro); border-color: var(--escuro); color: #fff; }
-.grupos.auto .grupos__abas button[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--ciano); transform-origin: 0 50%; animation: enche 5s linear forwards; }
+.grupos__abas button[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--ciano); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+.grupos.auto .grupos__abas button.sem-video[aria-selected="true"]::after { animation: enche 5s linear forwards; }
+.tela { position: relative; width: 100%; height: 100%; border-radius: 24px; overflow: hidden; background: #05080C; }
+.tela video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tela [hidden] { display: none; }
+.som { position: absolute; right: 10px; bottom: 10px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .34); background: rgba(4, 14, 20, .74); color: #fff; cursor: pointer; }
+.som svg { width: 20px; height: 20px; }
+.som[aria-pressed="true"] { background: var(--ciano); color: var(--sobre); border-color: transparent; }
+.som[aria-pressed="true"] .som__nao, .som[aria-pressed="false"] .som__sim { display: none; }
+.vitrine__nota { margin-top: 4px; }
 @keyframes enche { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .grupos__painel { text-align: center; padding-top: 8px; min-height: 118px; }
 .grupos__painel[hidden] { display: none; }
