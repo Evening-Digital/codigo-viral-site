@@ -13,6 +13,13 @@
 > faz" (seis telinhas animadas em CSS) e a conversa simulada ganhou a prévia e a aprovação.
 > **Não há nenhum vídeo na página:** as duas vagas estão marcadas no HTML com o comentário
 > `VAGA` (a `.aparelho` do topo e a `.vitrine__cel` dos formatos).
+> **Versão 10 (08/12/2026):** paleta preto e branco (a marca da Evening Digital), no molde da
+> Máquina de Reels: fundo `#070708`, seções claras em branco, Inter Tight com a palavra em
+> destaque em Instrument Serif dentro de uma "caixa de seleção" azul (`--sel`), e botões verdes
+> (`--acao`). O mar continua, em linhas brancas. "Formatos" virou um carrossel de 7 vídeos (o do
+> meio toca e, no fim, passa para o próximo; os slides ficam em `.slide` com `data-src`). A
+> conversa de "Como funciona" alterna entre o visual do Claude e o do ChatGPT a cada volta, com
+> botões para escolher um dos dois.
 > O que está abaixo descreve a versão 6 e vale só como histórico.
 
 Uma página estática: HTML, CSS e um JavaScript pequeno já compilado em `js/app/`. Funciona em
