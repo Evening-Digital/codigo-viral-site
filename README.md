@@ -150,7 +150,7 @@ começo do `index.html`. `sprite.mjs`, `src/cena.js` e as dependências `gsap` e
 
 ## 4. Publique
 
-**Não publique sem aprovação.** A pasta `site/` é o repositório `filipejefte/supervideo-site`
+**Não publique sem aprovação.** A pasta `site/` é o repositório `Evening-Digital/supervideo-site`
 (GitHub Pages, branch `main`). No ar está a versão 6.3; a 6.4 está só no disco.
 
 Antes de publicar:
