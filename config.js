@@ -17,7 +17,7 @@ window.SUPERVIDEO_LOJA = {
   parcelamento: '',    // ex.: 'Ou 12x de R$ 19,70 no cartão.'
   garantia: '7 dias de garantia: se não gostar, devolvemos 100% do valor.',
   garantiaInstalacao: 'E se não conseguir instalar, a gente instala com você ou devolve o valor.',
-  bonus: 'guia de automação de postagens (configure uma vez e faça dinheiro todo dia) e pacote de prompts para criar novos estilos.',
+  // os textos dos bônus ficam no index.html, no bloco "E você ainda leva 2 bônus"
   entrega: '',         // o que chega depois da compra, ex.: 'Acesso imediato: o link e o guia chegam no seu e-mail.'
 
   // Opcionais (vazio = não aparece)
