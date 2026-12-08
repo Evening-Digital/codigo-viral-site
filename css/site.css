@@ -7,7 +7,7 @@
   --painel: #151517;
   --tinta: #F5F5F4;
   --suave: #A1A1A8;
-  --ciano: #FFFFFF;
+  --ciano: #6AD3DF;
   --espuma: #FFFFFF;
   --sobre: #0B0B0D;
   --coral: #FF5C4D;
@@ -51,7 +51,7 @@ mark { background: none; color: var(--ciano); }
 .cabeca { display: grid; justify-items: center; text-align: center; }
 .sub { margin-top: 14px; max-width: 34ch; font-size: 15.5px; line-height: 1.5; color: var(--suave); }
 .pilula { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px; padding: 8px 14px; border-radius: 99px; border: 1px solid var(--linha); background: rgba(21, 21, 23, .7); font-size: 12px; line-height: 1.2; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--espuma); }
-.pilula::before { content: ""; width: 20px; height: 8px; flex: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 8' fill='none'%3E%3Cpath d='M1 5c3-5 5-5 7 0s5 4 7-1 4-3 6 0' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.pilula::before { content: ""; width: 20px; height: 8px; flex: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 8' fill='none'%3E%3Cpath d='M1 5c3-5 5-5 7 0s5 4 7-1 4-3 6 0' stroke='%236AD3DF' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
 .pilula--frase { text-transform: none; letter-spacing: .01em; font-size: 13.5px; font-weight: 620; }
 .miudo { font-size: 13.5px; line-height: 1.45; color: var(--suave); }
 .link { font-weight: 600; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
@@ -501,3 +501,48 @@ h1 em::before, h2 em::before { content: ""; position: absolute; inset: -4px; poi
   .risco { text-decoration-color: var(--coral); }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* ---------- versão 10.1: as cores do produto ----------
+   A marca dona (Evening Digital) é preto e branco; o produto não precisa ser.
+   Ciano = a onda (mar, "A onda da vez", ícone das etiquetas, passos). Verde = dinheiro e decisão.
+   As telinhas do que ele faz têm uma cor cada. */
+:root { --sol: #FFC84A; --rosa: #FF6FAE; --lilas: #A98BFF; --laranja: #FF8A3D; }
+.topo { background: radial-gradient(120% 50% at 50% 0%, #0A1D2B 0%, var(--fundo) 62%); }
+.agora { background: linear-gradient(180deg, #0A2030 0%, #061826 55%, var(--fundo) 100%); border-top-color: rgba(106, 211, 223, .45); }
+.agora__ano { color: var(--ciano); }
+.agora__texto { color: #DDFBFF; }
+.fim { background: linear-gradient(180deg, var(--fundo) 0%, #071A28 100%); }
+.funciona li span { display: inline-flex; align-items: center; gap: 10px; }
+.funciona .marca-claude, .funciona .marca-gpt { width: 22px; height: 22px; }
+.ias svg { color: inherit; }
+
+/* dinheiro e decisão: verde */
+.degrau::before { background-image: linear-gradient(90deg, #16A34A, #86EFAC, #16A34A); }
+.degrau__marco { color: #86EFAC; border-color: rgba(134, 239, 172, .4); }
+.precisa svg, .cartao__itens svg { background: rgba(34, 197, 94, .16); color: #4ADE80; }
+.cartao__pilula::before { background: var(--acao); }
+.cartao { background: radial-gradient(130% 46% at 50% 0%, rgba(34, 197, 94, .14) 0%, var(--painel) 62%); }
+.cena i::after { background: var(--acao); }
+
+/* o que ele faz: uma cor por telinha */
+.faz__lista .cartaz:nth-child(1) { --cor: var(--sol); }
+.faz__lista .cartaz:nth-child(2) { --cor: var(--ciano); }
+.faz__lista .cartaz:nth-child(3) { --cor: var(--rosa); }
+.faz__lista .cartaz:nth-child(4) { --cor: var(--lilas); }
+.faz__lista .cartaz:nth-child(5) { --cor: var(--acao); }
+.faz__lista .cartaz:nth-child(6) { --cor: var(--laranja); }
+.cartaz__tela { background: radial-gradient(90% 80% at 50% 100%, color-mix(in srgb, var(--cor, #fff) 16%, transparent), transparent 70%), #0A0A0B; border-color: color-mix(in srgb, var(--cor, #fff) 30%, transparent); }
+.t-roteiro i, .t-roteiro i:nth-child(1) { background: var(--cor); }
+.t-voz i, .t-voz i:nth-child(3n) { background: var(--cor); }
+.t-legenda { color: color-mix(in srgb, var(--cor) 45%, transparent); }
+@keyframes fala { 0%, 12% { color: #0B0B0D; background: var(--cor); box-shadow: 0 0 0 3px var(--cor); border-radius: 3px; } 13%, 100% { color: var(--cor); background: transparent; box-shadow: none; } }
+.t-trilha i { background: none; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 30' fill='none'%3E%3Cpath d='M0 15c10-14 20-14 40 0s30 14 40 0' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 0 50% / 80px 30px repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 30' fill='none'%3E%3Cpath d='M0 15c10-14 20-14 40 0s30 14 40 0' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 0 50% / 80px 30px repeat-x; background-color: var(--cor); animation: mare-mascara 2.4s linear infinite; }
+@keyframes mare-mascara { to { -webkit-mask-position: 80px 50%; mask-position: 80px 50%; } }
+.t-capas i { background: linear-gradient(160deg, color-mix(in srgb, var(--cor) 55%, transparent), color-mix(in srgb, var(--cor) 10%, transparent)); }
+.t-capas i::after { background: var(--cor); }
+
+/* o que trava: o "não" em coral, a saída em amarelo */
+.dor p { color: var(--sol); }
+.virada { border-color: rgba(255, 200, 74, .3); background: radial-gradient(120% 90% at 50% 100%, rgba(255, 200, 74, .14) 0%, var(--painel) 62%); }
+.virada__frase b { color: var(--sol); }
+@media (prefers-reduced-motion: reduce) { .t-trilha i { animation: none !important; } }

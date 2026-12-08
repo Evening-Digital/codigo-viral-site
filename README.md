@@ -20,6 +20,11 @@
 > meio toca e, no fim, passa para o próximo; os slides ficam em `.slide` com `data-src`). A
 > conversa de "Como funciona" alterna entre o visual do Claude e o do ChatGPT a cada volta, com
 > botões para escolher um dos dois.
+> **Versão 10.1:** só a marca dona (Evening Digital) é preto e branco; o produto tem cor. O ciano
+> `#6AD3DF` voltou para tudo que é onda (o mar, "A onda da vez", o ícone das etiquetas); verde para
+> dinheiro e decisão; cada telinha de "O que ele faz" tem a sua cor (`--sol`, `--rosa`, `--lilas`,
+> `--laranja`); amarelo na virada. Os ícones do Claude e do ChatGPT são os oficiais (caminhos do
+> Simple Icons 16.40.0), no sprite como `#i-claude` e `#i-openai`.
 > O que está abaixo descreve a versão 6 e vale só como histórico.
 
 Uma página estática: HTML, CSS e um JavaScript pequeno já compilado em `js/app/`. Funciona em
