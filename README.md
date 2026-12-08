@@ -118,7 +118,7 @@ Faltam hoje: `cnpj`, `endereco`, `contato` e `contatoLink`, `checkoutUrl`, `parc
 `garantia`, `garantiaInstalacao`, `bonus`, `bonusPrazo` e `entrega`. Sem `checkoutUrl`, os botões
 só rolam até a oferta. Os pixels (`metaPixelId`, `tiktokPixelId`) só carregam se preenchidos.
 
-Todos os botões usam o mesmo texto ("Quero entrar na onda"); troque em `botao` e `botaoBarra`.
+Todos os botões usam o mesmo texto ("Quero o Código Viral"); troque em `botao` e `botaoBarra`.
 A assinatura da IA aparece em quatro lugares: "o que você vai precisar", a linha miúda embaixo do
 botão da oferta, duas perguntas e o rodapé. Onde ela não aparece, a página também não diz
 "sem custo por vídeo".

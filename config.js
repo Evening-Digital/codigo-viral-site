@@ -29,7 +29,7 @@ window.SUPERVIDEO_LOJA = {
   tiktokPixelId: '',   // código do pixel do TikTok. Vazio = nada é carregado
 
   // Textos com padrão (vazio = usa o padrão)
-  botao: '',           // botão do topo. Padrão: 'Quero entrar na onda'
-  botaoBarra: '',      // botão da barra fixa do rodapé. Padrão: 'Quero entrar na onda' (até ~22 caracteres)
+  botao: '',           // botão do topo. Padrão: 'Quero o Código Viral'
+  botaoBarra: '',      // botão da barra fixa do rodapé. Padrão: 'Quero o Código Viral' (até ~22 caracteres)
   nomeProduto: '',     // padrão: 'Código Viral'
 };
