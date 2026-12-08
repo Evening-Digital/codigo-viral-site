@@ -11,10 +11,10 @@ window.SUPERVIDEO_LOJA = {
   endereco: 'Rua Pais Leme, 215, Conj. 1713, Pinheiros, São Paulo/SP, CEP 05424-150',
   contato: '',         // texto do contato, ex.: 'WhatsApp (11) 90000-0000' ou 'suporte@seudominio.com.br'
   contatoLink: '',     // link do contato, ex.: 'https://wa.me/5511900000000' ou 'mailto:suporte@seudominio.com.br'
-  preco: 'R$ 197',     // só o valor
+  preco: 'R$ 97',     // só o valor
   precoAntigo: 'R$ 449', // o "de"
   checkoutUrl: '',     // link do checkout (Hotmart, Kiwify...). Vazio: os botões rolam até a oferta
-  parcelamento: '',    // ex.: 'Ou 12x de R$ 19,70 no cartão.'
+  parcelamento: '',    // ex.: 'Ou 12x de R$ 9,70 no cartão.'
   garantia: '7 dias de garantia: se não gostar, devolvemos 100% do valor.',
   garantiaInstalacao: 'E se não conseguir instalar, a gente instala com você ou devolve o valor.',
   // os textos dos bônus ficam no index.html, no bloco "E você ainda leva 2 bônus"

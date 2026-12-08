@@ -110,7 +110,7 @@ ser apagados.
 
 ## 1. Preencha os dados da loja
 
-Abra `config.js`. Já estão preenchidos: `vendedor` (Evening Digital LTDA), `preco` (R$ 197) e
+Abra `config.js`. Já estão preenchidos: `vendedor` (Evening Digital LTDA), `preco` (R$ 97) e
 `precoAntigo` (R$ 449). Enquanto um campo obrigatório estiver vazio, a página mostra um aviso
 tracejado `[PREENCHER: ...]` no lugar dele e o console do navegador lista o que falta.
 
