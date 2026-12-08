@@ -17,12 +17,12 @@ window.SUPERVIDEO_LOJA = {
   parcelamento: '',    // ex.: 'Ou 12x de R$ 19,70 no cartão.'
   garantia: '7 dias de garantia: se não gostar, devolvemos 100% do valor.',
   garantiaInstalacao: 'E se não conseguir instalar, a gente instala com você ou devolve o valor.',
-  bonus: '',           // os bônus, ex.: 'pacote de nichos, roteiros prontos e instalação assistida.'
-  bonusPrazo: '',      // prazo REAL dos bônus, ex.: 'Os bônus saem em 31/01/2027.' Nunca um prazo que reinicia
+  bonus: 'guia de automação de postagens (configure uma vez e faça dinheiro todo dia) e pacote de prompts para criar novos estilos.',
   entrega: '',         // o que chega depois da compra, ex.: 'Acesso imediato: o link e o guia chegam no seu e-mail.'
 
   // Opcionais (vazio = não aparece)
   garantiaSelo: '7 dias de garantia', // selo curto: embaixo dos botões do topo e da oferta e na barra fixa
+  bonusPrazo: '',      // só se houver prazo REAL, ex.: 'Os bônus saem em 31/01/2027.' Nunca um prazo que reinicia
   atualizacoes: '',    // ex.: 'Atualizações gratuitas por 12 meses.'
   plataformaPagamento: '', // ex.: 'Pagamento processado pela Hotmart.'
   metaPixelId: '',     // código do pixel da Meta (só números). Vazio = nada é carregado
