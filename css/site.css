@@ -361,8 +361,8 @@ html:not(.js) .carrossel__fichas, html:not(.js) .carrossel__info { display: none
 
 /* ---------- versão 9: o destaque fica suave; o ciano sobra para botões e detalhes ---------- */
 h1 em, h2 em, mark { color: var(--espuma); }
-h1 em, h2 em { position: relative; display: inline-block; padding: 0 .14em .02em .1em; margin: 0 .06em; line-height: 1.02; background: rgba(13, 153, 255, .14); box-shadow: inset 0 0 0 1.5px var(--sel); }
-h1 em::before, h2 em::before { content: ""; position: absolute; inset: -4px; pointer-events: none; background: linear-gradient(#fff, #fff) 2px 2px / 7px 7px no-repeat, linear-gradient(#fff, #fff) calc(100% - 2px) calc(100% - 2px) / 7px 7px no-repeat, linear-gradient(var(--sel), var(--sel)) 0 0 / 11px 11px no-repeat, linear-gradient(var(--sel), var(--sel)) 100% 100% / 11px 11px no-repeat; }
+#formatos h2 em { position: relative; display: inline-block; padding: 0 .14em .02em .1em; margin: 0 .06em; line-height: 1.02; background: rgba(13, 153, 255, .14); box-shadow: inset 0 0 0 1.5px var(--sel); }
+#formatos h2 em::before { content: ""; position: absolute; inset: -4px; pointer-events: none; background: linear-gradient(#fff, #fff) 2px 2px / 7px 7px no-repeat, linear-gradient(#fff, #fff) calc(100% - 2px) calc(100% - 2px) / 7px 7px no-repeat, linear-gradient(var(--sel), var(--sel)) 0 0 / 11px 11px no-repeat, linear-gradient(var(--sel), var(--sel)) 100% 100% / 11px 11px no-repeat; }
 .claro h2 em { color: #0B0B0D; }
 .agora { background: linear-gradient(180deg, #151517 0%, #0F0F11 55%, var(--fundo) 100%); border-top-color: var(--linha); }
 .agora__ano { color: var(--espuma); }
@@ -546,3 +546,10 @@ h1 em::before, h2 em::before { content: ""; position: absolute; inset: -4px; poi
 .virada { border-color: rgba(255, 200, 74, .3); background: radial-gradient(120% 90% at 50% 100%, rgba(255, 200, 74, .14) 0%, var(--painel) 62%); }
 .virada__frase b { color: var(--sol); }
 @media (prefers-reduced-motion: reduce) { .t-trilha i { animation: none !important; } }
+
+/* destaque dos títulos: a caixa de seleção fica só em "Formatos"; nos outros, a cor da seção */
+h1 em, #onda h2 em, #pede h2 em, #pratica h2 em, #fim h2 em { color: var(--ciano); }
+#faz h2 em { background: linear-gradient(90deg, var(--sol), var(--rosa) 55%, var(--lilas)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .08em; }
+#ganha h2 em, #oferta h2 em { color: #86EFAC; }
+#trava h2 em { color: var(--sol); }
+#perguntas h2 em { color: #0B7C89; }
