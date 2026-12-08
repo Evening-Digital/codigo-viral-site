@@ -7,8 +7,8 @@
 window.SUPERVIDEO_LOJA = {
   // Obrigatórios
   vendedor: 'Evening Digital LTDA', // razão social de quem vende
-  cnpj: '',            // ex.: '00.000.000/0001-00' (exigido pelo Decreto 7.962/2013)
-  endereco: '',        // endereço da empresa, ex.: 'Rua Exemplo, 100, São Paulo, SP'
+  cnpj: '62.878.041/0001-32', // exigido pelo Decreto 7.962/2013
+  endereco: 'Rua Pais Leme, 215, Conj. 1713, Pinheiros, São Paulo/SP, CEP 05424-150',
   contato: '',         // texto do contato, ex.: 'WhatsApp (11) 90000-0000' ou 'suporte@seudominio.com.br'
   contatoLink: '',     // link do contato, ex.: 'https://wa.me/5511900000000' ou 'mailto:suporte@seudominio.com.br'
   preco: 'R$ 197',     // só o valor
