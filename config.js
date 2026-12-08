@@ -15,13 +15,14 @@ window.SUPERVIDEO_LOJA = {
   precoAntigo: 'R$ 449', // o "de"
   checkoutUrl: '',     // link do checkout (Hotmart, Kiwify...). Vazio: os botões rolam até a oferta
   parcelamento: '',    // ex.: 'Ou 12x de R$ 19,70 no cartão.'
-  garantia: '',        // ex.: '7 dias de garantia: se não gostar, devolvemos 100% do valor.'
-  garantiaInstalacao: '', // ex.: 'Se não conseguir instalar, a gente instala com você ou devolve o valor.'
+  garantia: '7 dias de garantia: se não gostar, devolvemos 100% do valor.',
+  garantiaInstalacao: 'E se não conseguir instalar, a gente instala com você ou devolve o valor.',
   bonus: '',           // os bônus, ex.: 'pacote de nichos, roteiros prontos e instalação assistida.'
   bonusPrazo: '',      // prazo REAL dos bônus, ex.: 'Os bônus saem em 31/01/2027.' Nunca um prazo que reinicia
   entrega: '',         // o que chega depois da compra, ex.: 'Acesso imediato: o link e o guia chegam no seu e-mail.'
 
   // Opcionais (vazio = não aparece)
+  garantiaSelo: '7 dias de garantia', // selo curto: embaixo dos botões do topo e da oferta e na barra fixa
   atualizacoes: '',    // ex.: 'Atualizações gratuitas por 12 meses.'
   plataformaPagamento: '', // ex.: 'Pagamento processado pela Hotmart.'
   metaPixelId: '',     // código do pixel da Meta (só números). Vazio = nada é carregado

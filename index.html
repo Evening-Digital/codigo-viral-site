@@ -18,7 +18,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>(function(){var f=0,p=function(){if(f)return;f=1;var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..800&family=Instrument+Serif:ital@1&display=swap";document.head.appendChild(l)};try{new PerformanceObserver(function(e){if(e.getEntriesByName("first-contentful-paint").length)p()}).observe({type:"paint",buffered:true})}catch(e){}setTimeout(p,2500)})()</script>
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..800&family=Instrument+Serif:ital@1&display=swap"></noscript>
-<link rel="stylesheet" href="css/site.css?v=17.0">
+<link rel="preload" as="image" href="media/exemplos/curiosidade.jpg">
+<link rel="stylesheet" href="css/site.css?v=18.1">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -47,9 +48,11 @@
       <p class="sub">O Código Viral cria <b>Shorts, Reels e TikToks prontos para postar</b>, sem você aparecer, gravar ou editar.</p>
     </div>
     <div class="topo__video">
-      <!-- VAGA DO VÍDEO DE APRESENTAÇÃO (vertical, 9:16): trocar a .vaga pelo player -->
-      <div class="aparelho"><div class="vaga"><span>Vídeo de apresentação</span></div></div>
+      <!-- VAGA DO VÍDEO DE APRESENTAÇÃO (vertical, 9:16): enquanto ele não existe, toca um exemplo real.
+           Quando a apresentação ficar pronta, troque data-src e poster (e o rótulo "Feito com..."). -->
+      <div class="aparelho"><div class="aparelho__tela"><video data-topo-video playsinline muted loop preload="none" poster="media/exemplos/curiosidade.jpg" data-src="media/exemplos/curiosidade.mp4?v=2" aria-label="Exemplo de vídeo feito com o Código Viral: por que o mel nunca estraga"></video><span class="aparelho__rotulo">Feito com o Código Viral</span><button class="som" type="button" data-topo-som aria-pressed="false" aria-label="Ligar o som"><svg class="som__nao" aria-hidden="true"><use href="#i-mudo"/></svg><svg class="som__sim" aria-hidden="true"><use href="#i-som"/></svg></button></div></div>
       <a class="botao" data-checkout data-cta-topo href="#oferta"><span data-loja="botao">Quero entrar na onda</span><svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+      <p class="selo-garantia" data-loja="garantiaSelo" hidden></p>
     </div>
   </div>
   <div class="mar" data-mar aria-hidden="true"><canvas class="mar__fundo"></canvas></div>
@@ -65,11 +68,11 @@
     <ol class="ondas">
       <li class="ondas__item" data-entra style="--h:.28">
         <svg class="ondas__crista" viewBox="0 0 320 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50c40 0 60-14 90-14s50 14 90 14 60-14 90-14 30 8 50 14"/></svg>
-        <span class="ondas__ano">2017</span><p>Bitcoin</p>
+        <span class="ondas__ano">2018</span><p>TikTok</p>
       </li>
       <li class="ondas__item" data-entra style="--h:.5">
         <svg class="ondas__crista" viewBox="0 0 320 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50c40 0 60-24 90-24s50 24 90 24 60-24 90-24 30 14 50 24"/></svg>
-        <span class="ondas__ano">2020</span><p>TikTok</p>
+        <span class="ondas__ano">2020</span><p>Reels</p>
       </li>
       <li class="ondas__item" data-entra style="--h:.72">
         <svg class="ondas__crista" viewBox="0 0 320 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52c40 0 60-36 90-36s50 36 90 36 60-36 90-36 30 22 50 36"/></svg>
@@ -125,38 +128,13 @@
       <li class="passo"><span class="passo__n" aria-hidden="true">2</span><div><h3>Peça o vídeo.</h3><p>Em português, do seu jeito.</p></div></li>
       <li class="passo"><span class="passo__n" aria-hidden="true">3</span><div><h3>Receba pronto para postar.</h3><p>Quer mudar algo? É só pedir.</p></div></li>
     </ol>
-  </div>
-</section>
-
-<!-- 4. Na prática: a linha de montagem ==================================================== -->
-<section class="sec pratica" id="pratica" data-cap="Na prática" aria-labelledby="t-pratica">
-  <div class="dentro">
-    <div class="cabeca">
-      <h2 data-entra id="t-pratica">Veja como funciona <em>na prática</em></h2>
-      <p class="sub">Uma frase vira roteiro, narração, animação, legenda e trilha.</p>
+    <div class="funciona-bloco">
+        <p class="funciona__rotulo">Funciona com</p>
+        <ul class="funciona">
+          <li><span><svg class="marca-claude" aria-hidden="true"><use href="#i-claude"/></svg>Claude</span><i aria-hidden="true"></i></li>
+          <li><span><svg class="marca-gpt" aria-hidden="true"><use href="#i-openai"/></svg>ChatGPT</span><i aria-hidden="true"></i></li>
+        </ul>
     </div>
-    <div class="montagem" role="img" aria-label="Animação: o pedido vira roteiro, narração, animação, legenda e trilha, até o vídeo ficar pronto.">
-      <div class="montagem__pedido"><b>Você</b><p>Faz um vídeo curto explicando por que o gelo flutua.</p></div>
-      <ol class="montagem__chips">
-        <li style="--i:0"><b>1</b>Escreve o roteiro</li>
-        <li style="--i:1"><b>2</b>Grava a narração</li>
-        <li style="--i:2"><b>3</b>Anima e legenda</li>
-      </ol>
-      <div class="montagem__pistas">
-        <div class="pista" style="--i:0"><span>Roteiro</span><i class="pista__texto"></i></div>
-        <div class="pista" style="--i:1"><span>Narração</span><i class="pista__onda"></i></div>
-        <div class="pista" style="--i:2"><span>Animação</span><i class="pista__quadros"></i></div>
-        <div class="pista" style="--i:3"><span>Legenda</span><i class="pista__blocos"></i></div>
-        <div class="pista" style="--i:4"><span>Trilha</span><i class="pista__onda pista__onda--b"></i></div>
-        <b class="montagem__agulha"></b>
-      </div>
-      <p class="montagem__fim"><span>Vídeo pronto</span></p>
-    </div>
-    <p class="funciona__rotulo">Funciona com</p>
-    <ul class="funciona">
-      <li><span><svg class="marca-claude" aria-hidden="true"><use href="#i-claude"/></svg>Claude</span><i aria-hidden="true"></i></li>
-      <li><span><svg class="marca-gpt" aria-hidden="true"><use href="#i-openai"/></svg>ChatGPT</span><i aria-hidden="true"></i></li>
-    </ul>
   </div>
 </section>
 
@@ -228,7 +206,8 @@
       <li class="degrau" data-entra style="--w:84%"><span class="degrau__marco">10 mil seguidores</span><h3>Recompensas do TikTok</h3></li>
       <li class="degrau" data-entra style="--w:100%"><span class="degrau__marco">1.000 inscritos e 10 milhões de views em 90 dias</span><h3>Anúncios dos Shorts</h3></li>
     </ol>
-    <p class="miudo">Sem promessa de ganho. Regras de dezembro de 2026, que podem mudar: a partir de fevereiro de 2027, canais novos do YouTube precisam de 20 milhões de views em 90 dias. <a class="fonte" href="https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/" target="_blank" rel="noopener">Blog do YouTube<svg aria-hidden="true"><use href="#i-fonte"/></svg></a> <a class="fonte" href="https://www.alura.com.br/artigos/monetizacao-no-instagram-reels" target="_blank" rel="noopener">Alura<svg aria-hidden="true"><use href="#i-fonte"/></svg></a> <a class="fonte" href="https://canaltech.com.br/redes-sociais/tiktok-lanca-programa-de-monetizacao-e-foca-em-videos-longos-282661/" target="_blank" rel="noopener">Canaltech<svg aria-hidden="true"><use href="#i-fonte"/></svg></a> <a class="fonte" href="https://support.google.com/youtube/answer/72851?hl=pt-BR" target="_blank" rel="noopener">Ajuda do YouTube<svg aria-hidden="true"><use href="#i-fonte"/></svg></a></p>
+    <p class="ganha__fecho"><b>Não precisa esperar a monetização.</b> Afiliados e publis pagam desde o primeiro vídeo: quem posta todo dia chega antes a todos os degraus.</p>
+    <p class="miudo">Sem promessa de ganho. Regras de dezembro de 2026, que podem mudar (a partir de fevereiro de 2027, o YouTube pede 20 milhões de views em 90 dias para canais novos). <a class="fonte" href="https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/" target="_blank" rel="noopener">Blog do YouTube<svg aria-hidden="true"><use href="#i-fonte"/></svg></a> <a class="fonte" href="https://www.alura.com.br/artigos/monetizacao-no-instagram-reels" target="_blank" rel="noopener">Alura<svg aria-hidden="true"><use href="#i-fonte"/></svg></a> <a class="fonte" href="https://canaltech.com.br/redes-sociais/tiktok-lanca-programa-de-monetizacao-e-foca-em-videos-longos-282661/" target="_blank" rel="noopener">Canaltech<svg aria-hidden="true"><use href="#i-fonte"/></svg></a> <a class="fonte" href="https://support.google.com/youtube/answer/72851?hl=pt-BR" target="_blank" rel="noopener">Ajuda do YouTube<svg aria-hidden="true"><use href="#i-fonte"/></svg></a></p>
   </div>
 </section>
 
@@ -302,6 +281,7 @@
       <p class="cartao__valor" data-loja="preco">[PREENCHER: preço]</p>
       <p class="cartao__parcela" data-loja="parcelamento">[PREENCHER: parcelamento]</p>
       <a class="botao botao--cheio" data-checkout data-compra href="#oferta"><span data-loja="botao">Quero entrar na onda</span><svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+      <p class="selo-garantia" data-loja="garantiaSelo" hidden></p>
       <p class="cartao__parte">Claude ou ChatGPT contratados à parte.</p>
 
       <p class="cartao__rotulo"><span>O que você recebe</span></p>
@@ -318,6 +298,7 @@
         <svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><circle cx="48" cy="48" r="43" stroke="#FFFFFF" stroke-width="6" stroke-dasharray="7.5 6" stroke-linecap="round"/><circle cx="48" cy="48" r="33" fill="#1C1C1F" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="1.5"/><path d="m35 49 9 9 17-19" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <h3>Garantia</h3>
         <p data-loja="garantia">[PREENCHER: garantia]</p>
+        <p class="garantia__inst" data-loja="garantiaInstalacao" hidden></p>
       </div>
       <a class="botao botao--cheio" data-checkout href="#oferta"><span data-loja="botao">Quero entrar na onda</span><svg aria-hidden="true"><use href="#i-seta"/></svg></a>
       <p class="cartao__entrega" data-loja="entrega">[PREENCHER: o que chega no e-mail depois da compra]</p>
@@ -361,6 +342,7 @@
       <details>
         <summary>Como funciona a garantia?<svg aria-hidden="true"><use href="#i-mais"/></svg></summary>
         <p data-loja="garantia">[PREENCHER: garantia]</p>
+        <p data-loja="garantiaInstalacao" hidden></p>
       </details>
     </div>
     <p class="perguntas__fala">Não achou a sua? <a class="link" data-loja-link="contatoLink" href="#">Fale com a gente: <span data-loja="contato">[PREENCHER: WhatsApp ou e-mail]</span></a></p>
@@ -389,11 +371,11 @@
 
 <!-- Barra fixa: preço e botão, sempre à mão no celular -->
 <div class="fixa" data-fixa>
-  <div><small>De <s data-loja="precoAntigo">[PREENCHER]</s> por</small><strong data-loja="preco">[PREENCHER]</strong></div>
+  <div><small>De <s data-loja="precoAntigo">[PREENCHER]</s> por</small><strong data-loja="preco">[PREENCHER]</strong><small class="fixa__garantia" data-loja="garantiaSelo" hidden></small></div>
   <a class="botao" data-checkout href="#oferta"><span data-loja="botaoBarra">Quero entrar na onda</span><svg aria-hidden="true"><use href="#i-seta"/></svg></a>
 </div>
 
-<script src="config.js?v=6.0"></script>
-<script src="js/app/app.js?v=15.0"></script>
+<script src="config.js?v=7.0"></script>
+<script src="js/app/app.js?v=16.0"></script>
 </body>
 </html>
