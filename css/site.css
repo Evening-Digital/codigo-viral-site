@@ -529,14 +529,36 @@ h1 em, #onda h2 em, #pede h2 em, #fim h2 em { color: var(--ciano); }
 #trava h2 em { color: var(--sol); }
 #perguntas h2 em { color: #0B7C89; }
 
-/* topo: um exemplo real toca no lugar da apresentação; no celular, o aparelho encolhe para o botão
-   caber na primeira tela */
+/* topo: um exemplo real toca no lugar da apresentação */
 .aparelho__tela { position: relative; height: 100%; border-radius: 24px; overflow: hidden; background: #111113; }
 .aparelho__tela video { width: 100%; height: 100%; object-fit: cover; }
 .aparelho__rotulo { position: absolute; left: 10px; top: 10px; padding: 6px 10px; border-radius: 99px; background: rgba(0, 0, 0, .6); border: 1px solid rgba(255, 255, 255, .2); font-size: 11.5px; font-weight: 650; letter-spacing: .02em; color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+/* no celular o vídeo ocupa a largura toda, como protagonista da primeira tela */
 @media (max-width: 899px) {
-  .topo__video .aparelho { width: min(100%, clamp(200px, calc((100svh - 410px) * 9 / 16), 352px)); }
+  .topo__video { margin-inline: -4px; }
+  .topo__video .aparelho, .topo__video .botao { width: min(100%, 420px); }
+  .topo__video .aparelho { padding: 3px; border-radius: 21px; }
+  .topo__video .aparelho__tela { border-radius: 18px; }
 }
+
+/* som do vídeo do topo: o vídeo roda mudo e o botão grande no meio liga o áudio */
+.vsl__area { position: absolute; inset: 0; z-index: 1; width: 100%; background: transparent; border: 0; cursor: pointer; }
+.vsl__ouvir { position: absolute; left: 50%; top: 50%; z-index: 2; translate: -50% -50%; display: grid; justify-items: center; align-content: center; gap: 14px; width: 196px; aspect-ratio: 1; padding: 16px; border-radius: 22px; border: 1px solid rgba(255, 255, 255, .28); background: linear-gradient(160deg, rgba(20, 24, 30, .62), rgba(6, 8, 10, .72)); color: #fff; cursor: pointer; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); animation: vsl-pulsa 1.9s ease-in-out infinite; }
+.vsl__ouvir svg { width: 54px; height: 54px; }
+.vsl__ouvir strong { font-size: 17px; font-weight: 750; line-height: 1.2; }
+@keyframes vsl-pulsa {
+  0%, 100% { scale: 1; box-shadow: 0 18px 45px rgba(0, 0, 0, .45), 0 0 0 0 rgba(106, 211, 223, .55); }
+  50% { scale: 1.05; box-shadow: 0 18px 45px rgba(0, 0, 0, .45), 0 0 0 14px rgba(106, 211, 223, 0); }
+}
+.vsl__pausa { position: absolute; left: 50%; top: 50%; z-index: 2; translate: -50% -50%; display: none; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: rgba(0, 0, 0, .62); border: 1px solid rgba(255, 255, 255, .34); color: #fff; pointer-events: none; }
+.vsl__pausa svg { width: 40px; height: 40px; }
+.vsl__barra { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: none; height: 6px; background: rgba(255, 255, 255, .22); pointer-events: none; }
+.vsl__barra i { display: block; height: 100%; background: #6AD3DF; transform-origin: left; transform: scaleX(0); }
+.com-som .vsl__ouvir { display: none; }
+.com-som .vsl__barra { display: block; }
+.pausado .vsl__pausa { display: grid; }
+.vsl__ouvir[hidden], .vsl__area[hidden], html:not(.js) .vsl__ouvir, html:not(.js) .vsl__area { display: none; }
+@media (prefers-reduced-motion: reduce) { .vsl__ouvir { animation: none; } }
 
 /* garantia: o selo curto embaixo dos botões e na barra fixa */
 .selo-garantia:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 13.5px; font-weight: 650; color: #86EFAC; }
