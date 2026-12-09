@@ -25,7 +25,7 @@ window.SUPERVIDEO_LOJA = {
   bonusPrazo: '',      // só se houver prazo REAL, ex.: 'Os bônus saem em 31/01/2027.' Nunca um prazo que reinicia
   atualizacoes: '',    // ex.: 'Atualizações gratuitas por 12 meses.'
   plataformaPagamento: '', // ex.: 'Pagamento processado pela Hotmart.'
-  metaPixelId: '',     // código do pixel da Meta (só números). Vazio = nada é carregado
+  metaPixelId: '1519169590063445',     // código do pixel da Meta (só números). Vazio = nada é carregado
   tiktokPixelId: '',   // código do pixel do TikTok. Vazio = nada é carregado
 
   // Textos com padrão (vazio = usa o padrão)
