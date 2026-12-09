@@ -9,8 +9,8 @@ window.SUPERVIDEO_LOJA = {
   vendedor: 'Evening Digital LTDA', // razão social de quem vende
   cnpj: '62.878.041/0001-32', // exigido pelo Decreto 7.962/2013
   endereco: 'Rua Pais Leme, 215, Conj. 1713, Pinheiros, São Paulo/SP, CEP 05424-150',
-  contato: '',         // texto do contato, ex.: 'WhatsApp (11) 90000-0000' ou 'suporte@seudominio.com.br'
-  contatoLink: '',     // link do contato, ex.: 'https://wa.me/5511900000000' ou 'mailto:suporte@seudominio.com.br'
+  contato: 'suporte@eveningdigital.com', // texto do contato, ex.: 'WhatsApp (11) 90000-0000' ou 'suporte@seudominio.com.br'
+  contatoLink: 'mailto:suporte@eveningdigital.com', // link do contato, ex.: 'https://wa.me/5511900000000' ou 'mailto:suporte@seudominio.com.br'
   preco: 'R$ 97',     // só o valor
   precoAntigo: 'R$ 449', // o "de"
   checkoutUrl: '',     // link do checkout (Hotmart, Kiwify...). Vazio: os botões rolam até a oferta
