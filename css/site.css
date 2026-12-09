@@ -75,7 +75,7 @@ mark { background: none; color: var(--ciano); }
 
 /* vaga: o lugar onde um vídeo vai entrar */
 .vaga { display: grid; place-content: center; width: 100%; height: 100%; padding: 12px; text-align: center; border-radius: inherit; border: 1.5px dashed rgba(255, 255, 255, .34); background: #111113; color: var(--suave); font-size: 14px; font-weight: 650; letter-spacing: .02em; }
-.aparelho { aspect-ratio: 9 / 16; border-radius: 30px; padding: 6px; background: linear-gradient(160deg, #2A2A2D, #0C0C0E 45%); box-shadow: 0 0 0 1px rgba(255, 255, 255, .2), 0 22px 30px -22px rgba(0, 0, 0, .9); }
+.aparelho { position: relative; aspect-ratio: 9 / 16; border-radius: 30px; padding: 6px; background: linear-gradient(160deg, #2A2A2D, #0C0C0E 45%); box-shadow: 0 0 0 1px rgba(255, 255, 255, .2), 0 22px 30px -22px rgba(0, 0, 0, .9); }
 .aparelho .vaga { border-radius: 24px; }
 
 /* ---------- 1. topo: promessa, vídeo de apresentação, botão ---------- */
@@ -174,7 +174,9 @@ mark { background: none; color: var(--ciano); }
 .js .slide:not(.ativo) { transform: scale(.86); opacity: .5; }
 .slide.ativo { cursor: auto; }
 .slide__tela { position: relative; aspect-ratio: 9 / 16; border-radius: 28px; padding: 5px; background: #0B0B0D; box-shadow: 0 0 0 1px rgba(11, 11, 13, .1), 0 26px 40px -24px rgba(0, 0, 0, .55); overflow: hidden; }
-.slide video { width: 100%; height: 100%; object-fit: cover; border-radius: 23px; background: #111113; }
+/* o vídeo é posto pelas bordas (5px = o padding da moldura): no Safari, height: 100% dentro de
+   aspect-ratio + padding pega a altura da moldura inteira e o vídeo passa da borda de baixo */
+.slide video { position: absolute; top: 5px; left: 5px; width: calc(100% - 10px); height: calc(100% - 10px); object-fit: cover; border-radius: 23px; background: #111113; }
 .js .slide:not(.ativo) .som { opacity: 0; pointer-events: none; }
 .slide figcaption { margin-top: 12px; text-align: center; font-size: 13.5px; font-weight: 650; color: #55555C; }
 .js .slide figcaption { display: none; }
@@ -535,14 +537,14 @@ h1 em, #onda h2 em, #pede h2 em, #fim h2 em { color: var(--ciano); }
 #perguntas h2 em { color: #0B7C89; }
 
 /* topo: um exemplo real toca no lugar da apresentação */
-.aparelho__tela { position: relative; height: 100%; border-radius: 24px; overflow: hidden; background: #111113; }
+.aparelho__tela { position: absolute; inset: 6px; /* = padding do .aparelho; mesmo motivo do .slide video */ border-radius: 24px; overflow: hidden; background: #111113; }
 .aparelho__tela video { width: 100%; height: 100%; object-fit: cover; }
 /* no celular o vídeo ocupa a largura toda, como protagonista da primeira tela */
 @media (max-width: 899px) {
   .topo__video { margin-inline: -4px; }
   .topo__video .aparelho, .topo__video .botao { width: min(100%, 420px); }
   .topo__video .aparelho { padding: 3px; border-radius: 21px; }
-  .topo__video .aparelho__tela { border-radius: 18px; }
+  .topo__video .aparelho__tela { inset: 3px; border-radius: 18px; }
 }
 
 /* som do vídeo do topo: o vídeo roda mudo e o botão grande no meio liga o áudio */
