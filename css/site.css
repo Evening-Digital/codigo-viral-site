@@ -1,6 +1,10 @@
 /* Código Viral · página de vendas, versão 10 (preto e branco, molde da Máquina de Reels)
    Celular primeiro. Molde: uma ideia por seção, título de duas linhas, um cartão visual.
    Tudo o que se mexe sozinho para fora da tela (.parado) e com "menos movimento". */
+/* fonte provisória: a Arial com as medidas da Inter Tight (medidas no texto da página, 09/12/2026).
+   Enquanto a Inter Tight carrega, o texto ocupa o mesmo espaço e a página não pula quando ela chega. */
+@font-face { font-family: "Inter Tight Reserva"; src: local("Arial"), local("ArialMT"); font-weight: 100 500; size-adjust: 95%; ascent-override: 101.97%; descent-override: 25.49%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Tight Reserva"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 501 900; size-adjust: 92.5%; ascent-override: 104.73%; descent-override: 26.18%; line-gap-override: 0%; }
 :root {
   --fundo: #070708;
   --fundo-2: #0E0E10;
@@ -16,7 +20,7 @@
   --escuro: #0B0B0D;
   --acao: #22C55E;
   --sel: #0D99FF;
-  --f: "Inter Tight", "Arial", system-ui, sans-serif;
+  --f: "Inter Tight", "Inter Tight Reserva", "Arial", system-ui, sans-serif;
   --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
   --lado: 22px;
   --fixa-h: 72px;
@@ -24,8 +28,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
-html { background: var(--fundo); color: var(--tinta); font-family: var(--f); -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 16px; }
-body { min-height: 100svh; font-size: 16px; line-height: 1.5; padding-bottom: calc(var(--fixa-h) + env(safe-area-inset-bottom)); }
+html { background: var(--fundo); color: var(--tinta); font-family: var(--f); -webkit-text-size-adjust: 100%; overflow-x: hidden; overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 16px; }
+body { min-height: 100vh; min-height: 100svh; font-size: 16px; line-height: 1.5; padding-bottom: calc(var(--fixa-h) + env(safe-area-inset-bottom)); }
 img, video, svg, canvas { display: block; max-width: 100%; }
 a { color: inherit; }
 ul, ol { list-style: none; padding: 0; }
@@ -75,7 +79,7 @@ mark { background: none; color: var(--ciano); }
 .aparelho .vaga { border-radius: 24px; }
 
 /* ---------- 1. topo: promessa, vídeo de apresentação, botão ---------- */
-.topo { isolation: isolate; overflow: clip; padding-top: 28px; background: radial-gradient(120% 50% at 50% 0%, #141416 0%, var(--fundo) 60%); }
+.topo { isolation: isolate; overflow: hidden; overflow: clip; padding-top: 28px; background: radial-gradient(120% 50% at 50% 0%, #141416 0%, var(--fundo) 60%); }
 .topo__grade { position: relative; z-index: 2; display: grid; gap: 26px; padding-inline: var(--lado); max-width: 1120px; margin-inline: auto; }
 .topo__texto { display: grid; justify-items: center; text-align: center; }
 .topo .sub { max-width: 36ch; }
@@ -198,7 +202,7 @@ html:not(.js) .carrossel__fichas, html:not(.js) .carrossel__info { display: none
 .js .ondas__item:not(.viu) .ondas__crista path { stroke-dashoffset: 420; }
 .js .ondas__item.viu .ondas__crista path { transition: stroke-dashoffset 1.1s cubic-bezier(.2, .7, .2, 1) .15s; }
 .ondas__item p { font-size: 14.5px; font-weight: 680; }
-.agora { background: linear-gradient(180deg, #18181B 0%, #111113 55%, var(--fundo) 100%); border-top: 1px solid var(--ciano); padding: 30px 0 60px; overflow: clip; text-align: center; }
+.agora { background: linear-gradient(180deg, #18181B 0%, #111113 55%, var(--fundo) 100%); border-top: 1px solid var(--ciano); padding: 30px 0 60px; overflow: hidden; overflow: clip; text-align: center; }
 .agora__ano { display: block; font-size: clamp(100px, 27vw, 220px); line-height: .8; font-weight: 760; letter-spacing: -.06em; color: var(--ciano); }
 .agora__texto { margin: 22px auto 0; font-size: 17px; max-width: 34ch; color: var(--espuma); }
 .agora__texto strong { font-weight: 720; color: #fff; }
@@ -220,7 +224,7 @@ html:not(.js) .carrossel__fichas, html:not(.js) .carrossel__info { display: none
 .dor__tela { position: relative; height: 104px; border-radius: 13px; background: #0A0A0B; border: 1px solid var(--linha); overflow: hidden; padding: 9px 10px; text-align: left; }
 .dor__tela small { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 650; color: var(--suave); }
 .dor h3 { margin-top: 14px; font-size: 17.5px; line-height: 1.22; }
-.risco { color: var(--suave); text-decoration: line-through 2px transparent; }
+.risco { color: var(--suave); text-decoration-line: line-through; text-decoration-thickness: 2px; text-decoration-color: transparent; }
 .dor.viu .risco, html:not(.js) .risco { text-decoration-color: var(--coral); transition: text-decoration-color .5s ease .25s; }
 .dor p { margin-top: 7px; font-size: 14.5px; line-height: 1.3; font-weight: 650; color: var(--ciano); }
 .m-editor i { display: block; height: 13px; margin-top: 9px; border-radius: 4px; background: linear-gradient(90deg, transparent var(--a), rgba(161, 161, 168, .5) var(--a), rgba(161, 161, 168, .5) var(--b), transparent var(--b), transparent calc(var(--b) + 5%), rgba(255, 92, 77, .6) calc(var(--b) + 5%), rgba(255, 92, 77, .6) 92%, transparent 92%), rgba(255, 255, 255, .06); }
@@ -319,7 +323,7 @@ html:not(.js) .carrossel__fichas, html:not(.js) .carrossel__info { display: none
 .perguntas__fala { margin-top: 26px; font-weight: 560; }
 
 /* ---------- 10. fechamento e rodapé ---------- */
-.fim { isolation: isolate; overflow: clip; background: linear-gradient(180deg, var(--fundo) 0%, #0F0F11 100%); padding: 72px 0 250px; text-align: center; }
+.fim { isolation: isolate; overflow: hidden; overflow: clip; background: linear-gradient(180deg, var(--fundo) 0%, #0F0F11 100%); padding: 72px 0 250px; text-align: center; }
 .fim__mar { position: absolute; left: 0; right: 0; bottom: 0; height: 420px; z-index: -1; }
 .fim__antes { font-size: 14.5px; color: var(--suave); margin-bottom: 14px; }
 .fim h2 { max-width: 14ch; margin-inline: auto; }
@@ -413,7 +417,7 @@ h1 em, h2 em, mark { color: var(--espuma); }
   .sec { padding: 112px 0; }
   .sub { font-size: 17px; max-width: 44ch; }
   .topo { padding-top: 0; }
-  .topo__grade { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 80px; min-height: min(100svh, 860px); padding-block: 48px; }
+  .topo__grade { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 80px; min-height: min(100vh, 860px); min-height: min(100svh, 860px); padding-block: 48px; }
   .topo__texto { justify-items: start; text-align: left; }
   .topo .sub { max-width: 40ch; }
   .topo__video .aparelho, .topo__video .botao { width: 340px; }
@@ -500,20 +504,21 @@ h1 em, h2 em, mark { color: var(--espuma); }
 .cena i::after { background: var(--acao); }
 
 /* o que ele faz: uma cor por telinha */
-.faz__lista .cartaz:nth-child(1) { --cor: var(--sol); }
-.faz__lista .cartaz:nth-child(2) { --cor: var(--ciano); }
-.faz__lista .cartaz:nth-child(3) { --cor: var(--rosa); }
-.faz__lista .cartaz:nth-child(4) { --cor: var(--lilas); }
-.faz__lista .cartaz:nth-child(5) { --cor: var(--acao); }
-.faz__lista .cartaz:nth-child(6) { --cor: var(--laranja); }
-.cartaz__tela { background: radial-gradient(90% 80% at 50% 100%, color-mix(in srgb, var(--cor, #fff) 16%, transparent), transparent 70%), #0A0A0B; border-color: color-mix(in srgb, var(--cor, #fff) 30%, transparent); }
+/* --cor-rgb é a mesma cor em números, para as transparências (rgba funciona em todo navegador; color-mix não) */
+.faz__lista .cartaz:nth-child(1) { --cor: var(--sol); --cor-rgb: 255, 200, 74; }
+.faz__lista .cartaz:nth-child(2) { --cor: var(--ciano); --cor-rgb: 106, 211, 223; }
+.faz__lista .cartaz:nth-child(3) { --cor: var(--rosa); --cor-rgb: 255, 111, 174; }
+.faz__lista .cartaz:nth-child(4) { --cor: var(--lilas); --cor-rgb: 169, 139, 255; }
+.faz__lista .cartaz:nth-child(5) { --cor: var(--acao); --cor-rgb: 34, 197, 94; }
+.faz__lista .cartaz:nth-child(6) { --cor: var(--laranja); --cor-rgb: 255, 138, 61; }
+.cartaz__tela { background: radial-gradient(90% 80% at 50% 100%, rgba(var(--cor-rgb, 255, 255, 255), .16), transparent 70%), #0A0A0B; border-color: rgba(var(--cor-rgb, 255, 255, 255), .3); }
 .t-roteiro i, .t-roteiro i:nth-child(1) { background: var(--cor); }
 .t-voz i, .t-voz i:nth-child(3n) { background: var(--cor); }
-.t-legenda { color: color-mix(in srgb, var(--cor) 45%, transparent); }
+.t-legenda { color: rgba(var(--cor-rgb), .45); }
 @keyframes fala { 0%, 12% { color: #0B0B0D; background: var(--cor); box-shadow: 0 0 0 3px var(--cor); border-radius: 3px; } 13%, 100% { color: var(--cor); background: transparent; box-shadow: none; } }
 .t-trilha i { background: none; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 30' fill='none'%3E%3Cpath d='M0 15c10-14 20-14 40 0s30 14 40 0' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 0 50% / 80px 30px repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 30' fill='none'%3E%3Cpath d='M0 15c10-14 20-14 40 0s30 14 40 0' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 0 50% / 80px 30px repeat-x; background-color: var(--cor); animation: mare-mascara 2.4s linear infinite; }
 @keyframes mare-mascara { to { -webkit-mask-position: 80px 50%; mask-position: 80px 50%; } }
-.t-capas i { background: linear-gradient(160deg, color-mix(in srgb, var(--cor) 55%, transparent), color-mix(in srgb, var(--cor) 10%, transparent)); }
+.t-capas i { background: linear-gradient(160deg, rgba(var(--cor-rgb), .55), rgba(var(--cor-rgb), .1)); }
 .t-capas i::after { background: var(--cor); }
 
 /* o que trava: o "não" em coral, a saída em amarelo */
@@ -582,3 +587,15 @@ h1 em, #onda h2 em, #pede h2 em, #fim h2 em { color: var(--ciano); }
 .bonus__promessa { margin-top: 6px; font-size: 16.5px; font-weight: 700; line-height: 1.3; color: #6AD3DF; }
 .bonus__item p:last-child { margin-top: 8px; font-size: 14.5px; line-height: 1.5; color: var(--suave); }
 .bonus__fecho { margin-top: 14px; font-size: 14.5px; font-weight: 650; color: var(--tinta); }
+
+/* navegadores sem rotate/translate soltos (Chrome antes da 104): o mesmo desenho com transform */
+@supports not (translate: 0) {
+  .vsl__ouvir, .vsl__pausa { transform: translate(-50%, -50%); }
+  .chat__seta { transform: rotate(45deg); }
+  .chat__caixa svg { transform: rotate(-90deg); }
+  .m-rosto::after { transform: rotate(-24deg); }
+  .m-ponteiro::before { transform: rotate(20deg); }
+  .m-ponteiro::after { transform: rotate(130deg); }
+  .perguntas details[open] summary svg { transform: rotate(45deg); }
+  .carrossel__seta--antes svg { transform: rotate(180deg); }
+}
