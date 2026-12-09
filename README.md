@@ -158,7 +158,7 @@ Antes de publicar:
 - Preencha o `config.js` e só então tire a linha `<meta name="robots" content="noindex">`.
 - `site/.gitignore` deixa de fora `fontes/` e as mídias que a página não usa. A versão 6 usa
   `media/galeria/thumbnail.jpg`, que já saiu do `.gitignore`.
-- Endereço: https://codigoviral.eveningdigital.com (arquivo `CNAME` aqui + registro CNAME `codigoviral` na Hostinger). O `og:image` usa esse domínio.
+- Endereço: https://codigoviral.eveningdigital.com (arquivo `CNAME` aqui + registro CNAME `codigoviral` no Cloudflare, sem proxy; o DNS do domínio saiu da Hostinger em 08/12/2026). O `og:image` usa esse domínio.
 - A fonte vem do Google Fonts. Para não carregar nada de terceiros (LGPD), baixe a família
   (licença OFL) e troque o `<link>` por um `@font-face` local.
 
