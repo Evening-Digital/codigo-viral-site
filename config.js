@@ -14,7 +14,7 @@ window.SUPERVIDEO_LOJA = {
   preco: 'R$ 97',     // só o valor
   precoAntigo: 'R$ 449', // o "de"
   checkoutUrl: '',     // link do checkout (Hotmart, Kiwify...). Vazio: os botões rolam até a oferta
-  parcelamento: '',    // ex.: 'Ou 12x de R$ 9,70 no cartão.'
+  parcelamento: 'Ou 12x de R$ 10,03 no cartão.', // ex.: 'Ou 12x de R$ 9,70 no cartão.'
   garantia: '7 dias de garantia: se não gostar, devolvemos 100% do valor.',
   garantiaInstalacao: 'E se não conseguir instalar, a gente instala com você ou devolve o valor.',
   // os textos dos bônus ficam no index.html, no bloco "E você ainda leva 2 bônus"
