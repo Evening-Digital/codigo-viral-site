@@ -13,7 +13,7 @@ window.SUPERVIDEO_LOJA = {
   contatoLink: 'mailto:suporte@eveningdigital.com', // link do contato, ex.: 'https://wa.me/5511900000000' ou 'mailto:suporte@seudominio.com.br'
   preco: 'R$ 97',     // só o valor
   precoAntigo: 'R$ 449', // o "de"
-  checkoutUrl: '',     // link do checkout (Hotmart, Kiwify...). Vazio: os botões rolam até a oferta
+  checkoutUrl: 'https://pay.kiwify.com.br/DeDVOLB', // link do checkout (Hotmart, Kiwify...). Vazio: os botões rolam até a oferta
   parcelamento: 'Ou 12x de R$ 10,03 no cartão.', // ex.: 'Ou 12x de R$ 9,70 no cartão.'
   garantia: '7 dias de garantia: se não gostar, devolvemos 100% do valor.',
   garantiaInstalacao: 'E se não conseguir instalar, a gente instala com você ou devolve o valor.',
