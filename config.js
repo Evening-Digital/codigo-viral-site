@@ -18,7 +18,7 @@ window.SUPERVIDEO_LOJA = {
   garantia: '7 dias de garantia: se não gostar, devolvemos 100% do valor.',
   garantiaInstalacao: 'E se não conseguir instalar, a gente instala com você ou devolve o valor.',
   // os textos dos bônus ficam no index.html, no bloco "E você ainda leva 2 bônus"
-  entrega: '',         // o que chega depois da compra, ex.: 'Acesso imediato: o link e o guia chegam no seu e-mail.'
+  entrega: 'Depois da compra, o manual e os pacotes de instalação chegam no seu e-mail.', // o que chega depois da compra, ex.: 'Acesso imediato: o link e o guia chegam no seu e-mail.'
 
   // Opcionais (vazio = não aparece)
   garantiaSelo: '7 dias de garantia', // selo curto: embaixo dos botões do topo e da oferta e na barra fixa
