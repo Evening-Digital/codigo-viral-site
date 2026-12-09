@@ -22,8 +22,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>(function(){var f=0,p=function(){if(f)return;f=1;var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..800&family=Instrument+Serif:ital@1&display=swap";document.head.appendChild(l)};try{new PerformanceObserver(function(e){if(e.getEntriesByName("first-contentful-paint").length)p()}).observe({type:"paint",buffered:true})}catch(e){}setTimeout(p,2500)})()</script>
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..800&family=Instrument+Serif:ital@1&display=swap"></noscript>
-<link rel="preload" as="image" href="media/vsl.jpg">
-<link rel="stylesheet" href="css/site.css?v=19.4">
+<link rel="preload" as="image" href="media/vsl.jpg" fetchpriority="high">
+<link rel="stylesheet" href="css/site.css?v=19.5">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -168,31 +168,34 @@
       <h2 data-entra id="t-formatos">Crie qualquer <em>formato</em> de vídeo.</h2>
       <p class="sub">Da curiosidade de 30 segundos ao corte de um vídeo longo.</p>
     </div>
-    <!-- CARROSSEL DE EXEMPLOS (9:16): cada slide aponta o vídeo em data-src; data-titulo e data-texto aparecem embaixo. Sem botão de som = vídeo sem áudio -->
+    <!-- CARROSSEL DE EXEMPLOS (9:16): cada slide aponta o vídeo em data-src e a capa em data-poster; data-titulo e data-texto aparecem embaixo. Sem botão de som = vídeo sem áudio -->
     <div class="carrossel" data-carrossel role="region" aria-roledescription="carrossel" aria-label="Vídeos de exemplo">
       <div class="carrossel__trilho" data-carrossel-trilho>
-        <figure class="slide" role="group" aria-roledescription="vídeo" aria-label="1 de 7: Curiosidade" data-titulo="Um assunto vira explicação." data-texto="Roteiro, narração e animação a partir de uma frase."><div class="slide__tela"><video playsinline muted preload="none" poster="media/exemplos/curiosidade.jpg" data-src="media/exemplos/curiosidade.mp4?v=2" aria-label="Vídeo de exemplo: Curiosidade"></video><button class="som" type="button" data-carrossel-som aria-pressed="false" aria-label="Ligar o som"><svg class="som__nao" aria-hidden="true"><use href="#i-mudo"/></svg><svg class="som__sim" aria-hidden="true"><use href="#i-som"/></svg></button></div><figcaption>Curiosidade</figcaption></figure>
-        <figure class="slide" role="group" aria-roledescription="vídeo" aria-label="2 de 7: Notícia" data-titulo="A notícia vira vídeo vertical." data-texto="Com manchete animada e legenda."><div class="slide__tela"><video playsinline muted preload="none" poster="media/exemplos/noticia.jpg" data-src="media/exemplos/noticia.mp4" aria-label="Vídeo de exemplo: Notícia"></video><button class="som" type="button" data-carrossel-som aria-pressed="false" aria-label="Ligar o som"><svg class="som__nao" aria-hidden="true"><use href="#i-mudo"/></svg><svg class="som__sim" aria-hidden="true"><use href="#i-som"/></svg></button></div><figcaption>Notícia</figcaption></figure>
-        <figure class="slide" role="group" aria-roledescription="vídeo" aria-label="3 de 7: Texto animado" data-titulo="As palavras no ritmo da voz." data-texto="O texto aparece na tela junto com a narração."><div class="slide__tela"><video playsinline muted preload="none" poster="media/exemplos/texto.jpg" data-src="media/exemplos/texto.mp4" aria-label="Vídeo de exemplo: Texto animado"></video><button class="som" type="button" data-carrossel-som aria-pressed="false" aria-label="Ligar o som"><svg class="som__nao" aria-hidden="true"><use href="#i-mudo"/></svg><svg class="som__sim" aria-hidden="true"><use href="#i-som"/></svg></button></div><figcaption>Texto animado</figcaption></figure>
-        <figure class="slide" role="group" aria-roledescription="vídeo" aria-label="4 de 7: História" data-titulo="Histórias com personagens." data-texto="Personagem, cenário e narração desenhados para a sua história."><div class="slide__tela"><video playsinline muted preload="none" poster="media/exemplos/historia.jpg" data-src="media/exemplos/historia.mp4" aria-label="Vídeo de exemplo: História"></video><button class="som" type="button" data-carrossel-som aria-pressed="false" aria-label="Ligar o som"><svg class="som__nao" aria-hidden="true"><use href="#i-mudo"/></svg><svg class="som__sim" aria-hidden="true"><use href="#i-som"/></svg></button></div><figcaption>História</figcaption></figure>
-        <figure class="slide" role="group" aria-roledescription="vídeo" aria-label="5 de 7: Bonecos palito" data-titulo="Explicação com desenho simples." data-texto="Bonecos palito e objetos que entram junto com a fala."><div class="slide__tela"><video playsinline muted preload="none" poster="media/galeria/explicador.jpg" data-src="media/galeria/explicador.mp4" aria-label="Vídeo de exemplo: Bonecos palito"></video></div><figcaption>Bonecos palito</figcaption></figure>
-        <figure class="slide" role="group" aria-roledescription="vídeo" aria-label="6 de 7: Dublagem" data-titulo="O mesmo vídeo em outro idioma." data-texto="O vídeo do mel, agora em inglês: voz, legenda e textos. Só de vídeos seus ou com autorização do dono."><div class="slide__tela"><video playsinline muted preload="none" poster="media/exemplos/dublagem.jpg" data-src="media/exemplos/dublagem.mp4" aria-label="Vídeo de exemplo: Dublagem"></video><button class="som" type="button" data-carrossel-som aria-pressed="false" aria-label="Ligar o som"><svg class="som__nao" aria-hidden="true"><use href="#i-mudo"/></svg><svg class="som__sim" aria-hidden="true"><use href="#i-som"/></svg></button></div><figcaption>Dublagem</figcaption></figure>
-        <figure class="slide" role="group" aria-roledescription="vídeo" aria-label="7 de 7: Manchete" data-titulo="Manchete em movimento." data-texto="Título, números e imagens animados no ritmo da notícia."><div class="slide__tela"><video playsinline muted preload="none" poster="media/galeria/noticia-vertical.jpg" data-src="media/galeria/noticia-vertical.mp4" aria-label="Vídeo de exemplo: Manchete"></video></div><figcaption>Manchete</figcaption></figure>
+        <figure class="slide" role="group" aria-roledescription="vídeo" aria-label="1 de 8: Curiosidade" data-titulo="Um assunto vira explicação." data-texto="Roteiro, narração e animação a partir de uma frase."><div class="slide__tela"><video playsinline muted preload="none" data-poster="media/exemplos/curiosidade.jpg" data-src="media/exemplos/curiosidade.mp4?v=3" aria-label="Vídeo de exemplo: Curiosidade"></video><button class="som" type="button" data-carrossel-som aria-pressed="false" aria-label="Ligar o som"><svg class="som__nao" aria-hidden="true"><use href="#i-mudo"/></svg><svg class="som__sim" aria-hidden="true"><use href="#i-som"/></svg></button></div><figcaption>Curiosidade</figcaption></figure>
+        <figure class="slide" role="group" aria-roledescription="vídeo" aria-label="2 de 8: Animais falantes" data-titulo="Animais que falam, em cena realista." data-texto="Ele escreve o roteiro e os pedidos de cena. A imagem vem de uma IA de vídeo generativa, paga à parte."><div class="slide__tela"><video playsinline muted preload="none" data-poster="media/exemplos/animais.jpg" data-src="media/exemplos/animais.mp4" aria-label="Vídeo de exemplo: Animais falantes, cena gerada por IA"></video><span class="slide__aviso">IA generativa à parte</span><button class="som" type="button" data-carrossel-som aria-pressed="false" aria-label="Ligar o som"><svg class="som__nao" aria-hidden="true"><use href="#i-mudo"/></svg><svg class="som__sim" aria-hidden="true"><use href="#i-som"/></svg></button></div><figcaption>Animais falantes</figcaption></figure>
+        <figure class="slide" role="group" aria-roledescription="vídeo" aria-label="3 de 8: Notícia" data-titulo="A notícia vira vídeo vertical." data-texto="Com manchete animada e legenda."><div class="slide__tela"><video playsinline muted preload="none" data-poster="media/exemplos/noticia.jpg" data-src="media/exemplos/noticia.mp4?v=2" aria-label="Vídeo de exemplo: Notícia"></video><button class="som" type="button" data-carrossel-som aria-pressed="false" aria-label="Ligar o som"><svg class="som__nao" aria-hidden="true"><use href="#i-mudo"/></svg><svg class="som__sim" aria-hidden="true"><use href="#i-som"/></svg></button></div><figcaption>Notícia</figcaption></figure>
+        <figure class="slide" role="group" aria-roledescription="vídeo" aria-label="4 de 8: Texto animado" data-titulo="As palavras no ritmo da voz." data-texto="O texto aparece na tela junto com a narração."><div class="slide__tela"><video playsinline muted preload="none" data-poster="media/exemplos/texto.jpg" data-src="media/exemplos/texto.mp4?v=2" aria-label="Vídeo de exemplo: Texto animado"></video><button class="som" type="button" data-carrossel-som aria-pressed="false" aria-label="Ligar o som"><svg class="som__nao" aria-hidden="true"><use href="#i-mudo"/></svg><svg class="som__sim" aria-hidden="true"><use href="#i-som"/></svg></button></div><figcaption>Texto animado</figcaption></figure>
+        <figure class="slide" role="group" aria-roledescription="vídeo" aria-label="5 de 8: História" data-titulo="Histórias com personagens." data-texto="Personagem, cenário e narração desenhados para a sua história."><div class="slide__tela"><video playsinline muted preload="none" data-poster="media/exemplos/historia.jpg" data-src="media/exemplos/historia.mp4?v=2" aria-label="Vídeo de exemplo: História"></video><button class="som" type="button" data-carrossel-som aria-pressed="false" aria-label="Ligar o som"><svg class="som__nao" aria-hidden="true"><use href="#i-mudo"/></svg><svg class="som__sim" aria-hidden="true"><use href="#i-som"/></svg></button></div><figcaption>História</figcaption></figure>
+        <figure class="slide" role="group" aria-roledescription="vídeo" aria-label="6 de 8: Bonecos palito" data-titulo="Explicação com desenho simples." data-texto="Bonecos palito e objetos que entram junto com a fala."><div class="slide__tela"><video playsinline muted preload="none" data-poster="media/galeria/explicador.jpg" data-src="media/galeria/explicador.mp4" aria-label="Vídeo de exemplo: Bonecos palito"></video></div><figcaption>Bonecos palito</figcaption></figure>
+        <figure class="slide" role="group" aria-roledescription="vídeo" aria-label="7 de 8: Dublagem" data-titulo="O mesmo vídeo em outro idioma." data-texto="O vídeo do mel, agora em inglês: voz, legenda e textos. Só de vídeos seus ou com autorização do dono."><div class="slide__tela"><video playsinline muted preload="none" data-poster="media/exemplos/dublagem.jpg" data-src="media/exemplos/dublagem.mp4?v=2" aria-label="Vídeo de exemplo: Dublagem"></video><button class="som" type="button" data-carrossel-som aria-pressed="false" aria-label="Ligar o som"><svg class="som__nao" aria-hidden="true"><use href="#i-mudo"/></svg><svg class="som__sim" aria-hidden="true"><use href="#i-som"/></svg></button></div><figcaption>Dublagem</figcaption></figure>
+        <figure class="slide" role="group" aria-roledescription="vídeo" aria-label="8 de 8: Manchete" data-titulo="Manchete em movimento." data-texto="Título, números e imagens animados no ritmo da notícia."><div class="slide__tela"><video playsinline muted preload="none" data-poster="media/galeria/noticia-vertical.jpg" data-src="media/galeria/noticia-vertical.mp4" aria-label="Vídeo de exemplo: Manchete"></video></div><figcaption>Manchete</figcaption></figure>
       </div>
       <button class="carrossel__seta carrossel__seta--antes" type="button" data-carrossel-passo="-1" aria-label="Vídeo anterior"><svg aria-hidden="true"><use href="#i-seta"/></svg></button>
       <button class="carrossel__seta" type="button" data-carrossel-passo="1" aria-label="Próximo vídeo"><svg aria-hidden="true"><use href="#i-seta"/></svg></button>
       <div class="carrossel__fichas" data-carrossel-fichas aria-label="Escolher o formato">
         <button type="button" data-carrossel-ir="0" aria-current="true"><i>01</i>Curiosidade</button>
-        <button type="button" data-carrossel-ir="1"><i>02</i>Notícia</button>
-        <button type="button" data-carrossel-ir="2"><i>03</i>Texto animado</button>
-        <button type="button" data-carrossel-ir="3"><i>04</i>História</button>
-        <button type="button" data-carrossel-ir="4"><i>05</i>Bonecos palito</button>
-        <button type="button" data-carrossel-ir="5"><i>06</i>Dublagem</button>
-        <button type="button" data-carrossel-ir="6"><i>07</i>Manchete</button>
+        <button type="button" data-carrossel-ir="1"><i>02</i>Animais falantes</button>
+        <button type="button" data-carrossel-ir="2"><i>03</i>Notícia</button>
+        <button type="button" data-carrossel-ir="3"><i>04</i>Texto animado</button>
+        <button type="button" data-carrossel-ir="4"><i>05</i>História</button>
+        <button type="button" data-carrossel-ir="5"><i>06</i>Bonecos palito</button>
+        <button type="button" data-carrossel-ir="6"><i>07</i>Dublagem</button>
+        <button type="button" data-carrossel-ir="7"><i>08</i>Manchete</button>
       </div>
       <div class="carrossel__info" aria-live="polite"><h3 data-carrossel-titulo>Um assunto vira explicação.</h3><p data-carrossel-texto>Roteiro, narração e animação a partir de uma frase.</p></div>
     </div>
-    <p class="miudo centro vitrine__nota">Vídeos feitos com o Código Viral. Arraste para ver outros e toque no alto-falante para ouvir.</p>
+    <p class="miudo centro vitrine__nota">Arraste para ver outros e toque no alto-falante para ouvir.</p>
+    <p class="vitrine__aviso"><b>Aviso:</b> o formato realista, como o dos animais falantes, usa uma IA de vídeo generativa (Veo ou Kling, por exemplo), <b>contratada à parte</b> e cobrada por ela. Esse exemplo é uma demonstração pública do Google Veo 3, com legenda em português; os outros vídeos foram feitos com o Código Viral.</p>
     <p class="centro"><a class="botao" data-checkout href="#oferta"><span data-loja="botao">Quero o Código Viral</span><svg aria-hidden="true"><use href="#i-seta"/></svg></a></p>
   </div>
 </section>
@@ -274,6 +277,7 @@
       <li><svg aria-hidden="true"><use href="#i-ok"/></svg><div><b>Um celular ou computador</b>Funciona nos dois.</div></li>
       <li><svg aria-hidden="true"><use href="#i-ok"/></svg><div><b>Claude ou ChatGPT</b>Assinatura contratada à parte.</div></li>
       <li><svg aria-hidden="true"><use href="#i-ok"/></svg><div><b>Dois programas gratuitos</b>Para usar no computador. O guia mostra como instalar.</div></li>
+      <li class="precisa__opcional"><svg aria-hidden="true"><use href="#i-mais"/></svg><div><b>IA de vídeo generativa (opcional)</b>Só para o formato realista, como animais falando. Contratada à parte.</div></li>
     </ul>
     <div class="cartao">
       <p class="cartao__pilula">Pagamento único</p>
@@ -285,7 +289,7 @@
       <p class="cartao__parcela" data-loja="parcelamento">[PREENCHER: parcelamento]</p>
       <a class="botao botao--cheio" data-checkout data-compra href="#oferta"><span data-loja="botao">Quero o Código Viral</span><svg aria-hidden="true"><use href="#i-seta"/></svg></a>
       <p class="selo-garantia" data-loja="garantiaSelo" hidden></p>
-      <p class="cartao__parte">Claude ou ChatGPT contratados à parte.</p>
+      <p class="cartao__parte">Claude ou ChatGPT contratados à parte. IA de vídeo generativa, só para o formato realista, também.</p>
 
       <p class="cartao__rotulo"><span>O que você recebe</span></p>
       <ul class="cartao__itens" data-entra>
@@ -344,7 +348,7 @@
       </details>
       <details>
         <summary>Tem custo por vídeo?<svg aria-hidden="true"><use href="#i-mais"/></svg></summary>
-        <p>Não. Narração, legenda, trilha e o vídeo final já vêm no Código Viral. Além dele, você só paga a sua assinatura do Claude ou do ChatGPT. Recursos pagos de outras IAs são opcionais, e ele pergunta antes de usar.</p>
+        <p>Narração, legenda, trilha e montagem já vêm no Código Viral, sem custo por vídeo; além dele, você paga a sua assinatura do Claude ou do ChatGPT. A exceção é o formato realista, como animais falando: as cenas são geradas numa IA de vídeo contratada à parte, que cobra pelo uso. Ele pergunta antes de usar qualquer recurso pago.</p>
       </details>
       <details>
         <summary>As plataformas pagam vídeo feito com IA?<svg aria-hidden="true"><use href="#i-mais"/></svg></summary>
@@ -384,7 +388,7 @@
   <div class="dentro">
     <p class="marca"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="7" fill="#FFFFFF"/><path d="M9.5 7.5 16.5 12l-7 4.5Z" fill="#0B0B0D"/></svg><span data-loja="nomeProduto">Código Viral</span></p>
     <p>Vendido por <span data-loja="vendedor">[PREENCHER: empresa]</span>, CNPJ <span data-loja="cnpj">[PREENCHER: CNPJ]</span>. <span data-loja="endereco">[PREENCHER: endereço]</span>. Contato: <a data-loja-link="contatoLink" href="#"><span data-loja="contato">[PREENCHER: WhatsApp ou e-mail]</span></a>.</p>
-    <p class="miudo">O Código Viral é um produto digital. Não garantimos ganhos: o resultado depende do que você publica e das regras de cada plataforma, que podem mudar. As demonstrações desta página são ilustrações aceleradas. Claude (Anthropic) e ChatGPT (OpenAI) são ferramentas de terceiros, contratadas à parte. YouTube, TikTok e Instagram são marcas de seus donos. O Código Viral não tem vínculo com nenhuma dessas empresas.</p>
+    <p class="miudo">O Código Viral é um produto digital. Não garantimos ganhos: o resultado depende do que você publica e das regras de cada plataforma, que podem mudar. As demonstrações desta página são ilustrações aceleradas. Claude (Anthropic) e ChatGPT (OpenAI) são ferramentas de terceiros, contratadas à parte, assim como as IAs de vídeo generativas (como Veo, do Google, e Kling). A cena dos animais falantes é uma demonstração do Google Veo 3 (arquivo em domínio público no Wikimedia Commons), cortada e legendada. YouTube, TikTok e Instagram são marcas de seus donos. O Código Viral não tem vínculo com nenhuma dessas empresas.</p>
   </div>
 </footer>
 
@@ -395,6 +399,6 @@
 </div>
 
 <script src="config.js?v=7.9"></script>
-<script src="js/app/app.js?v=17.0"></script>
+<script src="js/app/app.js?v=17.1"></script>
 </body>
 </html>

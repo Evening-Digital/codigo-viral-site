@@ -25,6 +25,14 @@
 > dinheiro e decisão; cada telinha de "O que ele faz" tem a sua cor (`--sol`, `--rosa`, `--lilas`,
 > `--laranja`); amarelo na virada. Os ícones do Claude e do ChatGPT são os oficiais (caminhos do
 > Simple Icons 16.40.0), no sprite como `#i-claude` e `#i-openai`.
+> **Versão 10.2 (09/12/2026):** oitavo formato no carrossel, "Animais falantes". O exemplo
+> `media/exemplos/animais.mp4` **não foi feito com o Código Viral**: é a demonstração do Google
+> Veo 3 "Owl and Badger" (marcada como domínio público no
+> [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Veo_3_demo_Owl_and_Badger.webm)),
+> cortada em 9:16 e legendada. Troque por uma cena própria quando houver acesso a uma IA de vídeo.
+> A página avisa que esse formato usa IA generativa contratada à parte (carrossel, "o que você vai
+> precisar", oferta, perguntas e rodapé). As capas do carrossel usam `data-poster` e só baixam
+> quando a seção se aproxima.
 > O que está abaixo descreve a versão 6 e vale só como histórico.
 
 Uma página estática: HTML, CSS e um JavaScript pequeno já compilado em `js/app/`. Funciona em
