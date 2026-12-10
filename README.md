@@ -30,7 +30,8 @@
 > Veo 3 "Owl and Badger" (marcada como domínio público no
 > [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Veo_3_demo_Owl_and_Badger.webm)),
 > cortada em 9:16 e legendada. Troque por uma cena própria quando houver acesso a uma IA de vídeo.
-> A página avisa que esse formato usa IA generativa contratada à parte (carrossel, "o que você vai
+> A caixa amarela de "Aviso" embaixo do carrossel foi removida a pedido do dono: não recolocar.
+> A página informa que esse formato usa IA generativa contratada à parte (carrossel, "o que você vai
 > precisar", oferta, perguntas e rodapé). As capas do carrossel usam `data-poster` e só baixam
 > quando a seção se aproxima.
 > O que está abaixo descreve a versão 6 e vale só como histórico.

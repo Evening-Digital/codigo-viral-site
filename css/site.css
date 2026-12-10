@@ -165,7 +165,6 @@ mark { background: none; color: var(--ciano); }
 .som[aria-pressed="true"] { background: #fff; color: var(--sobre); border-color: transparent; }
 .som[aria-pressed="true"] .som__nao, .som[aria-pressed="false"] .som__sim { display: none; }
 .vitrine__nota { margin-top: 4px; text-align: center; }
-.vitrine__aviso { max-width: 62ch; margin: 14px auto 0; padding: 12px 16px; border-radius: 14px; border: 1px solid rgba(180, 120, 0, .35); background: #FFF6DB; color: #4A3B06; font-size: 13.5px; line-height: 1.5; text-align: center; }
 .slide__aviso { position: absolute; left: 10px; top: 10px; z-index: 2; padding: 5px 10px; border-radius: 99px; background: #FFD640; color: #241C00; font-size: 12px; font-weight: 700; pointer-events: none; }
 
 /* carrossel: o vídeo do meio toca; os vizinhos ficam menores, à espera */
