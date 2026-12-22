@@ -1005,7 +1005,7 @@ a { color: inherit; }
 .offer__facts div { display: grid; grid-template-columns: 82px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--hair); }
 .offer__facts dt { font: 500 12px/1.6 var(--f-mono); color: var(--neon); }
 .offer__facts dd { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); overflow-wrap: anywhere; }
-.offer__facts a, .foot__legal a { color: var(--ink); text-underline-offset: 3px; }
+.offer__facts a, .offer__note a, .foot__legal a { color: var(--ink); text-underline-offset: 3px; }
 .end__offer { margin: 0; font-size: 17px; color: var(--ink-2); }
 .end__offer b { font: 800 22px/1 var(--f-display); color: var(--ink); }
 .end__links { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px; margin: -6px 0 0; padding: 0; }
