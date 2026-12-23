@@ -137,7 +137,7 @@
     new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; }, { rootMargin: '10% 0px' }).observe(sec);
     // no celular: para com a página pronta e o pagamento conectado, antes de o escuro voltar
     // observa a camada escura: a clara fica recortada até a varredura e não conta como visível
-    const S = CV.scene(stage, 3800, light.querySelector('.sell__view'), .8, dark.querySelector('.sell__view'));
+    const S = CV.scene(stage, 3800, { end: .8, watch: dark.querySelector('.sell__view') });
     const loop = now => {
       if (visible && S.on) pT = S.p(now);
       if (visible && Math.abs(pT - pN) > .0003) {

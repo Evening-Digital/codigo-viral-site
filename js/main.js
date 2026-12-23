@@ -65,7 +65,8 @@
   const TOTAL = SEG.reduce((s, x) => s + x.len, 0);
   const pad = n => String(n).padStart(2, '0');
 
-  function sceneAt(p) {
+  // again: da segunda volta em diante o primeiro rosto nasce da chuva em que o último sumiu
+  function sceneAt(p, again) {
     let u = Math.min(Math.max(p, 0), .99999) * TOTAL;
     for (const s of SEG) {
       if (u <= s.len) {
@@ -73,8 +74,9 @@
         const sm = (a, b, x) => { const t = Math.min(Math.max((x - a) / (b - a), 0), 1); return t * t * (3 - 2 * t); };
         if (s.k === 'hold') {
           // o primeiro rosto se monta a partir dos dígitos
-          const bin = s.a === 0 ? 1 - sm(.05, .5, l) : 0;
-          return { f: FACES[s.a], drift: (l - .5) * .2, scan: bin > .05 ? 1 - l * 2 : -1, glitch: bin * .7, gone: 0, binary: bin, beat: s.a, file: `ROSTO_${pad(s.a + 1)}.BIN`, st: bin > .05 ? 'MONTANDO' : 'ONLINE', pct: Math.round((1 - bin) * 100) };
+          const bin = s.a === 0 ? 1 - sm(again ? .3 : .05, again ? .75 : .5, l) : 0;
+          const gone = again && s.a === 0 ? 1 - sm(0, .5, l) : 0;
+          return { f: FACES[s.a], drift: (l - .5) * .2, scan: bin > .05 ? 1 - l * 2 : -1, glitch: bin * .7, gone, binary: bin, beat: s.a, file: `ROSTO_${pad(s.a + 1)}.BIN`, st: bin > .05 ? 'MONTANDO' : 'ONLINE', pct: Math.round((1 - bin) * 100) };
         }
         if (s.k === 'morph') {
           // vira código, troca de pessoa escondido nos dígitos, volta a ser malha
@@ -111,9 +113,17 @@
 
   function setBeat(i) {
     if (i === lastBeat) return;
+    // na repetição a frase nova também entra por baixo: as que já passaram voltam para o começo sem aparecer
+    const again = i === 0 && lastBeat === beats.length - 1 && CV.short;
+    const back = beats.filter((b, k) => b.classList.contains('is-past') && (again ? k !== lastBeat : k > i));
+    if (back.length) {
+      back.forEach(b => { b.classList.add('is-cut'); b.classList.remove('is-past'); });
+      void beats[0].offsetWidth;
+      back.forEach(b => b.classList.remove('is-cut'));
+    }
     beats.forEach((b, k) => {
       b.classList.toggle('is-on', k === i);
-      b.classList.toggle('is-past', k < i);
+      b.classList.toggle('is-past', k < i || (again && k === lastBeat));
       b.setAttribute('aria-hidden', k === i ? 'false' : 'true');
     });
     lastBeat = i;
@@ -151,8 +161,8 @@
   let facesVisible = false, facesScene = null;
   if (!reduce) {
     new IntersectionObserver(es => { facesVisible = es[es.length - 1].isIntersecting; }, { rootMargin: '10% 0px' }).observe(faces);
-    // no celular: cinco frases em dez segundos, cerca de dois segundos cada
-    facesScene = CV.scene(faces.querySelector('.faces__stage'), 9000, view, 1, view);
+    // no celular: cinco frases em nove segundos, uma pausa na última e começa de novo
+    facesScene = CV.scene(faces.querySelector('.faces__stage'), 9000, { watch: view, hold: 1800 });
     if (matchMedia('(hover: hover)').matches) {
       view.addEventListener('pointermove', e => {
         const r = view.getBoundingClientRect();
@@ -261,15 +271,20 @@
             loop.n = 0;
           }
         }
-        if (facesScene && facesScene.on) pTarget = facesScene.p(now);
+        let lap = 0;
+        if (facesScene && facesScene.on) {
+          pTarget = facesScene.p(now);
+          lap = facesScene.lap(now);
+          if (pTarget < pNow - .5) pNow = pTarget; // recomeço: não volta a cena de trás para a frente
+        }
         pNow += (pTarget - pNow) * CV.k;
         look.x += (look.tx - look.x) * .06;
         look.y += (look.ty - look.y) * .06;
-        const sc = sceneAt(pNow);
+        const sc = sceneAt(pNow, lap > 0);
         apply(sc, time);
         hud(sc);
         setBeat(sc.beat);
-        if (ring) ring.style.transform = `rotate(${pNow * 220}deg)`;
+        if (ring) ring.style.transform = `rotate(${(lap + pNow) * 220}deg)`;
       }
     }
     requestAnimationFrame(loop);

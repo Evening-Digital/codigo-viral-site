@@ -388,7 +388,7 @@
     if (P) {
       // no celular o código se monta e para com o texto na tela: a passagem para
       // dentro do código (o texto some) só existe na versão presa do computador
-      portalScene = CV.scene(P.stage, 3000, null, .4);
+      portalScene = CV.scene(P.stage, 3000, { end: .4 });
       new IntersectionObserver(es => {
         portalVis = es[es.length - 1].isIntersecting;
         if (!portalVis) { R.boost = 0; R.boostI = 0; }

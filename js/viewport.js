@@ -44,46 +44,45 @@
      No computador cada cena fica presa na tela e anda com a rolagem. No celular isso
      prendia o dedo por várias telas; aqui cada cena ocupa uma tela, a página rola
      normal e a animação toca no tempo quando a cena aparece (o CSS solta as travas
-     na mesma largura). Termina no quadro final e fica parada; "Rever" toca de novo.
-     Rolar de volta para cima da cena e descer outra vez também toca de novo.
-     end: até onde a cena vai (algumas terminam numa passagem para a próxima, que
-     no celular não faz sentido: elas param antes, no último quadro com texto). */
+     na mesma largura). Termina no quadro final e fica parada, sem botão. Quem sai da
+     cena e volta, por cima ou por baixo, vê a animação de novo desde o começo.
+     Opções:
+       end:   até onde a cena vai (algumas terminam numa passagem para a próxima, que
+              no celular não faz sentido: elas param antes, no último quadro com texto);
+       watch: o que precisa estar à vista para começar (o visual, não o texto acima dele);
+       hold:  repete sozinha, depois de ficar esse tempo (ms) no quadro final. */
   const mqShort = matchMedia('(max-width: 959px)');
   CV.short = mqShort.matches;
   const scenes = [];
   mqShort.addEventListener('change', e => { CV.short = e.matches; scenes.forEach(s => s.reset()); });
 
-  // watch: o que precisa estar à vista para a cena começar (o visual, não o texto acima dele)
-  CV.scene = (el, dur, host, end = 1, watch = el) => {
-    let t0 = -1, btn = null;
+  CV.scene = (el, dur, { end = 1, watch = el, hold = 0 } = {}) => {
+    let t0 = -1;
     const s = {
       get on() { return CV.short; },
+      // tempo desde o começo da cena, em ms (-1: ainda não começou)
+      t(now) { return t0 === -1 ? -1 : Math.max(now - t0, 0); },
+      // quantas vezes a cena já se repetiu
+      lap(now) { return hold && t0 !== -1 ? Math.floor(s.t(now) / (dur + hold)) : 0; },
       p(now) {
         if (t0 === -1) return 0;
-        const x = Math.min((now - t0) / dur, 1);
-        if (x >= 1 && btn && btn.hidden) btn.hidden = false;
-        return end * x; // ritmo constante: cada parte da cena já sai e chega devagar
+        const e = hold ? s.t(now) % (dur + hold) : s.t(now);
+        return end * Math.min(e / dur, 1); // ritmo constante: cada parte da cena já sai e chega devagar
       },
-      play() { t0 = performance.now(); if (btn) btn.hidden = true; },
+      play() { t0 = performance.now(); },
       // vai direto ao quadro final
       finish() { t0 = performance.now() - dur; },
-      reset() { t0 = -1; if (btn) btn.hidden = true; }
+      reset() { t0 = -1; }
     };
     new IntersectionObserver(es => es.forEach(e => {
       if (!CV.short) return;
       if (e.intersectionRatio >= .35) { if (t0 === -1) s.play(); }
       else if (!e.isIntersecting && e.boundingClientRect.top > 0) s.reset();
     }), { rootMargin: '-56px 0px -34px 0px', threshold: [0, .35] }).observe(watch);
-    if (host) {
-      btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'replay';
-      btn.hidden = true;
-      btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg>Rever';
-      btn.addEventListener('click', () => s.play());
-      host.classList.add('replay-host');
-      host.appendChild(btn);
-    }
+    // passou por ela e saiu da tela: na volta, começa de novo
+    new IntersectionObserver(es => {
+      if (CV.short && !es[es.length - 1].isIntersecting) s.reset();
+    }).observe(el);
     scenes.push(s);
     return s;
   };

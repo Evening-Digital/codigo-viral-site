@@ -19,6 +19,14 @@
   const input = form.querySelector('input');
   const PICK = tags.findIndex(t => t.hasAttribute('data-pick-tag'));
   const DEFAULT = pickText.textContent;
+  // No celular a cena continua escolhendo: [etiqueta, exemplo]. A primeira é a que está no HTML.
+  const at = name => tags.findIndex(t => t.textContent.trim() === name);
+  const IDEAS = [
+    [PICK, DEFAULT], [at('E-book'), 'E-book de receitas'], [at('Curso online'), 'Curso de violão'],
+    [at('Aplicativo'), 'Aplicativo de treino'], [at('Curso online'), 'Curso de bordado'],
+    [at('Mentoria'), 'Mentoria de inglês'], [at('Templates'), 'Modelos de currículo'],
+  ];
+  const FIRST = 3800, HOLD = 1800, SWAP = 2000; // primeira escolha, pausa em cada ideia, troca
   const CH = '01{}<>/#*=+AZ01';
   let own = '';
 
@@ -56,13 +64,43 @@
   const front = Math.PI / 2 - PICK * step;
   const target = front + Math.PI * 2 * Math.round((ring(.6) - front) / (Math.PI * 2));
 
-  function draw(p, t) {
+  // Ângulo da órbita que deixa cada ideia na frente, sempre pelo caminho mais curto.
+  const TURN = Math.PI * 2;
+  const angles = [target];
+  for (let n = 1; n <= IDEAS.length; n++) {
+    let d = (IDEAS[n - 1][0] - IDEAS[n % IDEAS.length][0]) * step;
+    d -= TURN * Math.round(d / TURN);
+    angles.push(angles[n - 1] + d);
+  }
+  const angle = n => angles[n % IDEAS.length] + Math.floor(n / IDEAS.length) * (angles[IDEAS.length] - target);
+
+  // Depois da primeira escolha: solta a ideia, gira as etiquetas e prende a próxima.
+  function cycle(ms) {
+    const e = ms - FIRST - HOLD;
+    if (e < 0) return null;
+    const n = Math.floor(e / (SWAP + HOLD)), u = e % (SWAP + HOLD);
+    return {
+      i: (u < SWAP / 2 ? n : n + 1) % IDEAS.length,
+      sel: Math.max(1 - sm(0, 500, u), sm(1400, SWAP, u)),
+      rot: angle(n) + (angle(n + 1) - angle(n)) * sm(0, SWAP, u),
+      pct: Math.round(clamp((u - 250) / 1300) * 100),
+    };
+  }
+  let shown = 0;
+  function show(i) {
+    if (i === shown || own) return;
+    shown = i;
+    pickText.textContent = IDEAS[i][1];
+  }
+
+  function draw(p, t, c) {
     ctx.clearRect(0, 0, W, H);
     const cx = W / 2, cy = H * .5;
     const small = CV.short; // só no celular e no tablet
     const R = Math.min(W, H) * (small ? .36 : .31);
     const formed = sm(0, .18, p);
-    const sel = sm(.54, .63, p);
+    const sel = c ? c.sel : sm(.54, .63, p);
+    const PICKED = IDEAS[c ? c.i : 0][0];
     const tun = sm(.74, 1, p);
     const zoom = 1 + tun * tun * 7;
     const rot = t * .1 + p * 3.4, tilt = .36;
@@ -112,7 +150,7 @@
     ctx.globalAlpha = 1;
 
     // Etiquetas em órbita
-    const rot2 = ring(p) + (target - ring(p)) * sel + Math.sin(t * .4) * .06 * (1 - sel);
+    const rot2 = (c ? c.rot : ring(p) + (target - ring(p)) * sel) + Math.sin(t * .4) * .06 * (1 - sel);
     const ringR = R * 1.34;
     tags.forEach((el, i) => {
       const appear = sm(.12 + i * .055, .18 + i * .055, p);
@@ -122,7 +160,7 @@
       let x = cx + Math.cos(a) * ringR;
       x = clamp(x, w / 2 + 4, W - w / 2 - 4);
       let y = cy + LIFT[i] * R - z * R * .12;
-      const isPick = i === PICK && !own;
+      const isPick = i === PICKED && !own;
       // no celular o cartão ocupa o meio: as outras etiquetas saem e a escolhida desce para baixo dele
       if (small && isPick) y += (cy + pick.offsetHeight / 2 + h / 2 + 12 - y) * sel;
       const focus = isPick ? 1 : 1 - (small ? 1 : .55) * sel;
@@ -143,7 +181,7 @@
     let state, pct;
     if (tun > .12) { state = 'ABRINDO PROJETO'; pct = 100; }
     else if (sel > .5) { state = own ? 'SUA IDEIA' : 'EXEMPLO DE PROJETO'; pct = 100; }
-    else { state = p < .1 ? 'CARREGANDO FORMATOS' : 'ANALISANDO FORMATOS'; pct = Math.round(clamp((p - .04) / .5) * 100); }
+    else { state = p < .1 ? 'CARREGANDO FORMATOS' : 'ANALISANDO FORMATOS'; pct = c ? c.pct : Math.round(clamp((p - .04) / .5) * 100); }
     hudState.textContent = state;
     hudPct.textContent = pct + '%';
   }
@@ -154,6 +192,8 @@
     e.preventDefault();
     own = input.value.trim();
     pickLabel.textContent = own ? 'SUA IDEIA' : 'IDEIA SELECIONADA';
+    pick.setAttribute('aria-live', 'polite'); // só a ideia da pessoa é anunciada; as trocas automáticas, não
+    shown = 0;
     pickText.textContent = own || DEFAULT;
     input.blur();
     if (reduce) { still(); return; }
@@ -176,6 +216,7 @@
     pTarget = span > 0 ? clamp(-r.top / span) : 0;
   }
 
+  pick.setAttribute('aria-live', 'off');
   build();
   if (reduce) {
     still();
@@ -184,14 +225,17 @@
     pNow = pTarget;
     addEventListener('scroll', readProgress, { passive: true });
     new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; }, { rootMargin: '10% 0px' }).observe(sec);
-    // no celular: para na ideia escolhida, antes do túnel que leva ao capítulo seguinte
-    S = CV.scene(sec.querySelector('.ideas__stage'), 3800, view, .7, view);
+    // no celular: para na ideia escolhida, antes do túnel que leva ao capítulo seguinte,
+    // e segue escolhendo outras (cycle). Com a ideia da pessoa, fica parada nela.
+    S = CV.scene(sec.querySelector('.ideas__stage'), FIRST, { end: .7, watch: view });
     const t0 = performance.now();
     const loop = now => {
       if (visible) {
         if (S.on) pTarget = S.p(now);
         pNow += (pTarget - pNow) * CV.k;
-        draw(pNow, (now - t0) / 1000);
+        const c = S.on && !own ? cycle(S.t(now)) : null;
+        show(c ? c.i : 0);
+        draw(pNow, (now - t0) / 1000, c);
       }
       requestAnimationFrame(loop);
     };

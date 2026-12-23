@@ -166,6 +166,7 @@ a { color: inherit; }
 .beat.is-on .l1 > span, .beat.is-on .l2 > span { transform: translateY(0); transition-delay: .12s; }
 .beat.is-on .l2 > span { transition-delay: .2s; }
 .beat.is-past .l1 > span, .beat.is-past .l2 > span { transform: translateY(-150%); transition-duration: .5s; }
+.beat.is-cut .l1 > span, .beat.is-cut .l2 > span { transition: none; }
 .beat--last { display: grid; gap: 18px; }
 .beat--last h2 { font: inherit; letter-spacing: inherit; }
 .beat--last .lead { opacity: 0; transform: translateY(12px); transition: opacity .5s, transform .6s var(--ease-out); letter-spacing: 0; }
@@ -829,32 +830,13 @@ a { color: inherit; }
    No computador as cenas ficam presas na tela e andam com a rolagem. No celular
    isso prendia o dedo por várias telas. Aqui cada cena ocupa uma tela e rola como
    o resto da página; a animação toca sozinha quando a cena aparece (js/viewport.js,
-   CV.scene) e para no quadro final. O botão "Rever" toca de novo. */
+   CV.scene) e para no quadro final; rostos e ideias se repetem sozinhos. */
 @media (max-width: 959px) {
   .faces, .ideas, .make, .sell, .post, .access__pin { height: auto; }
   .faces__stage, .ideas__stage, .make__stage, .sell__stage, .post__stage, .access__stage {
     position: relative; top: auto; height: auto;
   }
 }
-.replay { display: none; }
-@media (max-width: 959px) {
-  .replay-host { position: relative; }
-  .replay {
-    position: absolute; top: -12px; right: 0; z-index: 7;
-    display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px; cursor: pointer;
-    border: 1px solid var(--line); border-radius: 999px; background: rgba(5, 8, 5, .72); color: var(--soft);
-    font: 500 12px/1 var(--f-mono); letter-spacing: .06em;
-    -webkit-tap-highlight-color: transparent;
-    transition: color .2s, border-color .2s, transform .16s var(--ease-out);
-  }
-  .replay[hidden] { display: none; }
-  .replay svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .replay:active { transform: scale(.96); color: var(--neon); border-color: rgba(65, 255, 131, .5); }
-  .replay:focus-visible { outline: 2px solid var(--neon); outline-offset: 2px; }
-  .sell__layer--light .replay { background: rgba(255, 255, 255, .7); color: var(--soft-l); border-color: var(--line-l); }
-  .sell__layer--light .replay:active { color: var(--green-l); border-color: var(--green-l); }
-}
-.rm .replay { display: none; }
 
 /* ---------- Ponto 4 do briefing (16/12): atalho dos vídeos e projeto salvo ----------
    Blocos de terminal na mesma linguagem do "$ reembolso" da garantia e do
@@ -1113,12 +1095,6 @@ a { color: inherit; }
   .post__view { grid-area: auto; order: 1; width: 100%; }
   .shortcut { order: 2; }
 
-  /* Rever: no canto do visual, onde a pessoa está olhando */
-  .replay { top: -8px; right: 16px; background: #070b08; }
-  .faces__view .replay, .ideas__view .replay, .sell__view .replay { top: auto; bottom: -6px; }
-  .faces__view .replay { right: 0; bottom: 4px; }
-  .sell__layer--light .replay { background: #fff; }
-
   .xp, .guard, .faq { padding-block: 52px; }
   .offer { padding: 8px var(--pad) 52px; }
   .guard__seal { width: min(58vw, 260px); }
@@ -1151,3 +1127,6 @@ a { color: inherit; }
   .navmenu__list a { min-height: 48px; padding: 9px 0; font-size: 22px; }
 }
 .rm .top, .rm .chapbar { transition: none; }
+
+/* telas bem estreitas: a linha do rosto fica em uma linha só, senão a frase pula a cada rosto */
+@media (max-width: 340px) { .faces__hud { letter-spacing: .07em; } }

@@ -167,7 +167,7 @@
     draw(pN, 0, false);
     addEventListener('scroll', readProgress, { passive: true });
     new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; }, { rootMargin: '10% 0px' }).observe(sec);
-    const S = CV.scene(sec.querySelector('.post__stage'), 5000, view, 1, view);
+    const S = CV.scene(sec.querySelector('.post__stage'), 5000, { watch: view });
     const t0 = performance.now();
     const loop = now => {
       if (visible) {
