@@ -30,8 +30,10 @@
     box.classList.toggle('is-muted', v.muted);
     pause.setAttribute('aria-label', v.paused ? 'Continuar' : 'Pausar');
     mute.setAttribute('aria-label', v.muted ? 'Ligar o som' : 'Tirar o som');
-    // celular: enquanto assiste, cabeçalho e barra saem para o vídeo caber inteiro com os controles
+    // celular: enquanto assiste, o cabeçalho sai para o vídeo caber inteiro com os controles
     document.documentElement.classList.toggle('is-watching', watching && inView && !v.paused);
+    // pausado também conta: o botão flutuante cairia em cima dos controles
+    document.documentElement.classList.toggle('is-vsl', watching && inView && !v.ended);
   }
 
   start.addEventListener('click', () => {

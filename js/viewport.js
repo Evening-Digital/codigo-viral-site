@@ -78,7 +78,7 @@
       if (!CV.short) return;
       if (e.intersectionRatio >= .35) { if (t0 === -1) s.play(); }
       else if (!e.isIntersecting && e.boundingClientRect.top > 0) s.reset();
-    }), { rootMargin: '-56px 0px -34px 0px', threshold: [0, .35] }).observe(watch);
+    }), { rootMargin: '-56px 0px -78px 0px', threshold: [0, .35] }).observe(watch);
     // passou por ela e saiu da tela: na volta, começa de novo
     new IntersectionObserver(es => {
       if (CV.short && !es[es.length - 1].isIntersecting) s.reset();
