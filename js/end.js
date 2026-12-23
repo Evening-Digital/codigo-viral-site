@@ -26,7 +26,7 @@
 
   let started = false;
   new IntersectionObserver((es, io) => {
-    if (!es[0].isIntersecting || started) return;
+    if (!es[es.length - 1].isIntersecting || started) return;
     started = true;
     io.disconnect();
     let n = 0;

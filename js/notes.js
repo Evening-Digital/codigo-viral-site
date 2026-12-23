@@ -16,7 +16,7 @@
     if (typed) typed.textContent = '';
     let done = false;
     new IntersectionObserver((es, io) => {
-      if (done || !es[0].isIntersecting) return;
+      if (done || !es[es.length - 1].isIntersecting) return;
       done = true;
       io.disconnect();
       b.classList.add('is-on');

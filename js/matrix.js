@@ -390,7 +390,7 @@
       // dentro do código (o texto some) só existe na versão presa do computador
       portalScene = CV.scene(P.stage, 3000, null, .4);
       new IntersectionObserver(es => {
-        portalVis = es[0].isIntersecting;
+        portalVis = es[es.length - 1].isIntersecting;
         if (!portalVis) { R.boost = 0; R.boostI = 0; }
       }, { rootMargin: '10% 0px' }).observe(portal);
       addEventListener('scroll', portalProgress, { passive: true });

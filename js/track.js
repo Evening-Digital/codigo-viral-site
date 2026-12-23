@@ -61,7 +61,7 @@
   function once(el, threshold, fn) {
     if (!el || !('IntersectionObserver' in window)) return;
     const io = new IntersectionObserver(es => {
-      if (!es[0].isIntersecting) return;
+      if (!es[es.length - 1].isIntersecting) return;
       io.disconnect();
       fn();
     }, { threshold });

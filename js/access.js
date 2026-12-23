@@ -72,7 +72,8 @@
     lw = Math.round(Math.min(W * (narrow ? .74 : .6), H * .46 * (40 / 24), 440));
     lh = lw * 24 / 40;
     lx = W / 2;
-    ly = H * .44;
+    ly = H * (CV.short && narrow ? .34 : .44); // no celular a lista das etapas fica embaixo
+    view.style.setProperty('--ly', ly + 'px');
     view.style.setProperty('--lw', lw + 'px');
     const depth = lw * .09;
     layerEls.forEach(el => { el.style.transform = `translateZ(${(-+el.dataset.z / (LAYERS - 1) * depth).toFixed(2)}px)`; });
@@ -198,8 +199,8 @@
     readProgress();
     pN = pT;
     addEventListener('scroll', readProgress, { passive: true });
-    new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { rootMargin: '10% 0px' }).observe(pin);
-    const S = CV.scene(stage, 5000, sec.querySelector('.access__copy'));
+    new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; }, { rootMargin: '10% 0px' }).observe(pin);
+    const S = CV.scene(stage, 4000, view, 1, view);
     const t0 = performance.now();
     const loop = now => {
       if (visible) {

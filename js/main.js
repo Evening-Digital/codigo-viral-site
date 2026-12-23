@@ -150,9 +150,9 @@
   /* Movimento completo: cena presa, o rosto muda com a rolagem */
   let facesVisible = false, facesScene = null;
   if (!reduce) {
-    new IntersectionObserver(es => { facesVisible = es[0].isIntersecting; }, { rootMargin: '10% 0px' }).observe(faces);
+    new IntersectionObserver(es => { facesVisible = es[es.length - 1].isIntersecting; }, { rootMargin: '10% 0px' }).observe(faces);
     // no celular: cinco frases em dez segundos, cerca de dois segundos cada
-    facesScene = CV.scene(faces.querySelector('.faces__stage'), 10000, view);
+    facesScene = CV.scene(faces.querySelector('.faces__stage'), 9000, view, 1, view);
     if (matchMedia('(hover: hover)').matches) {
       view.addEventListener('pointermove', e => {
         const r = view.getBoundingClientRect();
@@ -210,7 +210,7 @@
   if (heroRain) rains.push({ r: new Rain(heroRain, { size: 15, density: .45 }), el: heroRain, vis: true });
   rains.forEach(o => {
     o.r.warm(140);
-    if (!reduce) new IntersectionObserver(es => { o.vis = es[0].isIntersecting; }).observe(o.el);
+    if (!reduce) new IntersectionObserver(es => { o.vis = es[es.length - 1].isIntersecting; }).observe(o.el);
   });
 
   /* ---------- Cabeçalho, barra de capítulos ---------- */

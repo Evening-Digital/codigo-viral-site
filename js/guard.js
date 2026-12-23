@@ -25,7 +25,7 @@
 
   let visible = false, rot = 0, last = scrollY, decoded = false;
   new IntersectionObserver(es => {
-    visible = es[0].isIntersecting;
+    visible = es[es.length - 1].isIntersecting;
     if (visible && !decoded && window.CV && CV.decode) { decoded = true; CV.decode(num, '7', 700); }
   }, { threshold: .2 }).observe(sec);
 

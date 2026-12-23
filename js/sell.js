@@ -126,7 +126,7 @@
     still();
     // sem varredura: as linhas de monitor somem enquanto o tema claro ocupa o meio da tela
     new IntersectionObserver(es => {
-      document.documentElement.style.setProperty('--scan', es[0].isIntersecting ? '0' : '1');
+      document.documentElement.style.setProperty('--scan', es[es.length - 1].isIntersecting ? '0' : '1');
     }, { rootMargin: '-40% 0px -40% 0px' }).observe(sec);
   } else {
     layout();
@@ -134,9 +134,10 @@
     pN = pT;
     draw(pN);
     addEventListener('scroll', readProgress, { passive: true });
-    new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { rootMargin: '10% 0px' }).observe(sec);
+    new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; }, { rootMargin: '10% 0px' }).observe(sec);
     // no celular: para com a página pronta e o pagamento conectado, antes de o escuro voltar
-    const S = CV.scene(stage, 4500, light.querySelector('.sell__copy'), .8);
+    // observa a camada escura: a clara fica recortada até a varredura e não conta como visível
+    const S = CV.scene(stage, 3800, light.querySelector('.sell__view'), .8, dark.querySelector('.sell__view'));
     const loop = now => {
       if (visible && S.on) pT = S.p(now);
       if (visible && Math.abs(pT - pN) > .0003) {

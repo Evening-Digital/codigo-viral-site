@@ -53,25 +53,27 @@
   const scenes = [];
   mqShort.addEventListener('change', e => { CV.short = e.matches; scenes.forEach(s => s.reset()); });
 
-  CV.scene = (el, dur, host, end = 1) => {
+  // watch: o que precisa estar à vista para a cena começar (o visual, não o texto acima dele)
+  CV.scene = (el, dur, host, end = 1, watch = el) => {
     let t0 = -1, btn = null;
     const s = {
       get on() { return CV.short; },
       p(now) {
-        if (t0 < 0) return 0;
+        if (t0 === -1) return 0;
         const x = Math.min((now - t0) / dur, 1);
         if (x >= 1 && btn && btn.hidden) btn.hidden = false;
-        // sai devagar e chega devagar, como a mão que rola
-        return end * (x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
+        return end * x; // ritmo constante: cada parte da cena já sai e chega devagar
       },
       play() { t0 = performance.now(); if (btn) btn.hidden = true; },
+      // vai direto ao quadro final
+      finish() { t0 = performance.now() - dur; },
       reset() { t0 = -1; if (btn) btn.hidden = true; }
     };
     new IntersectionObserver(es => es.forEach(e => {
       if (!CV.short) return;
-      if (e.intersectionRatio >= .55) { if (t0 < 0) s.play(); }
+      if (e.intersectionRatio >= .35) { if (t0 === -1) s.play(); }
       else if (!e.isIntersecting && e.boundingClientRect.top > 0) s.reset();
-    }), { threshold: [0, .55] }).observe(el);
+    }), { rootMargin: '-56px 0px -34px 0px', threshold: [0, .35] }).observe(watch);
     if (host) {
       btn = document.createElement('button');
       btn.type = 'button';

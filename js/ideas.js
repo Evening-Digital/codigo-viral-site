@@ -59,7 +59,8 @@
   function draw(p, t) {
     ctx.clearRect(0, 0, W, H);
     const cx = W / 2, cy = H * .5;
-    const R = Math.min(W, H) * (W < 600 ? .3 : .31);
+    const small = CV.short; // só no celular e no tablet
+    const R = Math.min(W, H) * (small ? .36 : .31);
     const formed = sm(0, .18, p);
     const sel = sm(.54, .63, p);
     const tun = sm(.74, 1, p);
@@ -120,9 +121,11 @@
       const [w, h] = tagSize[i];
       let x = cx + Math.cos(a) * ringR;
       x = clamp(x, w / 2 + 4, W - w / 2 - 4);
-      const y = cy + LIFT[i] * R - z * R * .12;
+      let y = cy + LIFT[i] * R - z * R * .12;
       const isPick = i === PICK && !own;
-      const focus = isPick ? 1 : 1 - .55 * sel;
+      // no celular o cartão ocupa o meio: as outras etiquetas saem e a escolhida desce para baixo dele
+      if (small && isPick) y += (cy + pick.offsetHeight / 2 + h / 2 + 12 - y) * sel;
+      const focus = isPick ? 1 : 1 - (small ? 1 : .55) * sel;
       const o = appear * (.3 + .7 * d) * focus * (1 - sm(.74, .82, p));
       const s = (.84 + .16 * d) * (isPick ? 1 + .08 * sel : 1);
       el.style.opacity = o.toFixed(3);
@@ -145,6 +148,7 @@
     hudPct.textContent = pct + '%';
   }
 
+  let S = null;
   // Sua ideia: troca o cartão e leva até o momento da escolha.
   form.addEventListener('submit', e => {
     e.preventDefault();
@@ -153,6 +157,11 @@
     pickText.textContent = own || DEFAULT;
     input.blur();
     if (reduce) { still(); return; }
+    if (S && S.on) { // celular: mostra o cartão pronto, no meio da tela
+      S.finish();
+      view.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      return;
+    }
     const top = sec.offsetTop + (sec.offsetHeight - innerHeight) * .64;
     scrollTo({ top, behavior: 'smooth' });
   });
@@ -174,9 +183,9 @@
     readProgress();
     pNow = pTarget;
     addEventListener('scroll', readProgress, { passive: true });
-    new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { rootMargin: '10% 0px' }).observe(sec);
+    new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; }, { rootMargin: '10% 0px' }).observe(sec);
     // no celular: para na ideia escolhida, antes do túnel que leva ao capítulo seguinte
-    const S = CV.scene(sec.querySelector('.ideas__stage'), 5000, sec.querySelector('.ideas__copy'), .7);
+    S = CV.scene(sec.querySelector('.ideas__stage'), 3800, view, .7, view);
     const t0 = performance.now();
     const loop = now => {
       if (visible) {

@@ -17,7 +17,7 @@
   const bar = $('[data-vsl-bar]');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches
     || !!(navigator.connection && navigator.connection.saveData);
-  let watching = false, visible = false;
+  let watching = false, visible = false, inView = false;
 
   const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
   const play = () => { const p = v.play(); if (p) p.catch(() => {}); };
@@ -30,6 +30,8 @@
     box.classList.toggle('is-muted', v.muted);
     pause.setAttribute('aria-label', v.paused ? 'Continuar' : 'Pausar');
     mute.setAttribute('aria-label', v.muted ? 'Ligar o som' : 'Tirar o som');
+    // celular: enquanto assiste, cabeçalho e barra saem para o vídeo caber inteiro com os controles
+    document.documentElement.classList.toggle('is-watching', watching && inView && !v.paused);
   }
 
   start.addEventListener('click', () => {
@@ -41,6 +43,10 @@
     start.hidden = true;
     ctrl.hidden = false;
     pause.focus({ preventScroll: true });
+    if (matchMedia('(max-width: 959px)').matches) {
+      const r = box.getBoundingClientRect();
+      scrollTo({ top: scrollY + r.top - (innerHeight - r.height) / 2, behavior: still ? 'auto' : 'smooth' });
+    }
     ui();
   });
   const toggle = () => { if (v.paused) play(); else v.pause(); };
@@ -55,8 +61,10 @@
   });
 
   new IntersectionObserver(es => {
-    visible = es[0].isIntersecting;
+    visible = es[es.length - 1].isIntersecting;
     if (!visible) v.pause();
     else if (!watching && !still) play();
-  }).observe(box);
+    inView = es[es.length - 1].intersectionRatio >= .6;
+    ui();
+  }, { threshold: [0, .6] }).observe(box);
 })();
