@@ -1110,6 +1110,20 @@ a { color: inherit; }
   .hero .lead { max-width: 56ch; }
 }
 
+/* ---------- Leitura: botões e textos pequenos ---------- */
+.btn { font-size: 18px; font-weight: 700; }
+.hero__meta { font-size: 15px; }
+.sys, .faces__pct, .ideas__pick-label, .cat__label, .cat__key { font-size: 13px; }
+.offer__pill, .seal__unit, .faq__count, .qa__id, .offer__num, .end__meta, .sys.end__meta { font-size: 14px; }
+.foot a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 959px) {
+  .float__btn { min-height: 62px; font-size: 20px; }
+}
+@media (min-width: 960px) {
+  .hero .vsl { height: clamp(520px, 62svh, 640px); }
+  .hero .vsl__poster { place-items: center; padding: 0 16px; }
+}
+
 /* ---------- Celular (23/12): cada visual com altura própria ----------
    Antes cada cena cabia à força em uma tela: o texto ocupava quase tudo e o visual
    ficava minúsculo, cortado ou por cima do texto. Agora o texto ocupa o que precisa,
