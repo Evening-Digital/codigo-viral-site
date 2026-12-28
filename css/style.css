@@ -1100,6 +1100,16 @@ a { color: inherit; }
   .vsl__cta { padding: 7px 20px 7px 7px; }
 }
 
+/* ---------- Topo centralizado ---------- */
+.hero__copy { justify-items: center; text-align: center; }
+.hero .lead { margin-inline: auto; }
+.hero__cta { justify-items: center; }
+@media (min-width: 960px) {
+  .hero { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 44px; }
+  .hero__copy { max-width: 1100px; }
+  .hero .lead { max-width: 56ch; }
+}
+
 /* ---------- Celular (23/12): cada visual com altura própria ----------
    Antes cada cena cabia à força em uma tela: o texto ocupava quase tudo e o visual
    ficava minúsculo, cortado ou por cima do texto. Agora o texto ocupa o que precisa,
