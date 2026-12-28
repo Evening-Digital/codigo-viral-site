@@ -1100,6 +1100,61 @@ a { color: inherit; }
   .vsl__cta { padding: 7px 20px 7px 7px; }
 }
 
+/* ---------- Topo centralizado ---------- */
+.hero__copy { justify-items: center; text-align: center; }
+.hero .lead { margin-inline: auto; }
+.hero__cta { justify-items: center; }
+@media (min-width: 960px) {
+  .hero { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 44px; }
+  .hero__copy { max-width: 1100px; }
+  .hero .lead { max-width: 56ch; }
+}
+
+/* ---------- Leitura: botões e textos pequenos ---------- */
+.btn { font-size: 18px; font-weight: 700; }
+.hero__meta { font-size: 15px; }
+.sys, .faces__pct, .ideas__pick-label, .cat__label, .cat__key { font-size: 13px; }
+.offer__pill, .seal__unit, .faq__count, .qa__id, .offer__num, .end__meta, .sys.end__meta { font-size: 14px; }
+.foot a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 959px) {
+  .float__btn { min-height: 62px; font-size: 20px; }
+}
+@media (min-width: 960px) {
+  .hero .vsl { height: clamp(520px, 62svh, 640px); }
+  .hero .vsl__poster { place-items: center; padding: 0 16px; }
+}
+
+/* ---------- Copy de 28/12: seções novas e página mais curta ---------- */
+.get, .why { position: relative; z-index: 1; display: grid; justify-items: center; text-align: center; gap: 24px; padding: 96px var(--pad); border-top: 1px solid var(--hair); }
+.get .display, .why .display, .access__title { font-size: clamp(34px, 4.6vw, 68px); }
+.get .lead { max-width: 52ch; }
+.get__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; width: min(100%, 1040px); }
+.get__list li { border: 1px solid var(--line); border-radius: 18px; padding: 22px; font-size: 17px; line-height: 1.45; color: var(--ink-2); text-align: left; background: #060b08; }
+.get__list strong { display: block; margin-bottom: 6px; font-size: 20px; color: var(--neon); }
+.get__note { margin: 0; font-size: 15px; color: var(--soft); }
+.why__table { width: min(100%, 820px); border-collapse: collapse; text-align: left; font-size: 17px; line-height: 1.4; background: #060b08; }
+.why__table th, .why__table td { width: 50%; padding: 16px; border: 1px solid var(--line); vertical-align: top; }
+.why__table th:last-child { color: var(--neon); }
+.why__table td:first-child { color: var(--soft); }
+.access { padding-top: 96px; border-top: 1px solid var(--hair); }
+.access__title { position: relative; z-index: 1; text-align: center; margin: 0 0 40px; padding: 0 var(--pad); }
+.cat__text { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink-2); }
+.sell .display, .post .display { font-size: clamp(32px, 3.9vw, 62px); }
+/* rótulos de terminal saem da tela */
+.faces__hud, .ideas__hud, .make__status, .post__hud, .sell__hud, .shortcut__cmd, .guard__cmd, .end__code { display: none !important; }
+@media (min-width: 960px) {
+  .hero .display, .hero .lead { text-wrap: balance; }
+  html:not(.rm) .faces { height: 240vh; }
+  html:not(.rm) .ideas { height: 150vh; }
+  html:not(.rm) .make { height: 160vh; }
+  html:not(.rm) .sell { height: 170vh; }
+  html:not(.rm) .post { height: 170vh; }
+}
+@media (max-width: 959px) {
+  .hero__copy > .sys { display: flex; order: 1; justify-content: center; margin: 0; }
+  .get, .why { padding-top: 64px; padding-bottom: 64px; }
+}
+
 /* ---------- Celular (23/12): cada visual com altura própria ----------
    Antes cada cena cabia à força em uma tela: o texto ocupava quase tudo e o visual
    ficava minúsculo, cortado ou por cima do texto. Agora o texto ocupa o que precisa,
