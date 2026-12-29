@@ -12,7 +12,7 @@
   const live = location.hostname === C.siteOficial;
   const val = k => (typeof C[k] === 'string' ? C[k].trim() : '');
   const debug = /[?&]debug=1\b/.test(location.search);
-  const PRICE = { value: 27, currency: 'BRL', content_name: 'Código Viral' };
+  const PRICE = { value: 47, currency: 'BRL', content_name: 'Código Viral' };
 
   // parâmetros de origem: guardados na visita para chegar até o checkout
   const KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'src', 'sck', 'fbclid'];
