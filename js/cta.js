@@ -16,7 +16,7 @@
     es.forEach(e => { if (e.isIntersecting) same.add(e.target); else same.delete(e.target); });
     ui();
   }, { rootMargin: '-56px 0px 0px 0px', threshold: .6 });
-  document.querySelectorAll('.hero__cta .btn, .get__btn, .offer__btn, .end__btn').forEach(b => io.observe(b));
+  document.querySelectorAll('.hero__cta .btn, .combo__btn, .get__btn, .offer__btn, .end__btn').forEach(b => io.observe(b));
 
   const field = e => e.target.matches('input, textarea');
   document.addEventListener('focusin', e => { if (field(e)) { typing = true; ui(); } });

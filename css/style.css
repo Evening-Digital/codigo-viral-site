@@ -1155,6 +1155,22 @@ a { color: inherit; }
   .get, .why { padding-top: 64px; padding-bottom: 64px; }
 }
 
+/* ---------- Premissa de preço (29/12) ---------- */
+.combo { position: relative; z-index: 1; display: grid; justify-items: center; align-items: center; gap: 24px; padding: 64px var(--pad); text-align: center; border-top: 1px solid var(--hair); }
+.combo__art { display: block; width: min(100%, 520px); height: auto; }
+.combo__copy { display: grid; gap: 22px; justify-items: center; max-width: 620px; }
+.combo__title { margin: 0; font-size: clamp(28px, 3.1vw, 46px); line-height: 1.1; letter-spacing: -.03em; text-wrap: balance; }
+.combo__title mark { background: none; color: var(--neon); }
+.combo__price { margin: 0; display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.combo__price span { font-size: 24px; color: var(--soft); }
+.combo__price b { font-size: 72px; line-height: 1; }
+.combo__price small { font-size: 16px; color: var(--ink-2); }
+@media (min-width: 960px) {
+  .combo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; padding-top: 96px; padding-bottom: 96px; text-align: left; }
+  .combo__copy { justify-items: start; }
+  .combo__price { justify-content: flex-start; }
+}
+
 /* ---------- Celular (23/12): cada visual com altura própria ----------
    Antes cada cena cabia à força em uma tela: o texto ocupava quase tudo e o visual
    ficava minúsculo, cortado ou por cima do texto. Agora o texto ocupa o que precisa,
