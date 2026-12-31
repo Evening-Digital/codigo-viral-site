@@ -502,22 +502,13 @@ a { color: inherit; }
     radial-gradient(1px 1px at 60% 70%, rgba(255, 255, 255, .45), transparent),
     linear-gradient(#0c1422, #04060a);
 }
-.phone__screen--mars { background-image:
-    radial-gradient(1.2px 1.2px at 22% 18%, rgba(255, 255, 255, .7), transparent),
-    radial-gradient(1px 1px at 78% 30%, rgba(255, 255, 255, .6), transparent),
-    radial-gradient(1px 1px at 40% 64%, rgba(255, 255, 255, .45), transparent),
-    linear-gradient(#1d0c08, #060303); }
-.phone__screen--eclipse { background-image:
-    radial-gradient(1px 1px at 15% 30%, rgba(255, 255, 255, .7), transparent),
-    radial-gradient(1.2px 1.2px at 82% 20%, rgba(255, 255, 255, .7), transparent),
-    radial-gradient(1px 1px at 70% 66%, rgba(255, 255, 255, .5), transparent),
-    linear-gradient(#05070c, #010203); }
+.phone__screen--mars { background-image: linear-gradient(#2a120a, #060303); }
+.phone__screen--eclipse { background-image: linear-gradient(#1a1030, #050309); }
 .phone__art { position: absolute; left: 50%; top: 36%; width: 92px; height: 92px; translate: -50% -50%; border-radius: 50%; }
-.phone__screen--rings .phone__art { background: radial-gradient(circle at 35% 30%, #ffd6ad, #f08a4b 45%, #7c2f14); }
-.phone__screen--rings .phone__art::after { content: ""; position: absolute; left: -44px; right: -44px; top: 36px; height: 20px; border: 3px solid rgba(255, 214, 180, .65); border-radius: 50%; transform: rotate(-18deg); }
-.phone__screen--mars .phone__art { width: 112px; height: 112px; background: radial-gradient(circle at 36% 30%, #ffa27a, #c2421f 48%, #4a1309); }
-.phone__screen--mars .phone__art::after { content: ""; position: absolute; left: 30%; top: 52%; width: 16px; height: 12px; border-radius: 50%; background: rgba(60, 14, 6, .45); box-shadow: 30px -26px 0 -3px rgba(60, 14, 6, .35); }
-.phone__screen--eclipse .phone__art { width: 104px; height: 104px; background: #010203; box-shadow: 0 0 0 2px #fff2d2, 0 0 22px 8px rgba(255, 232, 190, .55), 0 0 60px 22px rgba(255, 200, 140, .18); }
+.phone__screen .phone__art { left: 0; top: 0; width: 100%; height: 100%; translate: 0 0; border-radius: 0; background: url("../media/produtos/luminaria-1.jpg") center / cover no-repeat; }
+.phone__screen--mars .phone__art { background-image: url("../media/produtos/luminaria-3.jpg"); background-position: 80% center; }
+.phone__screen--eclipse .phone__art { background-image: url("../media/produtos/luminaria-2.jpg"); background-position: 72% center; }
+.phone__screen .phone__art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, .55), transparent 22% 50%, rgba(0, 0, 0, .82)); }
 .phone__top { position: absolute; left: 12px; right: 12px; top: 12px; display: grid; gap: 8px; z-index: 1; }
 .phone__bar { height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .22); overflow: hidden; }
 .phone__bar i { display: block; height: 100%; background: var(--neon); transform-origin: 0 50%; transform: scaleX(0); }
@@ -1170,6 +1161,22 @@ a { color: inherit; }
   .combo__copy { justify-items: start; }
   .combo__price { justify-content: flex-start; }
 }
+
+/* ---------- Exemplo de dropshipping (31/12) ---------- */
+.prods__list { list-style: none; margin: 0; padding: 0; width: min(100%, 980px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.prods__list li { display: grid; justify-items: center; align-content: start; gap: 8px; padding: 10px 10px 16px; border: 1px solid var(--line); border-radius: 18px; background: #060b08; }
+.prods__list img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+.prods__list strong { font-size: 16px; line-height: 1.3; }
+@media (min-width: 700px) { .prods__list { grid-template-columns: repeat(4, minmax(0, 1fr)); } .prods__list strong { font-size: 18px; } }
+.card-sheet .card-sheet__img--prod { height: 130px; background: #0d1310 url("../media/produtos/luminaria-2.jpg") 70% 45% / cover no-repeat; }
+.card-sheet .card-sheet__img--prod::after { content: none; }
+.site__art { overflow: hidden; }
+.site__prod { width: 100%; height: 170px; object-fit: cover; object-position: 70% 45%; }
+.is-wire .site__prod { visibility: hidden; }
+.book__pages, .book__top, .book__bottom { background: #1b1412; }
+.book__spine span { font-size: calc(var(--bw) * .065); }
+.make .lesson__wave, .post__src .lesson__wave { display: none; }
+.make .lesson__play svg { fill: none; stroke: var(--neon-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; margin-left: 0; }
 
 /* ---------- Celular (23/12): cada visual com altura própria ----------
    Antes cada cena cabia à força em uma tela: o texto ocupava quase tudo e o visual
