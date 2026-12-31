@@ -1,7 +1,7 @@
-/* 03 · Estúdio de aulas.
-   A rolagem conduz a cena: a capa do curso de exemplo (Órbita) é compilada a
-   partir de código, vira um livro 3D, as aulas narradas saem do livro uma a uma
-   e as etapas ROTEIRO + VOZ + EDIÇÃO se completam. */
+/* 03 · Ficha do produto.
+   A rolagem conduz a cena: a caixa do produto de exemplo é compilada a partir
+   de código, vira uma caixa 3D, os três passos da ficha saem dela um a um e
+   as etapas PRODUTO + FORNECEDOR + ANÚNCIO se completam. */
 (function () {
   const sec = document.querySelector('.make');
   if (!sec) return;
@@ -39,7 +39,7 @@
   let W = 0, H = 0, bw = 0, bh = 0, bd = 0, dpr = 1, narrow = false;
   let bx = 0, by = 0, slots = [], art = null, cells = null;
 
-  /* Arte da capa, desenhada uma vez numa tela fora da página */
+  /* Arte da caixa do produto, desenhada uma vez numa tela fora da página */
   function paintArt() {
     art = document.createElement('canvas');
     art.width = Math.max(1, Math.round(bw * dpr));
@@ -47,62 +47,50 @@
     const g = art.getContext('2d'), w = art.width, h = art.height;
     seed = 11;
     const bg = g.createLinearGradient(0, 0, 0, h);
-    bg.addColorStop(0, '#0d141e');
-    bg.addColorStop(1, '#05070b');
+    bg.addColorStop(0, '#1d1210');
+    bg.addColorStop(1, '#07090b');
     g.fillStyle = bg;
     g.fillRect(0, 0, w, h);
-    for (let i = 0; i < 70; i++) {
-      g.globalAlpha = .2 + rand() * .7;
-      g.fillStyle = '#fff';
-      const r = (.4 + rand() * 1.1) * dpr * (bw / 220);
-      g.beginPath();
-      g.arc(rand() * w, rand() * h * .72, r, 0, Math.PI * 2);
-      g.fill();
-    }
-    g.globalAlpha = 1;
-    const cx = w * .62, cy = h * .36, r = w * .2;
-    g.strokeStyle = 'rgba(255,255,255,.08)';
-    g.lineWidth = Math.max(1, dpr);
-    [1.7, 2.4].forEach(k => { g.beginPath(); g.arc(cx, cy, r * k, 0, Math.PI * 2); g.stroke(); });
-    const ring = (a0, a1) => {
-      g.save();
-      g.translate(cx, cy);
-      g.rotate(-.38);
-      g.beginPath();
-      g.ellipse(0, 0, r * 1.75, r * .42, 0, a0, a1);
-      g.strokeStyle = 'rgba(255,214,180,.6)';
-      g.lineWidth = r * .07;
-      g.stroke();
-      g.restore();
-    };
-    ring(Math.PI, Math.PI * 2);
-    const pl = g.createRadialGradient(cx - r * .35, cy - r * .4, r * .1, cx, cy, r);
-    pl.addColorStop(0, '#ffd6ad');
-    pl.addColorStop(.45, '#f08a4b');
-    pl.addColorStop(1, '#7c2f14');
-    g.fillStyle = pl;
+    const disc = (x, y, r, fill) => { g.fillStyle = fill; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); };
+    // o pôr do sol projetado
+    const cx = w * .58, cy = h * .3, r = w * .38;
+    const sol = g.createRadialGradient(cx, cy, 0, cx, cy, r);
+    sol.addColorStop(0, '#ffe08a');
+    sol.addColorStop(.55, '#ff8a3d');
+    sol.addColorStop(.85, '#d9362f');
+    sol.addColorStop(1, 'rgba(217,54,47,0)');
+    disc(cx, cy, r, sol);
+    // a luminária: base, haste e cabeça
+    g.fillStyle = '#9aa8a0';
+    g.fillRect(w * .28, h * .36, w * .028, h * .2);
+    g.fillStyle = '#4a564f';
     g.beginPath();
-    g.arc(cx, cy, r, 0, Math.PI * 2);
+    g.ellipse(w * .294, h * .56, w * .15, h * .022, 0, 0, Math.PI * 2);
     g.fill();
-    ring(0, Math.PI);
-    g.fillStyle = '#cfd6e0';
+    g.save();
+    g.translate(w * .3, h * .35);
+    g.rotate(-.55);
+    g.fillStyle = '#3b453f';
+    g.fillRect(-w * .1, -w * .07, w * .19, w * .14);
+    g.fillStyle = '#cfd8d2';
     g.beginPath();
-    g.arc(w * .2, h * .17, w * .028, 0, Math.PI * 2);
+    g.ellipse(w * .09, 0, w * .045, w * .08, 0, 0, Math.PI * 2);
     g.fill();
+    g.restore();
 
     const x0 = w * .09;
     if ('letterSpacing' in g) g.letterSpacing = `${(w * .008).toFixed(1)}px`;
     g.fillStyle = '#ffb27a';
     g.font = `500 ${Math.round(w * .042)}px "JetBrains Mono", ui-monospace, monospace`;
     g.textBaseline = 'alphabetic';
-    g.fillText('CURSO ONLINE', x0, h * .67);
+    g.fillText('LUMINÁRIA', x0, h * .67);
     if ('letterSpacing' in g) g.letterSpacing = '0px';
     g.fillStyle = '#f5f1ea';
-    g.font = `800 ${Math.round(w * .2)}px "Space Grotesk", "Inter", system-ui, sans-serif`;
-    g.fillText('ÓRBITA', x0 - w * .01, h * .8);
+    g.font = `800 ${Math.round(w * .13)}px "Space Grotesk", "Inter", system-ui, sans-serif`;
+    g.fillText('PÔR DO SOL', x0 - w * .005, h * .785, w * .84);
     g.fillStyle = '#c9d2dc';
     g.font = `500 ${Math.round(w * .058)}px "Inter", system-ui, sans-serif`;
-    g.fillText('Astronomia para iniciantes', x0, h * .875);
+    g.fillText('Enviada pelo fornecedor', x0, h * .865);
     g.fillStyle = '#f08a4b';
     g.fillRect(x0, h * .92, w * .12, Math.max(2, dpr * 2));
 
@@ -157,18 +145,18 @@
       const top = H - 28 - stack;
       slots = cards.map((_, i) => ({ x: W / 2, y: top + ch / 2 + i * (ch + gap) }));
       bh = Math.max(120, Math.min(top - 40, 300));
-      bw = bh / 1.38;
+      bw = bh / 1.24;
       bx = W / 2;
       by = 26 + (top - 26) / 2;
     } else {
       bw = Math.min(W * .36, H * .5, 290);
-      bh = bw * 1.38;
+      bh = bw * 1.24;
       bx = W * .3;
       by = H / 2;
       const x = Math.min(W * .7, W - cw / 2 - 6);
       slots = cards.map((_, i) => ({ x, y: H / 2 + (i - 1) * (ch + gap) }));
     }
-    bd = bw * .13;
+    bd = bw * .32;
     view.style.setProperty('--bw', `${bw}px`);
     view.style.setProperty('--bh', `${bh}px`);
     view.style.setProperty('--bd', `${bd}px`);
@@ -227,10 +215,10 @@
 
     // painel
     let st, pct;
-    if (comp < 1) { st = 'COMPILANDO CAPA'; pct = Math.round(comp * 100); }
-    else if (p < CARD_AT[0]) { st = 'CAPA PRONTA'; pct = 100; }
-    else if (p < STEP_DONE[2]) { st = 'GERANDO AULAS'; pct = Math.round(clamp((p - CARD_AT[0]) / (STEP_DONE[2] - CARD_AT[0])) * 100); }
-    else { st = 'CURSO PRONTO'; pct = 100; }
+    if (comp < 1) { st = 'MONTANDO PRODUTO'; pct = Math.round(comp * 100); }
+    else if (p < CARD_AT[0]) { st = 'PRODUTO ESCOLHIDO'; pct = 100; }
+    else if (p < STEP_DONE[2]) { st = 'MONTANDO A FICHA'; pct = Math.round(clamp((p - CARD_AT[0]) / (STEP_DONE[2] - CARD_AT[0])) * 100); }
+    else { st = 'PRODUTO PRONTO'; pct = 100; }
     stateEl.textContent = st;
     pctEl.textContent = pct + '%';
   }

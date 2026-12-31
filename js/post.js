@@ -1,5 +1,5 @@
 /* 05 · Divulgação.
-   A rolagem conduz a cena: a aula "Os planetas" se divide em três celulares,
+   A rolagem conduz a cena: o produto de exemplo se divide em três celulares,
    cada vídeo é renderizado a partir de código, as redes se conectam e os
    horários 09h00, 14h00 e 19h00 são agendados, trazendo cada vídeo para a frente.
    Um toque num horário ou num celular (ou um arraste no leque) traz aquele
@@ -119,7 +119,7 @@
     });
 
     let st, pct;
-    if (p < .12) { st = 'AULA SELECIONADA'; pct = 100; }
+    if (p < .12) { st = 'PRODUTO ESCOLHIDO'; pct = 100; }
     else if (p < .3) { st = 'CORTANDO EM 3 VÍDEOS'; pct = Math.round(split * 100); }
     else if (p < .52) { st = 'GERANDO VÍDEOS'; pct = Math.round(sm(.3, .52, p) * 100); }
     else if (p < SCHED[0]) { st = 'REDES CONECTADAS'; pct = 100; }

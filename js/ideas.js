@@ -1,6 +1,6 @@
 /* 02 · Motor de ideias.
    A rolagem conduz a cena: pontos soltos formam uma esfera, os formatos de
-   negócio orbitam ao redor, "Curso online" é escolhido e, no fim, a câmera
+   negócio orbitam ao redor, "Dropshipping" é escolhido e, no fim, a câmera
    entra na esfera e ela vira um túnel de código que leva ao capítulo 03. */
 (function () {
   const sec = document.querySelector('.ideas');
@@ -22,9 +22,9 @@
   // No celular a cena continua escolhendo: [etiqueta, exemplo]. A primeira é a que está no HTML.
   const at = name => tags.findIndex(t => t.textContent.trim() === name);
   const IDEAS = [
-    [PICK, DEFAULT], [at('E-book'), 'E-book de receitas'], [at('Curso online'), 'Curso de violão'],
-    [at('Aplicativo'), 'Aplicativo de treino'], [at('Curso online'), 'Curso de bordado'],
-    [at('Mentoria'), 'Mentoria de inglês'], [at('Templates'), 'Modelos de currículo'],
+    [PICK, DEFAULT], [at('Dropshipping'), 'Acessórios para pet'], [at('E-book'), 'E-book de receitas'],
+    [at('Dropshipping'), 'Mini projetor'], [at('Aplicativo'), 'Aplicativo de treino'],
+    [at('Curso online'), 'Curso de violão'], [at('Templates'), 'Modelos de currículo'],
   ];
   const FIRST = 3800, HOLD = 1800, SWAP = 2000; // primeira escolha, pausa em cada ideia, troca
   const CH = '01{}<>/#*=+AZ01';
