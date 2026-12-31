@@ -505,8 +505,10 @@ a { color: inherit; }
 .phone__screen--mars { background-image: linear-gradient(#2a120a, #060303); }
 .phone__screen--eclipse { background-image: linear-gradient(#1a1030, #050309); }
 .phone__art { position: absolute; left: 50%; top: 36%; width: 92px; height: 92px; translate: -50% -50%; border-radius: 50%; }
-.phone__screen .phone__art { width: 150px; height: 150px; border-radius: 0; background: url("../media/produtos/luminaria.svg") center / contain no-repeat; }
-.phone__screen--mars .phone__art { width: 170px; height: 170px; transform: scaleX(-1); }
+.phone__screen .phone__art { left: 0; top: 0; width: 100%; height: 100%; translate: 0 0; border-radius: 0; background: url("../media/produtos/luminaria-1.jpg") center / cover no-repeat; }
+.phone__screen--mars .phone__art { background-image: url("../media/produtos/luminaria-3.jpg"); background-position: 80% center; }
+.phone__screen--eclipse .phone__art { background-image: url("../media/produtos/luminaria-2.jpg"); background-position: 72% center; }
+.phone__screen .phone__art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, .55), transparent 22% 50%, rgba(0, 0, 0, .82)); }
 .phone__top { position: absolute; left: 12px; right: 12px; top: 12px; display: grid; gap: 8px; z-index: 1; }
 .phone__bar { height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .22); overflow: hidden; }
 .phone__bar i { display: block; height: 100%; background: var(--neon); transform-origin: 0 50%; transform: scaleX(0); }
@@ -1161,14 +1163,15 @@ a { color: inherit; }
 }
 
 /* ---------- Exemplo de dropshipping (31/12) ---------- */
-.prods__list { list-style: none; margin: 0; padding: 0; width: min(100%, 900px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.prods__list li { display: grid; justify-items: center; align-content: start; gap: 8px; padding: 14px 10px 18px; border: 1px solid var(--line); border-radius: 18px; background: #060b08; }
-.prods__list img { width: min(100%, 180px); height: auto; }
+.prods__list { list-style: none; margin: 0; padding: 0; width: min(100%, 980px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.prods__list li { display: grid; justify-items: center; align-content: start; gap: 8px; padding: 10px 10px 16px; border: 1px solid var(--line); border-radius: 18px; background: #060b08; }
+.prods__list img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
 .prods__list strong { font-size: 16px; line-height: 1.3; }
-@media (min-width: 700px) { .prods__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } .prods__list strong { font-size: 18px; } }
-.card-sheet .card-sheet__img--prod { height: 130px; background: #0d1310 url("../media/produtos/luminaria.svg") center / contain no-repeat; }
+@media (min-width: 700px) { .prods__list { grid-template-columns: repeat(4, minmax(0, 1fr)); } .prods__list strong { font-size: 18px; } }
+.card-sheet .card-sheet__img--prod { height: 130px; background: #0d1310 url("../media/produtos/luminaria-2.jpg") 70% 45% / cover no-repeat; }
 .card-sheet .card-sheet__img--prod::after { content: none; }
-.site__prod { width: 165px; height: 165px; }
+.site__art { overflow: hidden; }
+.site__prod { width: 100%; height: 170px; object-fit: cover; object-position: 70% 45%; }
 .is-wire .site__prod { visibility: hidden; }
 .book__pages, .book__top, .book__bottom { background: #1b1412; }
 .book__spine span { font-size: calc(var(--bw) * .065); }

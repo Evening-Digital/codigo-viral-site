@@ -39,6 +39,9 @@
   let W = 0, H = 0, bw = 0, bh = 0, bd = 0, dpr = 1, narrow = false;
   let bx = 0, by = 0, slots = [], art = null, cells = null;
 
+  const foto = new Image();
+  foto.src = 'media/produtos/luminaria-1.jpg';
+
   /* Arte da caixa do produto, desenhada uma vez numa tela fora da página */
   function paintArt() {
     art = document.createElement('canvas');
@@ -51,32 +54,13 @@
     bg.addColorStop(1, '#07090b');
     g.fillStyle = bg;
     g.fillRect(0, 0, w, h);
-    const disc = (x, y, r, fill) => { g.fillStyle = fill; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); };
-    // o pôr do sol projetado
-    const cx = w * .58, cy = h * .3, r = w * .38;
-    const sol = g.createRadialGradient(cx, cy, 0, cx, cy, r);
-    sol.addColorStop(0, '#ffe08a');
-    sol.addColorStop(.55, '#ff8a3d');
-    sol.addColorStop(.85, '#d9362f');
-    sol.addColorStop(1, 'rgba(217,54,47,0)');
-    disc(cx, cy, r, sol);
-    // a luminária: base, haste e cabeça
-    g.fillStyle = '#9aa8a0';
-    g.fillRect(w * .28, h * .36, w * .028, h * .2);
-    g.fillStyle = '#4a564f';
-    g.beginPath();
-    g.ellipse(w * .294, h * .56, w * .15, h * .022, 0, 0, Math.PI * 2);
-    g.fill();
-    g.save();
-    g.translate(w * .3, h * .35);
-    g.rotate(-.55);
-    g.fillStyle = '#3b453f';
-    g.fillRect(-w * .1, -w * .07, w * .19, w * .14);
-    g.fillStyle = '#cfd8d2';
-    g.beginPath();
-    g.ellipse(w * .09, 0, w * .045, w * .08, 0, 0, Math.PI * 2);
-    g.fill();
-    g.restore();
+    // a foto do produto ocupa o alto da caixa e escurece até o texto
+    if (foto.complete && foto.naturalWidth) g.drawImage(foto, 0, 0, w, w);
+    const some = g.createLinearGradient(0, h * .5, 0, h * .78);
+    some.addColorStop(0, 'rgba(7,9,11,0)');
+    some.addColorStop(1, '#07090b');
+    g.fillStyle = some;
+    g.fillRect(0, h * .5, w, h * .5);
 
     const x0 = w * .09;
     if ('letterSpacing' in g) g.letterSpacing = `${(w * .008).toFixed(1)}px`;
@@ -255,6 +239,7 @@
     requestAnimationFrame(loop);
   }
 
+  foto.decode().then(() => { layout(); if (reduce) still(); else draw(pN, 0); }).catch(() => {});
   CV.onResize(() => { layout(); if (reduce) still(); else { readProgress(); draw(pN, 0); } });
   document.fonts.ready.then(() => { layout(); if (reduce) still(); else draw(pN, 0); });
 })();

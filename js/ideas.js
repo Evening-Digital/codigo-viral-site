@@ -22,8 +22,8 @@
   // No celular a cena continua escolhendo: [etiqueta, exemplo]. A primeira é a que está no HTML.
   const at = name => tags.findIndex(t => t.textContent.trim() === name);
   const IDEAS = [
-    [PICK, DEFAULT], [at('Dropshipping'), 'Acessórios para pet'], [at('E-book'), 'E-book de receitas'],
-    [at('Dropshipping'), 'Mini projetor'], [at('Aplicativo'), 'Aplicativo de treino'],
+    [PICK, DEFAULT], [at('Dropshipping'), 'Camisetas streetwear'], [at('E-book'), 'E-book de receitas'],
+    [at('Dropshipping'), 'Óculos de sol'], [at('Aplicativo'), 'Aplicativo de treino'], [at('Dropshipping'), 'Ar-condicionado portátil'],
     [at('Curso online'), 'Curso de violão'], [at('Templates'), 'Modelos de currículo'],
   ];
   const FIRST = 3800, HOLD = 1800, SWAP = 2000; // primeira escolha, pausa em cada ideia, troca
