@@ -1,7 +1,7 @@
 /* VSL do topo.
    Prévia: toca sem som, em repetição, enquanto está na tela (as legendas estão no vídeo).
    Com movimento reduzido ou economia de dados, fica parada na capa.
-   Toque em "Assistir com som": volta ao começo, com som, e mostra os controles.
+   Toque em "Toque para ouvir": volta ao começo, com som, e mostra os controles.
    Sai da tela por inteiro: pausa. No fim: oferece rever. */
 (function () {
   const box = document.querySelector('[data-vsl]');
@@ -18,6 +18,9 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches
     || !!(navigator.connection && navigator.connection.saveData);
   let watching = false, visible = false, inView = false;
+
+  // sem a prévia rodando, o convite é para assistir
+  if (still) label.textContent = 'Assistir com som';
 
   const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
   const play = () => { const p = v.play(); if (p) p.catch(() => {}); };
